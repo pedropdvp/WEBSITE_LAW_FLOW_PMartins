@@ -57,3 +57,4 @@ node_modules/
 
 # Ficheiros temporários dos carregamentos (useTempFiles)
 /tmp
+.env*
