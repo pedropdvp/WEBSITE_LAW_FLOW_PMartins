@@ -1,0 +1,250 @@
+{
+  "_nota": "Dados fictícios da base Website Standard (Escritório Exemplo). Para cada cliente, substituir por dados confirmados; null aparece no site com a etiqueta 'A implementar'.",
+  "escritorio": {
+    "denominacao": "Escritório Exemplo, Sociedade de Advogados",
+    "nif": null,
+    "dominio": "escritorio-exemplo.pt",
+    "email_geral": "geral@escritorio-exemplo.pt",
+    "linkedin": null,
+    "proposta_valor": "Aconselhamento jurídico com rigor, proximidade e independência.",
+    "valores": [
+      "Rigor",
+      "Lealdade",
+      "Independência"
+    ],
+    "linguas_trabalho": [
+      "Português",
+      "Inglês",
+      "Espanhol"
+    ],
+    "parcerias": [],
+    "telefone_geral": "+351 210 000 000"
+  },
+  "faixa_confianca": [
+    {
+      "n": 15,
+      "t": "Anos de experiência"
+    },
+    {
+      "n": 2,
+      "t": "Escritórios em Portugal"
+    },
+    {
+      "n": 7,
+      "t": "Áreas de prática"
+    },
+    {
+      "n": 3,
+      "t": "Línguas de trabalho"
+    }
+  ],
+  "escritorios": [
+    {
+      "id": "lisboa",
+      "nome": "Lisboa",
+      "morada": "Avenida Exemplo 100, 1.º",
+      "codigo_postal": "1000-000",
+      "cidade": "Lisboa",
+      "telefone": "+351 210 000 000",
+      "telefone_alternativo": null,
+      "email": null,
+      "horario": null
+    },
+    {
+      "id": "porto",
+      "nome": "Porto",
+      "morada": "Rua Exemplo 200, 2.º",
+      "codigo_postal": "4000-000",
+      "cidade": "Porto",
+      "telefone": "+351 220 000 000",
+      "telefone_alternativo": null,
+      "email": null,
+      "horario": null
+    }
+  ],
+  "equipa": [
+    {
+      "slug": "ana-ferreira",
+      "nome": "Ana Ferreira",
+      "foto": null,
+      "cargo": null,
+      "cedula": null,
+      "escritorio": null,
+      "linguas": null,
+      "areas": null,
+      "linkedin": null,
+      "bio": null
+    },
+    {
+      "slug": "rui-costa",
+      "nome": "Rui Costa",
+      "foto": null,
+      "cargo": null,
+      "cedula": null,
+      "escritorio": null,
+      "linguas": null,
+      "areas": null,
+      "linkedin": null,
+      "bio": null
+    },
+    {
+      "slug": "marta-lopes",
+      "nome": "Marta Lopes",
+      "foto": null,
+      "cargo": null,
+      "cedula": null,
+      "escritorio": null,
+      "linguas": null,
+      "areas": null,
+      "linkedin": null,
+      "bio": null
+    },
+    {
+      "slug": "tiago-matos",
+      "nome": "Tiago Matos",
+      "foto": null,
+      "cargo": null,
+      "cedula": null,
+      "escritorio": null,
+      "linguas": null,
+      "areas": null,
+      "linkedin": null,
+      "bio": null
+    }
+  ],
+  "areas": [
+    {
+      "slug": "direito-civil",
+      "nome": "Direito Civil",
+      "curto": "Civil",
+      "subareas": [
+        "Contratos",
+        "Responsabilidade Civil",
+        "Arrendamento Urbano"
+      ]
+    },
+    {
+      "slug": "direito-da-familia-e-sucessoes",
+      "nome": "Direito da Família e das Sucessões",
+      "curto": "Família",
+      "subareas": [
+        "Divórcio",
+        "Responsabilidades Parentais",
+        "Heranças e Partilhas"
+      ]
+    },
+    {
+      "slug": "direito-do-trabalho",
+      "nome": "Direito do Trabalho",
+      "curto": "Trabalho",
+      "subareas": [
+        "Contratos de Trabalho",
+        "Despedimentos",
+        "Compliance Laboral"
+      ]
+    },
+    {
+      "slug": "direito-societario-e-comercial",
+      "nome": "Direito Societário e Comercial",
+      "curto": "Societário",
+      "subareas": [
+        "Constituição de Sociedades",
+        "Contratos Comerciais",
+        "Insolvência"
+      ]
+    },
+    {
+      "slug": "direito-imobiliario",
+      "nome": "Direito Imobiliário",
+      "curto": "Imobiliário",
+      "subareas": [
+        "Compra e Venda",
+        "Due diligence",
+        "Licenciamento"
+      ]
+    },
+    {
+      "slug": "imigracao-e-nacionalidade",
+      "nome": "Imigração e Nacionalidade",
+      "curto": "Imigração",
+      "subareas": [
+        "Vistos e Autorizações de Residência",
+        "Nacionalidade",
+        "Reagrupamento Familiar"
+      ]
+    },
+    {
+      "slug": "direito-fiscal",
+      "nome": "Direito Fiscal",
+      "curto": "Fiscal",
+      "subareas": [
+        "Planeamento Fiscal",
+        "Contencioso Tributário",
+        "Procedimentos Tributários"
+      ]
+    }
+  ],
+  "menu": [
+    "Início",
+    "Sobre Nós",
+    "Equipa",
+    "Áreas de Prática",
+    "Agendamento",
+    "Artigos & Publicações",
+    "Contactos"
+  ],
+  "paginas_legais": [
+    "Política de Privacidade",
+    "Política de Cookies",
+    "Termos de Utilização",
+    "Declaração de Acessibilidade",
+    "Resolução Alternativa de Litígios"
+  ],
+  "idiomas": [
+    {
+      "code": "pt-PT",
+      "ativo": true
+    },
+    {
+      "code": "en",
+      "ativo": false
+    },
+    {
+      "code": "fr",
+      "ativo": false
+    },
+    {
+      "code": "zh",
+      "ativo": false,
+      "nota": "variante zh-Hans ou zh-Hant em aberto"
+    }
+  ],
+  "areas_pagina": {
+    "titulo": "Áreas de atuação",
+    "subtitulo": "Aconselhamento jurídico em diversas áreas do direito."
+  },
+  "paginas": [
+    {
+      "slug": "sobre-nos",
+      "titulo": "Sobre Nós",
+      "a_implementar": false,
+      "paragrafos": [
+        "Somos uma sociedade de advogados com escritórios em Lisboa e no Porto. (Texto de exemplo: substituir pelo texto do cliente.)",
+        "Praticamos uma advocacia independente e próxima de quem nos procura, em diversas áreas do direito.",
+        "Cada caso é analisado com cuidado, para propor soluções claras e adequadas a cada circunstância."
+      ]
+    },
+    {
+      "slug": "agendamento",
+      "titulo": "Agendamento",
+      "a_implementar": true,
+      "paragrafos": null
+    },
+    {
+      "slug": "artigos",
+      "titulo": "Artigos & Publicações",
+      "a_implementar": true,
+      "paragrafos": null
+    }
+  ]
+}

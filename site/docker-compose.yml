@@ -1,0 +1,19 @@
+name: website-law-flow-pmartins
+
+# Base de dados local para desenvolvimento. Em pré-produção e produção usa-se
+# um PostgreSQL gerido na UE (Frankfurt), a escolher na fase de alojamento.
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: std
+      POSTGRES_PASSWORD: std_dev_only
+      POSTGRES_DB: website_lfp
+    ports:
+      - '127.0.0.1:5460:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

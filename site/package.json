@@ -1,0 +1,62 @@
+{
+  "name": "website-law-flow-pmartins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website e back-office da Escritório Exemplo, Sociedade de Advogados (Next.js + Payload CMS)",
+  "type": "module",
+  "scripts": {
+    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev -p 3300 -H 127.0.0.1",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose stop postgres",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start -p 3300",
+    "test": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "typecheck": "tsc --noEmit",
+    "sync:tokens": "node scripts/sync-tokens.mjs",
+    "verificar": "tsx --env-file=.env.local --tsconfig tsconfig.json scripts/verificar-permissoes.ts",
+    "criar-utilizador": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/criar-utilizador.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.90.2",
+    "@payloadcms/email-nodemailer": "3.90.2",
+    "@payloadcms/live-preview-react": "3.90.2",
+    "@payloadcms/next": "3.90.2",
+    "@payloadcms/richtext-lexical": "3.90.2",
+    "@payloadcms/storage-vercel-blob": "3.90.2",
+    "@payloadcms/translations": "3.90.2",
+    "@payloadcms/ui": "3.90.2",
+    "cross-env": "^7.0.3",
+    "dotenv": "16.4.7",
+    "graphql": "^16.8.1",
+    "jose": "6.2.12",
+    "next": "16.4.6",
+    "nodemailer": "10.3.1",
+    "payload": "3.90.2",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.5.2",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.4.2",
+    "tsx": "4.22.4",
+    "typescript": "5.7.3",
+    "vite-tsconfig-paths": "6.0.5",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": "24.x",
+    "pnpm": "^9 || ^10 || ^11 || ^12"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

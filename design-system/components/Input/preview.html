@@ -1,0 +1,13 @@
+<!-- @dsCard group="Formulários" height=210 subtitle="Repouso, foco e erro" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Input</title></head>
+<body style="margin:0">
+<div class="wsb-root" style="padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:24px">
+  <label class="wsb-field"><span class="wsb-field__label">Nome completo</span>
+    <input class="wsb-input" placeholder="Maria Silva"><span class="wsb-field__hint">Como consta no documento de identificação.</span></label>
+  <label class="wsb-field"><span class="wsb-field__label">Email</span>
+    <input class="wsb-input" value="maria@exemplo.pt" style="border-color:var(--navy);outline:1px solid var(--navy)"><span class="wsb-field__hint">Estado de foco.</span></label>
+  <label class="wsb-field"><span class="wsb-field__label">NIF (opcional)</span>
+    <input class="wsb-input" value="12345" aria-invalid="true"><span class="wsb-field__error">Erro: o NIF tem 9 dígitos.</span></label>
+</div>
+</body></html>

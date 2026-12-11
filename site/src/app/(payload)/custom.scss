@@ -1,0 +1,1468 @@
+/* Título de um retângulo, na linha de cima e em maiúsculas (pedido de 11-11-2026).
+   O fundo tapa a linha por trás do texto; --wsb-titulo-fundo é a cor à volta. */
+%wsb-titulo-texto {
+  padding: 0 6px;
+  background: var(--wsb-titulo-fundo, var(--theme-bg));
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--theme-text);
+}
+%wsb-titulo-na-borda {
+  @extend %wsb-titulo-texto;
+  position: absolute;
+  top: 0;
+  left: 12px;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+/* Design system da Escritório Exemplo no back-office (tokens de design-system/tokens.json).
+   O Payload constrói todas as superfícies, linhas e textos a partir da escala
+   --color-base-0..1000 (claro → escuro); no modo escuro inverte-a. Trocar a
+   escala cinzenta por uma escala azul-marinho da marca põe o painel com as
+   cores do site nos dois modos: fundo escuro #0d1624, superfícies #141d32,
+   linhas #2a3550; fundo claro #ffffff/#f8f9fa, linhas #e2e5eb. Os tons do
+   meio têm a mesma luminosidade da escala do Payload (contraste dos textos
+   secundários igual ao original), com tom azul. */
+:root {
+  --color-base-0: #ffffff;
+  --color-base-50: #f8f9fa;
+  --color-base-100: #edeeef;
+  --color-base-150: #e2e5eb;
+  --color-base-200: #c3c9d4;
+  --color-base-250: #b6bdc7;
+  --color-base-300: #aab0bb;
+  --color-base-350: #9da3ae;
+  --color-base-400: #9096a1;
+  --color-base-450: #838a94;
+  --color-base-500: #777d88;
+  --color-base-550: #6a707b;
+  --color-base-600: #5d636e;
+  --color-base-650: #505761;
+  --color-base-700: #2a3550;
+  --color-base-750: #1d2840;
+  --color-base-800: #1a2438;
+  --color-base-850: #141d32;
+  --color-base-900: #0d1624;
+  --color-base-950: #0a1220;
+  --color-base-1000: #080e19;
+
+  --style-radius-s: 4px;
+  --style-radius-m: 6px;
+  --style-radius-l: 8px;
+}
+
+/* Botão principal com as cores do botão do site (sem formas pílula). */
+html[data-theme='light'] .btn--style-primary:not(.btn--disabled) {
+  --bg-color: #202d4b;
+  --hover-bg: #374468;
+  --color: #ffffff;
+  --hover-color: #ffffff;
+}
+
+html[data-theme='dark'] .btn--style-primary:not(.btn--disabled) {
+  --bg-color: #b9c6ec;
+  --hover-bg: #d9e2ff;
+  --color: #0a1835;
+  --hover-color: #0a1835;
+}
+
+/* ------------------------------------------------------------------
+   Listas de registos (BarraLista.tsx), abaixo da pesquisa:
+   1. "Criar novo" em destaque;
+   2. uma linha abaixo, "N selecionado · Selecione tudo · Editar · Publicar ·
+      Despublicar · Eliminar", como botões com contorno (como os do topo).
+   Os originais do Payload (botão pequeno junto ao título e seleção à direita
+   do título ou, no telemóvel, no fim da lista) ficam escondidos quando a barra
+   existe, para não aparecerem duas vezes.
+   ------------------------------------------------------------------ */
+.collection-list__wrap:has(.wsb-barra-lista) {
+  .list-header__title-actions .list-create-new-doc__create-new-button,
+  .list-header__actions .list-selection,
+  .collection-list__list-selection {
+    display: none;
+  }
+}
+
+/* Retângulo «Registos» (pedido de 11-11-2026): título, pesquisa, barra dos
+   botões (BarraLista.tsx), tabela (ou «Sem resultados») e paginação. A barra
+   não faz caixa própria (display: contents) para o título subir acima da
+   pesquisa; só o título muda de lugar no ecrã (não recebe foco), por isso a
+   ordem do teclado continua a do ecrã. */
+.collection-list__wrap:has(> .wsb-barra-lista) {
+  display: flex;
+  flex-direction: column;
+  > .wsb-barra-lista { display: contents; }
+  > .wsb-barra-lista > .wsb-barra-lista-titulo { order: 1; }
+  > .list-controls { order: 2; }
+  > .wsb-barra-lista > .wsb-selecao { order: 3; }
+  > .wsb-barra-lista ~ * { order: 4; }
+}
+/* O título abre o retângulo: a linha de cima, com «REGISTOS» por cima dela. */
+.wsb-barra-lista-titulo {
+  margin: 10px 0 0;
+  padding: 0 16px;
+  height: 22px;
+  border: 1px solid var(--wsb-caixa-borda);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  line-height: 0;
+  > span { @extend %wsb-titulo-texto; display: inline-block; vertical-align: top; margin-left: -6px; transform: translateY(-50%); }
+}
+.collection-list__wrap:has(> .wsb-barra-lista) > .list-controls,
+.wsb-barra-lista > .wsb-selecao,
+.collection-list__wrap > .wsb-barra-lista ~ * {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-left: 1px solid var(--wsb-caixa-borda);
+  border-right: 1px solid var(--wsb-caixa-borda);
+}
+.collection-list__wrap:has(> .wsb-barra-lista) > .list-controls { padding-bottom: 12px; }
+.wsb-barra-lista > .wsb-selecao { padding-bottom: 16px; }
+/* A margem da tabela não sai pelo fundo (deixava a borda interrompida). */
+.collection-list__wrap > .wsb-barra-lista ~ .collection-list__tables { display: flow-root; }
+.collection-list__wrap > .wsb-barra-lista ~ :last-child {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--wsb-caixa-borda);
+  border-radius: 0 0 12px 12px;
+}
+
+.wsb-criar-novo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  background: #202d4b;
+  color: #ffffff;
+
+  &:hover { background: #374468; color: #ffffff; }
+  &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+}
+
+html[data-theme='dark'] .wsb-criar-novo {
+  background: #b9c6ec;
+  color: #0a1835;
+
+  &:hover { background: #d9e2ff; color: #0a1835; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Todos os botões numa só fila, por ordem fixa:
+   contagem · Selecione tudo · Editar · Publicar · Despublicar · Eliminar. */
+.wsb-selecao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
+  /* O Payload encosta a seleção à direita do título; aqui fica por baixo de
+     "Criar novo", e os grupos e o invólucro de "Editar" não fazem caixa própria. */
+  .list-selection,
+  .list-selection__actions,
+  .edit-many { display: contents; }
+
+  /* Os traços "—" entre grupos dão lugar ao espaço entre botões. */
+  .list-selection > span:not(:first-child) { display: none; }
+
+  /* "1 selecionado": o mesmo tamanho dos botões, sem ação. */
+  .list-selection > span:first-child {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--theme-elevation-100);
+    color: var(--theme-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .list-selection__button { order: 4; }
+  #select-all-across-pages,
+  .list-selection--vazia .list-selection__actions:first-of-type .list-selection__button { order: 1; }
+  /* «Criar novo» logo antes de «Editar» (pedido de 11-11-2026). */
+  > .wsb-criar-novo { order: 2; }
+  .edit-many .list-selection__button,
+  .wsb-editar-um,
+  .list-selection--vazia .list-selection__actions:last-of-type .list-selection__button:first-child { order: 3; }
+  .list-selection__button.delete-documents__toggle { order: 5; }
+
+  .list-selection__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 12px;
+    background: var(--theme-elevation-50);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    .btn__content, .btn__label { color: inherit; }
+
+    &:hover:not(:disabled) { border-color: var(--theme-elevation-300); background: var(--theme-elevation-100); }
+    &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+  }
+
+  .delete-documents__toggle:not(:disabled) { color: var(--wsb-sair); }
+  .delete-documents__toggle:not(:disabled):hover { border-color: var(--wsb-sair); }
+}
+
+/* Janela "Confirmar publicação / despublicação" (PublicacaoSelecao.tsx). */
+.wsb-publicacao-corpo {
+  p { margin: 0 0 8px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 2px 0; font-weight: 600; }
+  .wsb-publicacao-nota { color: var(--theme-elevation-650); font-size: 13px; }
+}
+
+/* O "Editar" em massa do Payload (campo a campo, para vários registos) nunca
+   aparece: o nosso "Editar" só funciona com um registo (BarraLista.tsx). */
+.wsb-selecao .edit-many .list-selection__button { display: none; }
+
+/* Sem seleção: a contagem a cinzento ("Selecione tudo" funciona). */
+.wsb-selecao .list-selection--vazia > span:first-child { color: var(--theme-elevation-500); font-weight: 500; }
+
+/* Botões que não se podem usar agora: visíveis mas a cinzento. */
+.wsb-selecao .list-selection__button:disabled {
+  border-color: var(--theme-elevation-100);
+  background: transparent;
+  color: var(--theme-elevation-500);
+  font-weight: 500;
+  cursor: not-allowed;
+}
+
+/* Modo escuro (o claro fica como está): caixas de seleção e cabeçalhos das
+   colunas mais claros, para se verem sobre o fundo azul-marinho. */
+html[data-theme='dark'] .collection-list .table {
+  .checkbox-input:not(.checkbox-input--checked) .checkbox-input__input {
+    border-color: #9096a1;
+    background: #1a2438;
+  }
+
+  .checkbox-input:not(.checkbox-input--checked):hover .checkbox-input__input {
+    border-color: #c3c9d4;
+  }
+
+  thead th,
+  thead th .field-label {
+    color: #c3c9d4;
+  }
+
+  .sort-column__button {
+    color: #c3c9d4;
+    opacity: 0.85;
+
+    &:hover { opacity: 1; }
+    &.sort-column--active { color: #ffffff; opacity: 1; }
+  }
+}
+
+/* Títulos em Source Serif 4, como no site; corpo em Work Sans (MarcaAdmin.tsx). */
+.doc-header__title,
+.collection-list__header h1,
+.dashboard h1,
+.dashboard h2,
+.render-title,
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------
+   Identidade da MOZAI no back-office: menu lateral em grupos com cor
+   (MenuLateralCliente.tsx) e botões do topo com contorno (BotoesTopo.tsx).
+   Cores dos grupos e ícones: as da MOZAI, mais escuras no modo claro para
+   manter o contraste AA.
+   ------------------------------------------------------------------ */
+:root {
+  --wsb-indigo: #4f46e5; --wsb-esmeralda: #047857; --wsb-ambar: #b45309; --wsb-ceu: #0369a1; --wsb-rosa: #be123c; --wsb-violeta: #6d28d9; --wsb-teal: #0f766e;
+  --wsb-indigo-rgb: 79, 70, 229; --wsb-esmeralda-rgb: 4, 120, 87; --wsb-ambar-rgb: 180, 83, 9; --wsb-ceu-rgb: 3, 105, 161; --wsb-rosa-rgb: 190, 18, 60; --wsb-violeta-rgb: 109, 40, 217; --wsb-teal-rgb: 15, 118, 110;
+  --wsb-sair: #b91c1c;
+}
+html[data-theme='dark'] {
+  --wsb-indigo: #818cf8; --wsb-esmeralda: #34d399; --wsb-ambar: #fbbf24; --wsb-ceu: #38bdf8; --wsb-rosa: #fb7185; --wsb-violeta: #a78bfa; --wsb-teal: #2dd4bf;
+  --wsb-indigo-rgb: 99, 102, 241; --wsb-esmeralda-rgb: 16, 185, 129; --wsb-ambar-rgb: 245, 158, 11; --wsb-ceu-rgb: 14, 165, 233; --wsb-rosa-rgb: 244, 63, 94; --wsb-violeta-rgb: 167, 139, 250; --wsb-teal-rgb: 45, 212, 191;
+  --wsb-sair: #f87171;
+}
+
+.wsb-menu .wsb-menu-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  padding: 24px 16px 20px;
+  min-height: 100%;
+}
+
+.wsb-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--theme-elevation-700);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+
+  &:hover {
+    background: var(--theme-elevation-100);
+    color: var(--theme-text);
+  }
+
+  &.ativo {
+    background: rgba(var(--wsb-indigo-rgb), .12);
+    border-color: rgba(var(--wsb-indigo-rgb), .28);
+    color: var(--theme-text);
+    font-weight: 700;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wsb-indigo);
+    outline-offset: 1px;
+  }
+}
+
+.wsb-menu-inicio {
+  border-color: var(--theme-elevation-150);
+}
+
+/* Menus CRM e ERP: a entrada abre o LawFlow noutro separador (MenuLateralCliente.tsx, Painel.tsx). */
+.wsb-menu-externo {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .7;
+}
+
+.wsb-menu-icone {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  @each $cor in "indigo", "esmeralda", "ambar", "ceu", "rosa", "violeta", "teal" {
+    &.cor-#{$cor} { color: var(--wsb-#{$cor}); }
+  }
+}
+
+.wsb-grupo,
+.wsb-menu-link,
+.wsb-perfil-cartao {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.wsb-grupo {
+  padding: 6px;
+  border: 1px solid;
+  border-radius: 16px;
+  transition: background-color .15s ease, border-color .15s ease;
+
+  @each $cor in "indigo", "esmeralda", "ambar", "ceu", "rosa", "violeta", "teal" {
+    &.wsb-grupo--#{$cor} {
+      border-color: rgba(var(--wsb-#{$cor}-rgb), .2);
+
+      &.ativo {
+        border-color: rgba(var(--wsb-#{$cor}-rgb), .5);
+        background: rgba(var(--wsb-#{$cor}-rgb), .08);
+      }
+
+      .wsb-grupo-cabecalho { color: var(--wsb-#{$cor}); }
+    }
+  }
+}
+
+.wsb-grupo-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover { background: var(--theme-elevation-100); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+}
+
+.wsb-grupo-seta {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .8;
+}
+
+.wsb-grupo-itens[hidden] {
+  display: none;
+}
+
+.wsb-grupo-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px 4px;
+}
+
+/* Cartão de perfil no fim do menu, como na MOZAI. */
+.wsb-perfil-cartao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 16px;
+  color: var(--theme-text);
+  text-decoration: none;
+
+  &:hover, &.ativo { border-color: rgba(var(--wsb-indigo-rgb), .5); background: rgba(var(--wsb-indigo-rgb), .08); }
+  &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 1px; }
+}
+
+.wsb-perfil-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong { font-size: 13px; line-height: 18px; }
+  span { overflow: hidden; color: var(--theme-elevation-600); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.wsb-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(var(--wsb-indigo-rgb), .45);
+  border-radius: 50%;
+  background: rgba(var(--wsb-indigo-rgb), .14);
+  color: var(--wsb-indigo);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+
+  &--pequeno { width: 26px; height: 26px; font-size: 10px; }
+}
+
+/* Botões do topo: Modo · Local · Sair · Perfil */
+.wsb-topo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 12px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { border-color: var(--theme-elevation-300); background: var(--theme-elevation-100); }
+  &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wsb-topo-seta { width: 14px; height: 14px; opacity: .7; }
+}
+
+.wsb-tema-toggle svg { color: var(--wsb-ambar); }
+.wsb-topo-local > .wsb-topo-btn > svg:first-child { color: var(--wsb-ceu); }
+.wsb-topo-sair { color: var(--wsb-sair); }
+.wsb-topo-sair:hover { border-color: var(--wsb-sair); color: var(--wsb-sair); }
+
+.wsb-topo-local { position: relative; }
+
+.wsb-topo-lista {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 210px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 12px;
+  background: var(--theme-elevation-0);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, .35);
+  list-style: none;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { background: var(--theme-elevation-100); outline: none; }
+    &[aria-selected='true'] { color: var(--wsb-indigo); font-weight: 700; }
+  }
+}
+
+.wsb-topo-codigo { color: var(--theme-elevation-600); font-size: 11px; letter-spacing: .06em; }
+
+/* O seletor de língua original do Payload dá lugar ao botão Local (mesma função). */
+.app-header__localizer,
+.app-header__localizer-spacing {
+  display: none !important;
+}
+
+/* A ligação da conta (Perfil) deixa de ser só um círculo: é o último botão do topo. */
+.app-header__account {
+  width: auto !important;
+  height: auto !important;
+  margin-left: 6px;
+  border-radius: 12px !important;
+  overflow: visible !important;
+  text-decoration: none;
+}
+
+.app-header__actions {
+  gap: 6px;
+}
+
+@media (max-width: 1024px) {
+  .wsb-topo-btn > span:not(.wsb-avatar) { display: none; }
+  .wsb-topo-btn { padding: 0 12px; }
+}
+
+/* Logotipo no ecrã de login do painel: ficheiro original no tema claro,
+   versão invertida oficial no tema escuro (o Payload marca <html data-theme>). */
+.wsb-logo {
+  display: inline-flex;
+
+  img,
+  video {
+    display: block;
+    height: 64px;
+    width: auto;
+  }
+}
+
+.wsb-logo-escuro {
+  display: none !important;
+}
+
+html[data-theme='dark'] {
+  .wsb-logo-claro {
+    display: none !important;
+  }
+
+  .wsb-logo-escuro {
+    display: block !important;
+  }
+
+  /* Sem versão para o modo escuro (Marca): o logotipo do modo claro numa placa branca. */
+  .wsb-logo--placa {
+    background: #ffffff;
+    padding: 6px 8px;
+    border-radius: 4px;
+
+    .wsb-logo-claro {
+      display: block !important;
+    }
+  }
+}
+
+/* Painel (Painel.tsx): um retângulo com a cor de cada área, como na MOZAI. */
+.wsb-painel {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.wsb-painel-cabecalho {
+  margin-bottom: 24px;
+
+  h1 { margin: 0 0 4px; }
+  p { margin: 0; color: var(--theme-elevation-600); }
+}
+
+.wsb-painel-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wsb-painel-area.wsb-grupo {
+  padding: 16px 18px 18px;
+  border-radius: 20px;
+}
+
+.wsb-painel-area-titulo {
+  margin: 0 0 14px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+@each $cor in "indigo", "esmeralda", "ambar", "ceu", "rosa", "violeta", "teal" {
+  .wsb-grupo--#{$cor} .wsb-painel-area-titulo { color: var(--wsb-#{$cor}); }
+}
+
+.wsb-painel-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wsb-painel-cartao {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 14px;
+  background: var(--theme-elevation-50);
+  transition: border-color .15s ease, background-color .15s ease;
+
+  &:hover { border-color: var(--theme-elevation-300); background: var(--theme-elevation-100); }
+}
+
+.wsb-painel-ligacao {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  color: var(--theme-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: -2px; border-radius: 14px; }
+
+  .wsb-menu-icone { width: 20px; height: 20px; }
+}
+
+.wsb-painel-criar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  border-left: 1px solid var(--theme-elevation-150);
+  color: var(--theme-elevation-700);
+
+  &:hover { color: var(--theme-text); background: var(--theme-elevation-150); border-radius: 0 14px 14px 0; }
+  &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: -2px; }
+
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+}
+
+/* Definições > Tema: botão "Repor as cores iniciais" (ReporCores.tsx). */
+.wsb-repor-cores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 24px;
+
+  .wsb-topo-btn:disabled { color: var(--theme-elevation-500); cursor: not-allowed; }
+  .wsb-topo-btn:disabled:hover { border-color: var(--theme-elevation-150); background: var(--theme-elevation-50); }
+  p { margin: 0; color: var(--theme-elevation-650); font-size: 13px; }
+}
+
+/* Artigos & Publicações: ligação ao texto da página /artigos (TextoPaginaArtigos.tsx). */
+/* Quadros do topo das listas (Equipa, Áreas, Artigos, Agendamentos): por baixo do título, como a descrição das outras listas. */
+.wsb-texto-pagina { padding-top: 4px; margin-bottom: 8px; }
+
+/* Edição de um registo, modo escuro (o claro não muda): o valor que já está
+   gravado aparece a cinzento, para se ver que é o valor atual e que pode ser
+   alterado; passa a branco ao escrever no campo e fica branco depois de mudado
+   (MarcaAdmin.tsx marca o campo com data-wsb-alterado). #9da3ae sobre #141d32
+   tem contraste 6,9:1 (AA). */
+html[data-theme='dark'] :is(.collection-edit, .global-edit) {
+  :is(input:not([type='checkbox']):not([type='radio']):not(.rs__input), textarea, .ContentEditable__root):not(:focus):not([data-wsb-alterado] *),
+  :is(.rs__single-value, .rs__multi-value__label, .relationship--single-value):not(.react-select:focus-within *):not([data-wsb-alterado] *) {
+    color: #9da3ae;
+  }
+}
+
+/* Coleções com aprovação: aviso para quem não é Sócio (AvisoRascunho.tsx). */
+.wsb-aviso-rascunho {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--theme-elevation-150);
+  border-left: 4px solid var(--wsb-ambar);
+  border-radius: 8px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    fill: none;
+    stroke: var(--wsb-ambar);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  p { margin: 0; font-size: 14px; line-height: 1.5; }
+}
+
+/* Topo do formulário noutra língua que não o PT (EstadoTraducao.tsx). */
+.wsb-traducao {
+  border-left-color: var(--wsb-ceu);
+  svg { stroke: var(--wsb-ceu); }
+  .wsb-traducao__falta { margin-top: 6px; }
+  .wsb-traducao__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .wsb-traducao__nota { font-size: 13px; color: var(--theme-elevation-800); }
+}
+
+/* Administração > Rascunhos: verde sem pedidos, vermelho com pedidos por aprovar
+   (Painel, menu lateral). O texto diz o estado; a cor nunca é o único sinal. */
+.wsb-painel-cartao--ok { border-color: rgba(var(--wsb-esmeralda-rgb), .55); background: rgba(var(--wsb-esmeralda-rgb), .08); }
+.wsb-painel-cartao--alerta { border-color: rgba(var(--wsb-rosa-rgb), .7); background: rgba(var(--wsb-rosa-rgb), .1); }
+.wsb-painel-cartao--ok:hover { border-color: var(--wsb-esmeralda); background: rgba(var(--wsb-esmeralda-rgb), .14); }
+.wsb-painel-cartao--alerta:hover { border-color: var(--wsb-sair); background: rgba(var(--wsb-rosa-rgb), .16); }
+.wsb-estado-rascunhos {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+:is(.wsb-painel-cartao--ok, .wsb-menu-link--ok) .wsb-estado-rascunhos { color: var(--wsb-esmeralda); border: 1px solid currentColor; }
+:is(.wsb-painel-cartao--alerta, .wsb-menu-link--alerta) .wsb-estado-rascunhos { color: #fff; background: var(--wsb-sair); }
+html[data-theme='dark'] :is(.wsb-painel-cartao--alerta, .wsb-menu-link--alerta) .wsb-estado-rascunhos { color: #1a0505; }
+.wsb-menu-link--alerta .wsb-menu-icone { stroke: var(--wsb-sair); }
+.wsb-menu-link--ok .wsb-menu-icone { stroke: var(--wsb-esmeralda); }
+
+/* Topo: notificações do Sócio (NotificacoesTopo.tsx). */
+.wsb-notificacoes { position: relative; }
+.wsb-notificacoes .wsb-topo-btn { position: relative; }
+.wsb-notificacoes--alerta { border-color: var(--wsb-sair) !important; }
+.wsb-notificacoes--alerta svg { stroke: var(--wsb-sair); }
+.wsb-notificacoes-contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--wsb-sair);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+html[data-theme='dark'] .wsb-notificacoes-contador { color: #1a0505; }
+.wsb-notificacoes-lista {
+  right: 0;
+  left: auto;
+  width: min(340px, 90vw);
+  padding: 8px;
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--theme-text);
+    text-decoration: none;
+    &:hover, &:focus-visible { background: var(--theme-elevation-100); }
+    span { color: var(--theme-elevation-650); font-size: 12px; }
+  }
+}
+.wsb-notificacoes-titulo { margin: 4px 10px 8px; font-size: 13px; font-weight: 700; }
+.wsb-notificacoes-todos {
+  display: block;
+  margin-top: 6px;
+  padding: 10px;
+  border-top: 1px solid var(--theme-elevation-150);
+  color: var(--theme-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Administração > Rascunhos > pedido: antes e depois (ComparacaoRascunho.tsx). */
+.wsb-rascunho {
+  margin: 0 0 32px;
+  h2 { margin: 0 0 6px; font-size: 20px; }
+}
+.wsb-rascunho-ajuda, .wsb-rascunho-vazio { margin: 0 0 16px; color: var(--theme-elevation-650); font-size: 14px; }
+.wsb-rascunho-tabela-wrap { overflow-x: auto; border: 1px solid var(--theme-elevation-150); border-radius: 10px; }
+.wsb-rascunho-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--theme-elevation-150); text-align: left; vertical-align: top; white-space: pre-wrap; }
+  thead th { background: var(--theme-elevation-50); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  tbody th { width: 22%; font-weight: 600; }
+  td { width: 39%; }
+  tr:last-child > * { border-bottom: 0; }
+  del { background: rgba(var(--wsb-rosa-rgb), .16); color: inherit; text-decoration: line-through; text-decoration-thickness: 2px; }
+  ins { background: rgba(var(--wsb-esmeralda-rgb), .18); color: inherit; text-decoration: underline; text-decoration-thickness: 2px; }
+  em { color: var(--theme-elevation-600); }
+}
+.wsb-rascunho-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  .wsb-topo-btn { min-height: 44px; }
+  .wsb-topo-btn:disabled { opacity: .6; cursor: progress; }
+}
+.wsb-rascunho-aprovar { border-color: var(--wsb-esmeralda) !important; color: var(--wsb-esmeralda) !important; font-weight: 700; }
+.wsb-rascunho-rejeitar { border-color: var(--wsb-sair) !important; color: var(--wsb-sair) !important; }
+
+/* Menus > Agendamentos: filtros e cópia de segurança (FiltrosAgendamentos.tsx). */
+.wsb-agendamentos-barra { display: flex; flex-direction: column; gap: 14px; padding-top: 16px; margin-bottom: 4px; }
+.wsb-agendamentos-barra > .wsb-topo-btn { align-self: flex-start; }
+.wsb-agendamentos-filtros { display: flex; flex-direction: column; gap: 12px; }
+.wsb-filtros, .wsb-copia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 12px;
+  background: var(--theme-elevation-50);
+}
+.wsb-copia legend, .wsb-filtros legend { padding: 0 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.wsb-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  label { font-size: 12px; font-weight: 600; color: var(--theme-elevation-700); }
+  select, input {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--theme-elevation-400);
+    border-radius: 8px;
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 14px;
+  }
+  select:focus-visible, input:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 1px; }
+}
+.wsb-filtros-botoes { display: flex; flex-wrap: wrap; gap: 8px; .wsb-topo-btn { min-height: 44px; } .wsb-topo-btn:disabled { opacity: .6; cursor: not-allowed; } }
+.wsb-filtros-nota { flex-basis: 100%; margin: 0; color: var(--theme-elevation-650); font-size: 13px; }
+.wsb-filtros-erro { flex-basis: 100%; margin: 0; color: var(--wsb-sair); font-size: 13px; font-weight: 600; }
+
+/* O número de pedidos fica visível mesmo quando o topo esconde os textos dos botões. */
+.wsb-topo-btn > span.wsb-notificacoes-contador { display: inline-grid; }
+.wsb-menu-link .wsb-estado-rascunhos { min-width: 22px; padding: 1px 6px; text-align: center; }
+.wsb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wsb-painel-ligacao .wsb-estado-rascunhos { flex: none; max-width: 48%; white-space: normal; text-align: center; line-height: 1.25; }
+
+/* Menus > Agendamentos: "Visível no site" (VisibilidadeAgendamento.tsx). */
+.wsb-agendamento-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 4px; }
+.wsb-visibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-left-width: 4px;
+  border-radius: 10px;
+  background: var(--theme-elevation-50);
+  p { margin: 0; color: var(--theme-elevation-650); font-size: 13px; max-width: 60ch; }
+}
+.wsb-visibilidade--sim { border-left-color: var(--wsb-esmeralda); }
+.wsb-visibilidade--nao { border-left-color: var(--theme-elevation-400); }
+.wsb-visibilidade-interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  input { width: 20px; height: 20px; accent-color: var(--wsb-esmeralda); cursor: pointer; }
+  input:disabled { cursor: not-allowed; }
+  input:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+}
+
+/* Definições > Links: avisos sobre o conteúdo da página do link (ConteudoDoLink.tsx). */
+.wsb-conteudo-link { margin: -8px 0 24px; p { margin: 0; color: var(--theme-elevation-650); font-size: 13px; } }
+
+/* Definições > Links > um link: "Editar Menu" · "Editar página" à esquerda do "Guardar" (ControlosDoLink).
+   Na edição, o separador "Editar Menu" do topo repete o que está na barra e fica escondido. */
+/* "Editar" na barra do "Guardar" (EditarJunto.tsx): o separador "Editar" do topo repete-o e fica escondido. */
+.template-default:has(.wsb-editar-ativo) .doc-tabs .doc-tab--active { display: none; }
+.wsb-editar-ativo { cursor: default; }
+/* O olho da pré-visualização passa para antes do "Editar", que assim fica encostado ao "Guardar". */
+.doc-controls__controls:has(.wsb-editar-ativo) .live-preview-toggler { order: -1; }
+.wsb-controlos-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .wsb-controlos-link__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    border: 1px solid var(--theme-elevation-250);
+    color: var(--theme-text);
+    text-decoration: none;
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &:hover { background: var(--theme-elevation-100); }
+    &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+  }
+}
+
+/* Menus: quadro «Menu do site» (MenuDoSite.tsx). */
+.wsb-menu-site {
+  margin: 0 0 24px;
+  border: 1px solid var(--theme-elevation-150);
+  border-left: 4px solid var(--wsb-indigo);
+  border-radius: 10px;
+  background: var(--theme-elevation-50);
+
+  details > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    min-height: 44px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::before { content: '›'; font-weight: 700; transition: transform .15s ease; }
+    &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: -2px; border-radius: 10px; }
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+}
+.wsb-menu-site-titulo { font-size: 14px; font-weight: 700; }
+.wsb-menu-site-estado { margin: 0; color: var(--theme-elevation-650); font-size: 13px; }
+.wsb-menu-site > .wsb-menu-site-titulo, .wsb-menu-site > .wsb-menu-site-estado { display: block; padding: 0 16px; }
+.wsb-menu-site > .wsb-menu-site-titulo { padding-top: 12px; }
+.wsb-menu-site > .wsb-menu-site-estado { padding-bottom: 12px; }
+.wsb-menu-site-corpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding: 4px 16px 16px;
+  fieldset { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; border: 0; min-width: min(420px, 100%); }
+  fieldset:disabled { opacity: .7; }
+  .wsb-topo-btn { align-self: flex-start; min-height: 44px; }
+}
+/* Listas: um só quadro «Menu X –» com dois retângulos (entrada nos menus; título, introdução, blocos e SEO). */
+.wsb-menu-site-entrada { display: contents; }
+.wsb-menu-site-corpo--caixas { flex-direction: column; gap: 12px; }
+.wsb-menu-site-caixa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 14px 16px;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 8px;
+  background: var(--theme-elevation-0);
+  > .wsb-menu-site-caixa-titulo, > .wsb-menu-site-nota { flex-basis: 100%; }
+}
+.wsb-menu-site-caixa-titulo { margin: 0; font-size: 13px; font-weight: 700; }
+/* «‹ Voltar a …» no topo das páginas abertas a partir de outro menu (BotaoVoltar.tsx). */
+.wsb-voltar { margin-bottom: 16px; }
+.wsb-voltar-btn::before { content: '‹'; font-weight: 700; font-size: 16px; line-height: 1; }
+/* «Gravar menu»: contorno bem visível no modo escuro (pedido de 10-11-2026). */
+[data-theme='dark'] .wsb-menu-site-corpo .wsb-topo-btn { border-color: var(--theme-elevation-500); }
+/* «Menu …: Título, Introdução, blocos de textos e SEO»: seta à esquerda, como no quadro do menu. */
+.wsb-pagina-btn::before { content: '›'; font-weight: 700; }
+/* «Visível no site» em primeiro lugar (InterruptorVisivel.tsx). */
+.wsb-campo-visivel { margin-bottom: var(--spacing-field, 24px); }
+.wsb-visibilidade-topo { margin-bottom: 12px; }
+.wsb-campo-visivel .wsb-visibilidade-topo, .wsb-lista-cabeca .wsb-visibilidade-topo { margin-bottom: 0; }
+.wsb-lista-cabeca .wsb-visibilidade-topo { align-self: stretch; }
+.wsb-descricao-lista { margin: 0; color: var(--theme-elevation-800); font-size: 14px; }
+.wsb-menu-site-linha { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.wsb-menu-site-texto { flex: 1; min-width: 220px; }
+.wsb-menu-site-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  input { width: 18px; height: 18px; accent-color: var(--wsb-indigo); }
+}
+.wsb-menu-site-nota { margin: 0; color: var(--theme-elevation-650); font-size: 13px; }
+.wsb-menu-site-ordem {
+  font-size: 13px;
+  p { margin: 0 0 6px; color: var(--theme-elevation-650); }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  li span { display: inline-block; min-width: 32px; color: var(--theme-elevation-600); font-variant-numeric: tabular-nums; }
+  li[aria-current='true'] { font-weight: 700; color: var(--wsb-indigo); }
+}
+.wsb-lista-cabeca { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 4px; .wsb-menu-site { margin: 0; } > .wsb-topo-btn { align-self: flex-start; } }
+.wsb-agendamento-topo .wsb-menu-site { flex-basis: 100%; margin: 0; }
+
+/* Plataforma > Cobranças: gerar a cobrança de um mês (GerarCobranca.tsx). */
+.wsb-gerar-cobranca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+
+  label { font-weight: 500; }
+  input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--theme-elevation-400);
+    border-radius: 4px;
+    background: var(--theme-input-bg);
+    color: var(--theme-text);
+    font: inherit;
+  }
+}
+
+/* Painel: aviso de secção sem acesso (GuardaModulo.tsx). */
+.wsb-painel-aviso {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--theme-elevation-300);
+  border-left: 4px solid var(--theme-warning-500);
+  border-radius: 4px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
+}
+
+/* Retângulos por tema (pedido de 11-11-2026): cada grupo de primeiro nível de
+   uma página do back-office (caixa() em fields/common.ts, SEO, E-mails…) é um
+   retângulo, em vez das linhas de separação do Payload. */
+:root { --wsb-caixa-borda: var(--theme-elevation-200); }
+.document-fields__edit .group-field--top-level {
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid var(--wsb-caixa-borda);
+  border-radius: 12px;
+  > .group-field__wrap > .render-fields > :last-child,
+  > .group-field__wrap > .render-fields > .field-type:last-child { margin-bottom: 0; }
+}
+.wsb-caixa > .group-field__wrap > .group-field__header:empty { display: none; }
+.wsb-caixa .wsb-menu-site, .wsb-caixa .wsb-campo-visivel { margin-bottom: 16px; }
+.wsb-caixa .render-fields > :last-child .wsb-menu-site { margin-bottom: 0; }
+/* Listas: «Visível no site» e o quadro do menu no mesmo retângulo (TopoLista.tsx, BarraAgendamentos.tsx). */
+.wsb-lista-cabeca {
+  padding: 16px;
+  border: 1px solid var(--wsb-caixa-borda);
+  border-radius: 12px;
+}
+/* Separadores dentro de um retângulo (Início): sem as margens negativas do Payload, que os faziam sair da caixa. */
+.wsb-caixa .tabs-field { margin-left: 0; margin-right: 0; }
+.wsb-caixa .tabs-field__content-wrap { padding-left: 0; padding-right: 0; }
+.wsb-caixa .tabs-field__tabs::before, .wsb-caixa .tabs-field__tabs::after { display: none; }
+
+/* ------------------------------------------------------------------
+   Títulos dos retângulos na linha de cima, em maiúsculas (pedido de 11-11-2026),
+   como «Cópia de segurança dos agendamentos passados».
+   ------------------------------------------------------------------ */
+.document-fields__edit .group-field--top-level {
+  position: relative;
+  margin-top: 12px;
+  > .group-field__wrap > .group-field__header .group-field__title { @extend %wsb-titulo-na-borda; }
+  > .group-field__wrap > .group-field__header { margin-top: 0; }
+}
+/* Quadro do menu: «ONDE APARECE NO WEBSITE» e «EDITAR E / OU PUBLICAR». O texto
+   assenta na linha: metade sobre o fundo do quadro, metade sobre o retângulo. */
+.wsb-menu-site-caixa { position: relative; margin-top: 10px; padding-top: 22px; }
+.wsb-menu-site-caixa > .wsb-menu-site-caixa-titulo {
+  @extend %wsb-titulo-na-borda;
+  background: linear-gradient(to bottom, var(--theme-elevation-50) 50%, var(--theme-elevation-0) 50%);
+}
+
+/* «Visível no site» e o quadro do menu num só retângulo, com um só azul, como a
+   cópia de segurança (listas e páginas: Contactos, Início, Sobre Nós…). */
+.wsb-lista-cabeca,
+.document-fields__edit .group-field--top-level.wsb-caixa--site {
+  border-color: var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+  .wsb-visibilidade, .wsb-menu-site { border: 0; border-radius: 0; background: transparent; }
+  .wsb-visibilidade { padding: 0 0 8px; }
+  .wsb-menu-site { margin: 0; border-top: 1px solid var(--theme-elevation-150); }
+  .wsb-menu-site details > summary { padding-left: 0; padding-right: 0; }
+  .wsb-menu-site-corpo { padding-left: 0; padding-right: 0; }
+}
+.wsb-lista-cabeca { gap: 0; }
+.document-fields__edit .wsb-caixa--site .wsb-campo-visivel { margin-bottom: 0; }
+
+/* Coluna da direita com «Slug» (páginas, áreas, artigos, equipa): um retângulo
+   «Definições sobre a página» do Slug ao último campo. */
+.document-fields__sidebar-fields:has(#field-slug) > .render-fields {
+  position: relative;
+  margin-top: 12px;
+  padding: 26px 16px 4px;
+  border: 1px solid var(--wsb-caixa-borda);
+  border-radius: 12px;
+  &::before { @extend %wsb-titulo-na-borda; content: 'Definições sobre a página'; }
+}
+
+/* A minha conta (botão do utilizador, no fundo do menu da esquerda): um
+   retângulo «Definições do utilizador» à volta das duas colunas. */
+.document-fields:has(.payload-settings) {
+  position: relative;
+  box-sizing: border-box;
+  width: auto;
+  margin: 32px var(--gutter-h, 60px) 40px;
+  /* Margens interiores mais curtas: o retângulo já dá o afastamento. */
+  > * { --gutter-h: 24px; }
+  border: 1px solid var(--wsb-caixa-borda);
+  border-radius: 12px;
+  &::before { @extend %wsb-titulo-na-borda; content: 'Definições do utilizador'; z-index: 1; }
+}
+
+/* «Status · Última modificação · Criado» à direita, na linha do «‹ Voltar a …»,
+   alinhados à direita com o «Publicar alterações» (pedido de 11-11-2026). Só
+   quando o «Voltar» é a última linha do cabeçalho; no telemóvel ficam onde estão. */
+@media (min-width: 1024px) {
+  .template-default__wrap:has(.doc-header__after-header > .wsb-voltar:last-child) {
+    .doc-controls__wrapper { position: relative; }
+    .doc-controls__meta {
+      position: absolute;
+      right: 42px;
+      bottom: calc(100% + 50px);
+      width: auto;
+      max-width: calc(100% - 300px);
+      margin: 0;
+      justify-content: flex-end;
+    }
+  }
+}
+
+/* Modo escuro: a barra dos botões (Visualizar, Editar, Guardar, Publicar
+   alterações) num azul mais claro, sempre, apareçam os botões que aparecerem
+   (pedido de 11-11-2026). */
+html[data-theme='dark'] .doc-controls { background: #1b2847; }
+
+/* Listas vazias: sem o «Criar Menu», «Criar Agendamento»… do Payload, que abria
+   o mesmo que «+ Criar novo» do retângulo «Registos» (pedido de 11-11-2026). */
+.collection-list__wrap:has(.wsb-barra-lista) .no-results__actions { display: none; }
+
+/* Agendamentos: os filtros dentro do retângulo «Registos», entre a pesquisa e os
+   botões, num retângulo interior com o título «Filtros» (pedido de 11-11-2026).
+   No código já estão entre a pesquisa e os botões: a ordem do teclado é a do ecrã. */
+.collection-list__wrap:has(> .wsb-barra-lista) > .wsb-filtros-registos {
+  order: 2;
+  margin: 0;
+  padding: 4px 16px 16px;
+  border-left: 1px solid var(--wsb-caixa-borda);
+  border-right: 1px solid var(--wsb-caixa-borda);
+}
+.wsb-filtros-registos .wsb-filtros legend { text-transform: none; letter-spacing: normal; }
+
+/* Plataforma > CRM e ERP (LawFlow): estado da ligação, só de leitura (plano CRM/ERP, fase 6). */
+.wsb-estado-lawflow {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--theme-elevation-150);
+  border-left-width: 4px;
+  border-radius: 10px;
+  background: var(--theme-elevation-50);
+  h3 { margin: 0 0 6px; font-size: 15px; }
+  p { margin: 0 0 10px; color: var(--theme-elevation-650); font-size: 13px; max-width: 70ch; }
+  ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--theme-elevation-0);
+    font-size: 13px;
+  }
+  strong { font-weight: 700; }
+}
+.wsb-estado-lawflow--desligado { border-left-color: var(--theme-elevation-400); }
+.wsb-estado-lawflow--incompleto { border-left-color: var(--wsb-ambar); }
+.wsb-estado-lawflow--ligado { border-left-color: var(--wsb-esmeralda); }
+.wsb-estado-lawflow__ok strong { color: var(--wsb-esmeralda); }
+.wsb-estado-lawflow__falta strong { color: var(--wsb-ambar); }
+.wsb-estado-lawflow__nota { margin-bottom: 0 !important; font-size: 12px !important; }
+
+/* Definições › Textos do site: um campo por texto (CampoTextosSite.tsx). */
+.wsb-textos-site .field-type { margin-bottom: 22px; }
+.wsb-textos-site .field-description { margin-top: 6px; }
+
+/* Definições › Traduções (components/admin/VistaTraducoesCliente.tsx) */
+.wsb-traducoes__vista {
+  padding-block: 24px 48px;
+  h1 { margin: 0 0 8px; }
+}
+.wsb-traducoes__intro { max-width: 70ch; color: var(--theme-elevation-800); margin: 0 0 16px; }
+.wsb-traducoes__linguas, .wsb-traducoes__botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.wsb-traducoes__estado { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 4px; color: var(--theme-elevation-800); }
+.wsb-traducoes__acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
+.wsb-traducoes__filtro select {
+  min-height: 40px; padding: 0 8px; border: 1px solid var(--theme-elevation-400); border-radius: 4px;
+  background: var(--theme-input-bg, var(--theme-elevation-0)); color: var(--theme-text);
+}
+.wsb-traducoes__progresso { min-height: 1.5em; margin: 8px 0; }
+.wsb-traducoes__erros { border: 1px solid var(--theme-error-500); border-radius: 4px; padding: 8px 12px; margin: 8px 0; }
+.wsb-traducoes__tabela {
+  width: 100%; border-collapse: collapse; margin-top: 8px;
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--theme-elevation-150); vertical-align: middle; }
+  th { font-weight: 600; }
+  a { color: var(--theme-text); }
+}
+.wsb-traducoes__selo {
+  display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 13px; white-space: nowrap;
+  border: 1px solid var(--theme-elevation-200);
+}
+.wsb-traducoes__selo--automatica { border-color: var(--theme-warning-500); }
+.wsb-traducoes__selo--revista { border-color: var(--theme-elevation-600); font-weight: 600; }
+.wsb-traducoes__selo--aprovada { border-color: var(--theme-success-500); }
+.wsb-traducoes__avisos { border: 1px solid var(--theme-warning-500); border-radius: 4px; padding: 8px 12px; margin: 8px 0; }
+.wsb-traducoes__campos {
+  margin-top: 4px; font-size: 13px; color: var(--theme-elevation-800);
+  summary { cursor: pointer; min-height: 24px; }
+  dl { margin: 6px 0 0; }
+  dt { font-weight: 600; margin-top: 4px; }
+  dd { margin: 0 0 4px; }
+}
+/* Quadro «Menu do site»: botão «Apagar» em cada entrada da ordem do menu */
+.wsb-menu-site-ordem li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.wsb-menu-site-apagar {
+  margin-left: auto; min-height: 32px; padding: 0 10px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--theme-error-500); background: transparent; color: var(--theme-error-500); font: inherit; font-size: 13px;
+}
+.wsb-menu-site-apagar:hover:not(:disabled) { background: var(--theme-error-500); color: var(--theme-elevation-0); }
+.wsb-menu-site-apagar:focus-visible { outline: 2px solid var(--theme-error-500); outline-offset: 2px; }
+.wsb-menu-site-aviso { color: var(--theme-elevation-700); font-size: 13px; }
+
+/* ------------------------------------------------------------------
+   Definições › Botões (ListaBotoes.tsx, pedido de 02-12-2026): a mesma
+   barra das listas (Escritórios), por esta ordem: contagem · Selecione tudo
+   · Adicionar um botão · Editar · Eliminar · Visualizar; tabela com caixas
+   de seleção; painéis «Editar» e «Visualizar» por baixo.
+   ------------------------------------------------------------------ */
+.wsb-lista-botoes-nota { margin: 0 0 12px; color: var(--theme-elevation-650); }
+
+.wsb-selecao--botoes {
+  margin-bottom: 12px;
+  > * { order: 0 !important; }
+  .wsb-contagem {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--theme-elevation-100);
+    color: var(--theme-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .wsb-contagem--vazia { color: var(--theme-elevation-500); font-weight: 500; }
+  .wsb-criar-novo { border: 0; cursor: pointer; font-family: inherit; }
+}
+
+.wsb-tabela-botoes-wrap { overflow-x: auto; }
+.wsb-tabela-botoes {
+  width: 100%;
+  border-collapse: collapse;
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--theme-elevation-100); vertical-align: middle; }
+  th { border-bottom-color: var(--theme-elevation-150); font-weight: 600; }
+  label { cursor: pointer; }
+  .wsb-col-escolha { width: 44px; }
+  /* Caixas de 20 px numa célula de 44 px: o alvo de toque fica com a linha toda pelo rótulo. */
+  input[type='checkbox'] { width: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: var(--wsb-indigo, #3b4a7a); }
+  tr.is-selecionada td { background: var(--theme-elevation-50); }
+}
+
+.wsb-estado-botao {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.wsb-estado-botao--defeito { background: var(--theme-elevation-100); color: var(--theme-elevation-800); }
+.wsb-estado-botao--alterado { background: #e3e8f6; color: #202d4b; }
+.wsb-estado-botao--erro { background: #fde8e8; color: #9b1c1c; }
+html[data-theme='dark'] .wsb-estado-botao--alterado { background: #2a3654; color: #d9e2ff; }
+html[data-theme='dark'] .wsb-estado-botao--erro { background: #4a1d1d; color: #fecaca; }
+
+.wsb-editor-botao,
+.wsb-previa {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 12px;
+  background: var(--theme-elevation-0);
+}
+.wsb-editor-botao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  h3 { margin: 0; font-size: 16px; }
+  h3:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+  .list-selection__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 12px;
+    background: var(--theme-elevation-50);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+.wsb-editor-botao-nota { margin: 6px 0 12px; color: var(--theme-elevation-650); font-size: 13px; }
+/* O botão já está escolhido no título do painel: o campo «Botão» não se mostra. */
+.wsb-editor-botao--site [id^='field-especificos__'][id$='__botao'] { display: none; }
+
+/* Pré-visualização: as mesmas regras e cores do site (styles.css e tokens), num painel claro e outro escuro. */
+.wsb-previa-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.wsb-previa-nome { margin: 0 0 6px; font-weight: 600; }
+.wsb-previa-modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.wsb-previa-modo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px 16px;
+  border-radius: 8px;
+  position: relative;
+  font-family: 'Work Sans', system-ui, sans-serif;
+}
+.wsb-previa-etiqueta { position: absolute; top: 4px; left: 8px; font-size: 11px; opacity: .75; }
+.wsb-previa-claro { --cta: #202d4b; --cta-hover: #374468; --on-cta: #ffffff; --navy: #202d4b; --sand: #f4f1ea; background: #f8f9fa; color: #1f1f1f; }
+.wsb-previa-escuro { --cta: #b9c6ec; --cta-hover: #d9e2ff; --on-cta: #0a1835; --navy: #b9c6ec; --sand: #1a2438; background: #0d1624; color: #e6e9f2; }
+.wsb-previa .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px;
+  font: 500 14px/1.2 'Work Sans', system-ui, sans-serif; border-radius: 4px; border: 1px solid transparent;
+  white-space: nowrap; cursor: pointer; transition: background-color .16s ease;
+}
+.wsb-previa .btn-primary { background: var(--cta); color: var(--on-cta); }
+.wsb-previa .btn-primary:hover { background: var(--cta-hover); }
+.wsb-previa .btn-secondary { background: transparent; color: var(--navy); border-color: var(--navy); }
+.wsb-previa .btn-secondary:hover { background: var(--sand); }
+
+/* «Botão» das chamadas para ação (EscolherBotao.tsx): com o aspeto dos outros campos. */
+.wsb-escolher-botao select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-s, 4px);
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  &:hover { border-color: var(--theme-elevation-250); }
+  &:focus-visible { outline: 2px solid var(--wsb-indigo); outline-offset: 2px; }
+  &:disabled { cursor: progress; opacity: .7; }
+}
+.wsb-escolher-botao .field-label { margin-bottom: 8px; }
+/* Pré-visualização: as duas caixas sempre com contorno (a escura confundia-se com o fundo do modo escuro). */
+.wsb-previa-modo { border: 1px solid var(--theme-elevation-150); }

@@ -1,0 +1,15 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+# Versões corrigidas de dependências indiretas com falhas de segurança conhecidas
+# (pnpm audit, 29-10-2026). Retirar quando o Payload as trouxer por si.
+minimumReleaseAgeExclude:
+  - nodemailer@10.3.1
+
+overrides:
+  dompurify: ^3.4.17
+  undici: ^7.30.1
+  happy-dom: ^21.0.4
+  nodemailer: ^10.3.1

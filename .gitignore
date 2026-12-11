@@ -1,0 +1,16 @@
+.playwright-mcp/
+.env
+.env*.local
+node_modules/
+.handoff/
+# Cópias de segurança (dados pessoais): nunca no git
+backups/
+# Credenciais (palavras-passe, chaves): nunca no git
+CREDENCIAIS*
+*credenciais*.txt
+
+# Documentos Word internos (contêm credenciais) e ficheiros temporários do Word: nunca no git
+*.docx
+~$*
+.cursor/
+.mcp.json

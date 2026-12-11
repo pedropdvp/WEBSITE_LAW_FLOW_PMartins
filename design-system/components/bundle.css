@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Work+Sans:wght@400;500;600&display=swap");
+
+/* Escritório Exemplo — component styles. Every value comes from tokens.css. */
+
+.wsb-root, .wsb-root * { box-sizing: border-box; }
+.wsb-root {
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+.wsb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+.wsb-stack { display: flex; flex-direction: column; gap: var(--space-md); }
+
+/* Focus: one ring for every control. Solid navy, 2px, flush (non-offset). */
+.wsb-btn:focus-visible, .wsb-input:focus-visible, .wsb-card:focus-visible, .wsb-link:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 0;
+}
+.wsb-on-dark .wsb-btn:focus-visible, .wsb-on-dark .wsb-link:focus-visible { outline-color: var(--bronze-light); }
+
+/* Button */
+.wsb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  min-height: 44px; padding: 0 var(--space-lg);
+  font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500;
+  border-radius: var(--radius); border: 1px solid transparent;
+  cursor: pointer; text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.wsb-btn--primary { background: var(--navy); color: var(--on-navy); }
+.wsb-btn--primary:hover { background: var(--navy-hover); }
+.wsb-btn--secondary { background: transparent; color: var(--navy); border-color: var(--navy); }
+.wsb-btn--secondary:hover { background: var(--sand); }
+.wsb-btn:disabled, .wsb-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+
+/* Text / inline link with trailing arrow */
+.wsb-link {
+  display: inline-flex; align-items: center; gap: var(--space-sm);
+  font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500;
+  color: var(--navy); text-decoration: none;
+}
+.wsb-link__arrow { display: inline-block; transition: transform 160ms ease; }
+.wsb-link:hover .wsb-link__arrow { transform: translateX(4px); }
+
+/* Card — practice areas and lawyer directory */
+.wsb-card {
+  position: relative; display: flex; flex-direction: column; gap: var(--space-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  color: var(--ink-body); text-decoration: none;
+}
+.wsb-card::before {
+  content: ""; position: absolute; left: -1px; right: -1px; top: -1px;
+  height: 1px; background: var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: height 160ms ease, background-color 160ms ease;
+}
+.wsb-card:hover::before, .wsb-card:focus-visible::before { height: 2px; background: var(--bronze); }
+.wsb-card__kicker {
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--bronze-deep);
+}
+.wsb-card__title { margin: 0; font-family: var(--font-serif); font-size: 20px; line-height: 28px; font-weight: 500; color: var(--ink); }
+.wsb-card__body { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-body); }
+.wsb-card__meta { font-size: 13px; line-height: 20px; color: var(--ink-body); }
+.wsb-card__photo {
+  aspect-ratio: 4 / 5; width: 100%;
+  background: var(--sand); border-radius: var(--radius-sm);
+  display: flex; align-items: flex-end; padding: var(--space-md);
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-body);
+  filter: grayscale(.35) sepia(.08);
+  object-fit: cover;
+}
+
+/* Text input */
+.wsb-field { display: flex; flex-direction: column; gap: var(--space-sm); }
+.wsb-field__label {
+  font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink);
+}
+.wsb-input {
+  width: 100%;
+  font-family: var(--font-sans); font-size: 15px; line-height: 24px; color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  padding: 12px var(--space-md);
+}
+.wsb-input::placeholder { color: var(--ink-body); opacity: .7; }
+.wsb-input:focus, .wsb-input:focus-visible { border-color: var(--navy); outline: 1px solid var(--navy); outline-offset: 0; }
+.wsb-input[aria-invalid="true"] { border-color: var(--error); }
+.wsb-field__hint { font-size: 13px; line-height: 20px; color: var(--ink-body); }
+.wsb-field__error { font-size: 13px; line-height: 20px; color: var(--error); }
+
+/* Chip / badge */
+.wsb-chip {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--navy); background: var(--navy-tint);
+  border-radius: var(--radius);
+}
+.wsb-chip--bronze { color: var(--bronze-deep); background: var(--sand); }
+
+/* Section divider with numeral */
+.wsb-divider { display: flex; align-items: center; gap: var(--space-md); }
+.wsb-divider__label {
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--bronze-deep); white-space: nowrap;
+}
+.wsb-divider__rule { flex: 1; height: 1px; background: var(--line); }
+.wsb-divider--center .wsb-divider__pip {
+  width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--bronze);
+}
+.wsb-on-dark .wsb-divider__label { color: var(--bronze-light); }
+.wsb-on-dark .wsb-divider__rule { background: var(--bronze-rule); }

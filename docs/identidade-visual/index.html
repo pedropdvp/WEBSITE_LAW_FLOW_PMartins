@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidade visual do website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Work+Sans:wght@400;500;600&family=Geist:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: referência de marca para a equipa, rigorosa e calma
+   IDEA a ficha de normas de uma identidade institucional, com a página do site viva ao lado
+   PICTURE pré-visualização do site (cabeçalho, título, botões, cards, campo, faixa escura) que muda com o modo e as fontes
+   COLOUR fundo surface, tinta ink, navy como âncora, bronze só em traços
+   TYPE Source Serif 4 nos títulos + Work Sans no texto
+   LAYOUT título em cima; pré-visualização larga com painel de controlos e números ao lado; no telemóvel empilha */
+:root{color-scheme:light dark;--bg:light-dark(#f8f9fa,#0d1624);--panel:light-dark(#ffffff,#141d32);--ink:light-dark(#162238,#f0f1f2);--mut:light-dark(#4a5568,#c5cad6);--line:light-dark(#e2e5eb,#2a3550);--out:light-dark(#75777e,#8a93a8);--acc:light-dark(#202d4b,#b9c6ec);--onacc:light-dark(#ffffff,#0a1835);--kick:light-dark(#5a4316,#c4a66e);--bronze:#9b7e4b;--ok:light-dark(#2e7d32,#7fc88a);--bad:light-dark(#ba1a1a,#ffb4ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:68ch;margin:10px 0 0}
+.top{border-bottom:1px solid var(--line)}
+.first{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.ctrl{display:grid;gap:16px}
+.ctrl fieldset{border:0;margin:0;padding:0}
+.ctrl legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--out);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible,.sw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin-top:4px}
+.figs div{border-top:2px solid var(--bronze);padding-top:8px}
+.figs b{display:block;font:600 30px/1 "Source Serif 4",Georgia,serif}
+.figs span{font-size:13px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:0}
+/* pré-visualização do site */
+.site{--s:#f8f9fa;--r:#fff;--sand:#f4f1ea;--ln:#e2e5eb;--ou:#75777e;--ik:#162238;--bd:#4a5568;--cta:#202d4b;--ctah:#374468;--oncta:#fff;--kk:#5a4316;--br:#9b7e4b;--dk:#111a2c;--ondk:#f8f9fa;--bl:#c4a66e;--tint:rgba(32,45,75,.06);--er:#ba1a1a;--fs:"Source Serif 4",Georgia,serif;--fa:"Work Sans",system-ui,sans-serif;background:var(--s);color:var(--bd);font-family:var(--fa);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:background .16s,color .16s}
+.site.dark{--s:#0d1624;--r:#141d32;--sand:#1a2438;--ln:#2a3550;--ou:#8a93a8;--ik:#f0f1f2;--bd:#c5cad6;--cta:#b9c6ec;--ctah:#d9e2ff;--oncta:#0a1835;--kk:#c4a66e;--dk:#080e19;--tint:rgba(185,198,236,.12);--er:#ffb4ab}
+.site .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--r);border-bottom:1px solid var(--ln)}
+.site .logo{font:600 17px/1 var(--fs);color:var(--ik)}
+.site nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.site nav a{color:var(--bd);text-decoration:none}
+.site nav a.on{color:var(--ik);box-shadow:inset 0 -2px var(--cta);padding-bottom:4px}
+.site .hero{padding:28px 20px 24px}
+.site .k{font:600 12px/16px var(--fa);letter-spacing:.08em;text-transform:uppercase;color:var(--kk);margin:0 0 10px}
+.site .h{font:600 clamp(26px,3.4vw,40px)/1.15 var(--fs);letter-spacing:-.02em;color:var(--ik);margin:0 0 10px;text-wrap:balance}
+.site .p{font-size:15px;line-height:24px;max-width:56ch;margin:0 0 18px}
+.site .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.site .b{font:500 14px/20px var(--fa);min-height:44px;padding:12px 18px;border-radius:4px;border:1px solid var(--cta);cursor:pointer;transition:background .16s,color .16s}
+.site .b1{background:var(--cta);color:var(--oncta)}
+.site .b1:hover{background:var(--ctah);border-color:var(--ctah)}
+.site .b2{background:transparent;color:var(--ik);border-color:var(--ou)}
+.site .b2:hover{background:var(--sand)}
+.site .b3{border:0;background:none;color:var(--ik);padding:12px 4px}
+.site .b3 i{display:inline-block;font-style:normal;transition:transform .16s}
+.site .b3:hover i{transform:translateX(4px)}
+.site .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px 22px}
+.site .card{background:var(--r);border:1px solid var(--ln);border-top:2px solid var(--ln);border-radius:4px;padding:16px;transition:border-color .16s}
+.site .card:hover{border-top-color:var(--br)}
+.site .card h4{font:500 18px/26px var(--fs);color:var(--ik);margin:0 0 6px}
+.site .card p{font-size:13px;line-height:20px;margin:0}
+.site .form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding:0 20px 22px}
+.site label{display:block;font:500 11px/14px var(--fa);letter-spacing:.06em;text-transform:uppercase;color:var(--bd);margin-bottom:6px}
+.site input{width:100%;font:15px var(--fa);min-height:44px;padding:0 12px;border:1px solid var(--ou);border-radius:4px;background:var(--r);color:var(--ik)}
+.site input:focus{outline:2px solid var(--cta);outline-offset:0}
+.site .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.site .chip{font:500 11px/14px var(--fa);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:4px;background:var(--tint);color:var(--ik)}
+.site .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--dk);color:var(--ondk);padding:18px 20px;gap:10px;border-top:1px solid rgba(155,126,75,.3)}
+.site .trust b{display:block;font:600 26px/1 var(--fs);color:var(--bl)}
+.site .trust span{font-size:12px;color:#afb6c6}
+/* secções */
+.sec{border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.groups{display:grid;gap:22px;margin-top:18px}
+.group h3{font-size:19px;margin-bottom:10px}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sw{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px;cursor:pointer}
+.sw i{display:block;height:56px;border-radius:4px;border:1px solid var(--line)}
+.sw b{display:block;font-size:14px}
+.sw code{font-size:13px;color:var(--mut)}
+.sw small{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.ratios{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ratios span{font-size:12px;padding:2px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.chk{display:grid;gap:14px}
+.chk .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select{width:100%;font:16px "Work Sans",system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--out);border-radius:4px;background:var(--panel);color:var(--ink)}
+.sample{border-radius:8px;padding:22px;border:1px solid var(--line)}
+.sample .big{font:600 30px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.sample p{margin:0;font-size:15px}
+.ratio{font:600 clamp(40px,6vw,64px)/1 "Source Serif 4",Georgia,serif}
+.verdicts{display:grid;gap:8px}
+.verdicts div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;font-size:15px}
+.pass{color:var(--ok);font-weight:600;white-space:nowrap}.fail{color:var(--bad);font-weight:600;white-space:nowrap}
+.types{margin-top:16px;display:grid;gap:4px}
+.ty{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
+.ty .m b{display:block;font-size:14px}
+.ty .m span{font-size:13px;color:var(--mut);white-space:nowrap}
+.ty .s{overflow-wrap:anywhere;color:var(--ink)}
+.tin{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}
+.tin label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.tin input{font:16px "Work Sans",system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--out);border-radius:4px;background:var(--panel);color:var(--ink);width:min(420px,100%)}
+.bars{display:grid;gap:8px;margin-top:14px}
+.br{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.br .t{height:14px;background:var(--acc);border-radius:2px}
+.br .v{text-align:right;color:var(--mut);white-space:nowrap}
+.radii{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:12px;margin-top:14px}
+.radii div{text-align:center;font-size:13px;color:var(--mut)}
+.radii i{display:block;height:64px;border:2px solid var(--acc);margin-bottom:6px;background:var(--panel)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;background:color-mix(in srgb,var(--line) 45%,transparent)}
+td code{font-size:13px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
+.diff{color:var(--bad);font-weight:600}.same{color:var(--ok);font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:16px}
+.rules div{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px;font-size:15px}
+.rules b{display:block;margin-bottom:4px}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;transition:opacity .16s;pointer-events:none}
+#aviso.on{opacity:1}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.first,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.site .cards{grid-template-columns:minmax(0,1fr)}.site .trust{grid-template-columns:repeat(2,minmax(0,1fr))}.site .form{grid-template-columns:minmax(0,1fr)}.ty{grid-template-columns:minmax(0,1fr);gap:4px}.chk .row{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:7em minmax(0,1fr) 4em}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>Identidade visual do website</h1>
+<p class="lead">Minimalismo editorial institucional: navy como âncora, bronze apenas a marcar, dois tipos de letra e uma única sombra. As cores online coincidem com o design system; os tipos de letra não.</p>
+<div class="first">
+<div class="site" id="site" aria-label="Pré-visualização do website">
+<div class="bar"><span class="logo">Escritório Exemplo</span><nav aria-label="Menu de exemplo"><a href="#site">Início</a><a href="#site" class="on">Áreas de prática</a><a href="#site">Equipa</a><a href="#site">Contactos</a></nav></div>
+<div class="hero">
+<p class="k">01 / Áreas de prática</p>
+<p class="h">Rigor e lealdade na defesa dos seus interesses</p>
+<p class="p">20 anos de experiência ao serviço de clientes em Portugal e no espaço lusófono.</p>
+<div class="btns"><button class="b b1" type="button">Marcar consulta</button><button class="b b2" type="button">Conhecer a equipa</button><button class="b b3" type="button">Ver áreas <i>→</i></button></div>
+</div>
+<div class="cards">
+<div class="card"><h4>Imigração e Nacionalidade</h4><p>Vistos, autorizações de residência e nacionalidade portuguesa.</p></div>
+<div class="card"><h4>Direito Societário</h4><p>Constituição de sociedades, governo e operações.</p></div>
+<div class="card"><h4>Contencioso</h4><p>Representação em tribunal e arbitragem.</p></div>
+</div>
+<div class="form"><div><label for="pv-email">Email</label><input id="pv-email" type="text" placeholder="nome@exemplo.pt"><div class="chips"><span class="chip">Lisboa</span><span class="chip">Porto</span><span class="chip">Macau</span></div></div><button class="b b1" type="button">Enviar</button></div>
+<div class="trust"><div><b>20</b><span>anos de prática</span></div><div><b>2</b><span>escritórios</span></div><div><b>3</b><span>parcerias internacionais</span></div><div><b>4</b><span>línguas de trabalho</span></div></div>
+</div>
+<div class="ctrl">
+<div class="panel ctrl">
+<fieldset><legend>Modo do website</legend><div class="seg" id="modo"><button type="button" data-v="claro" aria-pressed="true">Claro</button><button type="button" data-v="escuro" aria-pressed="false">Escuro</button></div></fieldset>
+<fieldset><legend>Tipos de letra</legend><div class="seg" id="fontes"><button type="button" data-v="ds" aria-pressed="true">Design system</button><button type="button" data-v="online" aria-pressed="false">Online agora</button></div></fieldset>
+<p class="note" id="fontes-nota">Source Serif 4 nos títulos e Work Sans no texto.</p>
+</div>
+<div class="panel">
+<div class="figs" id="figs"></div>
+<p class="note" style="margin-top:12px">Passe o rato sobre os cards e os botões para ver os estados (regra de topo em bronze, hover do navy, seta que avança 4px).</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band sec" id="cores"><div class="wrap">
+<h2>Cores</h2>
+<p class="lead">Clique numa cor para copiar o código. Os rácios são de contraste do texto nessa cor sobre branco e sobre o fundo escuro do rodapé.</p>
+<div class="groups" id="paleta"></div>
+</div></section>
+
+<section class="band sec" id="contraste"><div class="wrap grid2">
+<div class="chk">
+<div><h2>Verificar contraste</h2><p class="lead">Escolha a cor do texto e do fundo entre as cores da identidade, nos dois modos.</p></div>
+<div class="row"><div><label for="c-txt">Texto</label><select id="c-txt"></select></div><div><label for="c-bg">Fundo</label><select id="c-bg"></select></div></div>
+<div class="sample" id="c-amostra"><p class="big">Marque a sua consulta</p><p>Analisamos cada caso com rigor antes de propor honorários transparentes.</p></div>
+</div>
+<div class="chk">
+<div class="ratio" id="c-ratio">0:1</div>
+<div class="verdicts" id="c-ver"></div>
+<p class="note" id="c-uso"></p>
+</div>
+</div></section>
+
+<section class="band sec" id="tipografia"><div class="wrap">
+<h2>Tipografia</h2>
+<p class="lead">Títulos com serifa, texto e interface sem serifa. Os tamanhos são os reais; os estilos móveis aplicam-se abaixo de 768px.</p>
+<div class="tin"><div><label for="t-txt">Texto de exemplo</label><input id="t-txt" type="text" placeholder="Escreva para pré-visualizar"></div></div>
+<div class="types" id="tipos"></div>
+</div></section>
+
+<section class="band sec" id="espaco"><div class="wrap grid2">
+<div><h2>Espaço e grelha</h2><p class="lead">12 colunas a partir de 1200px, 8 colunas no tablet, 4 no telemóvel. Contentor até 1320px; prosa até 72 caracteres.</p><div class="bars" id="espacos"></div></div>
+<div><h2>Cantos e profundidade</h2><p class="lead">Raio base de 4px. Sem formas pílula: o círculo fica para pontos. Uma única sombra, só em menus e janelas.</p><div class="radii" id="raios"></div></div>
+</div></section>
+
+<section class="band sec" id="online"><div class="wrap">
+<h2>Design system e site online</h2>
+<p class="lead">Valores de Definições › Tema na pré-produção, comparados com os tokens do design system.</p>
+<div class="scroll"><table><thead><tr><th>Elemento</th><th>Design system</th><th>Online</th><th>Estado</th></tr></thead><tbody id="comp"></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="regras"><div class="wrap">
+<h2>Regras de uso</h2>
+<div class="rules">
+<div><b>Bronze só a marcar</b>Filetes, pips, aspas e regra de topo dos cards. Em texto, apenas a 24px ou mais; kickers usam bronze escuro no claro e bronze claro no escuro.</div>
+<div><b>Navy é a âncora</b>Botão principal, navegação ativa e foco. Hover em navy médio.</div>
+<div><b>Sem pílulas, gradientes ou sombras em cards</b>Cards separam-se com uma linha de 1px. A sombra fica para menus e janelas.</div>
+<div><b>Cor nunca sozinha</b>Sucesso, aviso e erro levam sempre uma palavra ou ícone. O laranja de aviso só em ícones.</div>
+<div><b>Texto cinzento só grande</b>O cinzento das legendas falha 4,5:1 em tamanho pequeno: usar só a 24px ou em texto não essencial.</div>
+<div><b>Logótipo do cliente intocado</b>Ficheiros oficiais, sem recolorir nem inverter. Sem versão para fundo escuro, assenta numa placa branca.</div>
+</div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Fontes: design-system/tokens.json, design-system/tokens.css e design-system/README.md do repositório; Definições › Tema lido da pré-produção a 04-12-2026. Conteúdo da pré-visualização: Escritório Exemplo (fictício).</div></footer>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+{
+const P=[
+['Navy',[['navy','#202d4b','Botão principal, navegação ativa, foco'],['navy-hover','#374468','Hover do botão principal'],['navy-deep','#141d32','Faixas de destaque e hero escuro'],['surface-dark','#111a2c','Rodapé e faixas escuras'],['navy-night','#0d1624','Sob o vídeo do hero; fundo do modo escuro']]],
+['Bronze',[['bronze','#9b7e4b','Filetes e marcas; texto só a 24px+'],['bronze-deep','#5a4316','Kickers sobre fundos claros'],['bronze-light','#c4a66e','Acentos e kickers sobre fundos escuros'],['bronze-soft','#b3956b','Hover do bronze claro no escuro']]],
+['Superfícies',[['surface','#f8f9fa','Fundo da página'],['surface-raised','#ffffff','Cards e campos'],['sand','#f4f1ea','Citações, hover do botão secundário'],['surface-container','#edeeef','Cabeçalhos de tabela'],['line','#e2e5eb','Linha de 1px; só separa'],['outline','#75777e','Limite de campos e controlos']]],
+['Texto',[['ink','#162238','Títulos e texto principal'],['ink-body','#4a5568','Corpo e metadados'],['ink-muted','#718096','Legendas, só a 24px+'],['ink-on-dark','#f8f9fa','Texto sobre navy e faixas escuras']]],
+['Estados',[['success','#2e7d32','Confirmação de agendamento'],['warning','#ed6c02','Só ícones e traços'],['error','#ba1a1a','Erro de validação'],['error-container','#ffdad6','Fundo do aviso de erro'],['on-error-container','#93000a','Texto do aviso de erro']]],
+['Modo escuro',[['surface (escuro)','#0d1624','Fundo da página'],['surface-raised (escuro)','#141d32','Cards e campos'],['ink (escuro)','#f0f1f2','Títulos'],['ink-body (escuro)','#c5cad6','Corpo'],['navy (escuro)','#b9c6ec','Botão principal'],['on-cta (escuro)','#0a1835','Texto do botão principal']]]
+];
+const TIPOS=[
+['display-hero','s',48,56,600,'-0.02em','H1 do hero'],['display-hero-mobile','s',34,42,600,'-0.01em','H1 do hero no telemóvel'],['headline-lg','s',36,44,600,'-0.015em','H2 de secção'],['headline-lg-mobile','s',28,36,600,'-0.01em','H2 no telemóvel'],['headline-md','s',26,34,500,'0','H3 e títulos de artigo'],['headline-sm','s',20,28,500,'0','Títulos de card'],
+['body-lg','a',18,28,400,'0','Lead de secção'],['body-md','a',15,24,400,'0','Corpo por omissão'],['body-sm','a',13,20,400,'0','Metadados e rodapé'],['button','a',14,20,500,'0','Botões'],['label-md','a',12,16,600,'0.08em','Kickers, em maiúsculas'],['label-sm','a',11,14,500,'0.06em','Rótulos de campo, em maiúsculas']
+];
+const AMOSTRA={'display-hero':'Rigor e lealdade na defesa dos seus interesses','display-hero-mobile':'Rigor e lealdade','headline-lg':'Áreas de prática','headline-lg-mobile':'Áreas de prática','headline-md':'Imigração e Nacionalidade','headline-sm':'Direito Societário e Comercial','body-lg':'20 anos de experiência ao serviço de clientes em Portugal e no espaço lusófono.','body-md':'Analisamos cada caso com rigor antes de propor honorários transparentes.','body-sm':'Cédula OA n.º 00000L · Lisboa','button':'Marcar consulta','label-md':'01 / Áreas de prática','label-sm':'Lisboa'};
+const ESP=[['space-xs',.25],['space-sm',.5],['space-md',1],['space-lg',1.5],['margin',1.25],['gutter',1.5],['space-xl',2.5],['gutter-desktop',2.5],['space-2xl',4],['margin-desktop',4],['space-3xl',6]];
+const RAIOS=[['radius-sm','2px'],['radius','4px · base'],['radius-md','6px · menus'],['radius-lg','8px · painéis'],['radius-full','círculo · pontos']];
+const FONTES={ds:{s:'"Source Serif 4",Georgia,serif',a:'"Work Sans",system-ui,sans-serif',nota:'Source Serif 4 nos títulos e Work Sans no texto (design system).'},online:{s:'Geist,system-ui,sans-serif',a:'"Hanken Grotesk",system-ui,sans-serif',nota:'Geist nos títulos e Hanken Grotesk no texto e no menu (escolha atual em Definições › Tema).'}};
+const DS={claro:{fundo:'#f8f9fa',superficie:'#ffffff',texto:'#162238',textoCorpo:'#4a5568',botao:'#202d4b',textoBotao:'#ffffff',kicker:'#5a4316'},escuro:{fundo:'#0d1624',superficie:'#141d32',texto:'#f0f1f2',textoCorpo:'#c5cad6',botao:'#b9c6ec',textoBotao:'#0a1835',kicker:'#c4a66e'},fonteTitulos:'Source Serif 4',fonteTexto:'Work Sans',fonteMenu:'Work Sans'};
+const ON={claro:{fundo:'#f8f9fa',superficie:'#ffffff',texto:'#162238',textoCorpo:'#4a5568',botao:'#202d4b',textoBotao:'#ffffff',kicker:'#5a4316'},escuro:{fundo:'#0d1624',superficie:'#141d32',texto:'#f0f1f2',textoCorpo:'#c5cad6',botao:'#b9c6ec',textoBotao:'#0a1835',kicker:'#c4a66e'},fonteTitulos:'Geist',fonteTexto:'Hanken Grotesk',fonteMenu:'Hanken Grotesk'};
+const NOMES={fundo:'Fundo',superficie:'Superfície',texto:'Títulos',textoCorpo:'Texto do corpo',botao:'Botão principal',textoBotao:'Texto do botão',kicker:'Kicker'};
+const $=(id)=>document.getElementById(id);
+const lum=(h)=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const fx=(r)=>r.toFixed(1).replace('.',',')+':1';
+const aviso=(t)=>{const a=$('aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),1600)};
+const todas=P.flatMap(g=>g[1]);
+$('figs').innerHTML=[[todas.length-6,'cores no modo claro'],[6,'ajustes do modo escuro'],[TIPOS.length,'estilos de texto'],[ESP.length,'medidas de espaço'],[1,'sombra'],['4px','raio base']].map(f=>'<div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('');
+$('paleta').innerHTML=P.map(g=>'<div class="group"><h3>'+g[0]+'</h3><div class="sws">'+g[1].map(c=>{const w=cr(c[1],'#ffffff'),d=cr(c[1],'#111a2c');return '<button class="sw" type="button" data-hex="'+c[1]+'" aria-label="Copiar '+c[0]+' '+c[1]+'"><i style="background:'+c[1]+'"></i><span><b>'+c[0]+'</b><code>'+c[1]+'</code><small>'+c[2]+'</small><span class="ratios"><span>branco '+fx(w)+'</span><span>escuro '+fx(d)+'</span></span></span></button>'}).join('')+'</div></div>').join('');
+$('paleta').addEventListener('click',async(e)=>{const b=e.target.closest('.sw');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);aviso('Copiado: '+b.dataset.hex)}catch(err){aviso(b.dataset.hex+' (copie manualmente)')}});
+const opc=todas.map(c=>'<option value="'+c[1]+'">'+c[0]+' · '+c[1]+'</option>').join('');
+$('c-txt').innerHTML=opc;$('c-bg').innerHTML=opc;
+$('c-txt').value='#718096';$('c-bg').value='#f8f9fa';
+const verificar=()=>{const t=$('c-txt').value,b=$('c-bg').value,r=cr(t,b);$('c-amostra').style.background=b;$('c-amostra').style.color=t;$('c-ratio').textContent=fx(r);
+const v=[['Texto normal (4,5:1)',r>=4.5],['Texto a 24px ou mais (3:1)',r>=3],['Botões, limites de campos e foco (3:1)',r>=3],['Nível AAA, texto normal (7:1)',r>=7]];
+$('c-ver').innerHTML=v.map(x=>'<div><span>'+x[0]+'</span><span class="'+(x[1]?'pass':'fail')+'">'+(x[1]?'Cumpre':'Não cumpre')+'</span></div>').join('');
+const c=todas.find(x=>x[1]===t);$('c-uso').textContent=c?'Uso previsto de '+c[0]+': '+c[2]+'.':''};
+$('c-txt').addEventListener('change',verificar);$('c-bg').addEventListener('change',verificar);verificar();
+let fonte='ds';
+const tipos=()=>{const f=FONTES[fonte],txt=$('t-txt').value.trim();$('tipos').innerHTML=TIPOS.map(t=>{const up=t[0].startsWith('label');const s=(txt||AMOSTRA[t[0]]);return '<div class="ty"><div class="m"><b>'+t[0]+'</b><span>'+t[2]+'/'+t[3]+' · '+t[4]+(t[5]!=='0'?' · '+t[5].replace('.',',').replace('-','−'):'')+'</span><span style="display:block">'+t[6]+'</span></div><div class="s" style="font-family:'+f[t[1]].replace(/"/g,'&quot;')+';font-size:'+t[2]+'px;line-height:'+t[3]+'px;font-weight:'+t[4]+';letter-spacing:'+t[5]+';'+(up?'text-transform:uppercase;':'')+'"></div></div>'}).join('');
+document.querySelectorAll('#tipos .s').forEach((el,i)=>{el.textContent=txt||AMOSTRA[TIPOS[i][0]]})};
+$('t-txt').addEventListener('input',tipos);
+const max=Math.max(...ESP.map(e=>e[1]));
+$('espacos').innerHTML=ESP.map(e=>'<div class="br"><span>'+e[0]+'</span><span class="t" style="width:'+(e[1]/max*100)+'%"></span><span class="v">'+(e[1]*16)+'px</span></div>').join('');
+$('raios').innerHTML=RAIOS.map(r=>'<div><i style="border-radius:'+(r[0]==='radius-full'?'50%;width:64px;margin-inline:auto':({'radius-sm':'2px','radius':'4px','radius-md':'6px','radius-lg':'8px'})[r[0]])+'"></i>'+r[0]+'<br>'+r[1]+'</div>').join('')+'<div><i style="border-radius:4px;border-color:var(--line);box-shadow:0 8px 24px -4px rgba(32,45,75,.08)"></i>shadow-overlay<br>menus e janelas</div>';
+const linha=(nome,a,b,cor)=>'<tr><td>'+nome+'</td><td>'+(cor?'<span class="dot" style="background:'+a+'"></span>':'')+'<code>'+a+'</code></td><td>'+(cor?'<span class="dot" style="background:'+b+'"></span>':'')+'<code>'+b+'</code></td><td class="'+(a.toLowerCase()===b.toLowerCase()?'same">Igual':'diff">Diferente')+'</td></tr>';
+let rows='';
+for(const m of ['claro','escuro'])for(const k of Object.keys(NOMES))rows+=linha(NOMES[k]+' ('+m+')',DS[m][k],ON[m][k],true);
+rows+=linha('Tipo de letra dos títulos',DS.fonteTitulos,ON.fonteTitulos,false)+linha('Tipo de letra do texto',DS.fonteTexto,ON.fonteTexto,false)+linha('Tipo de letra do menu',DS.fonteMenu,ON.fonteMenu,false);
+$('comp').innerHTML=rows;
+const site=$('site');
+const seg=(id,fn)=>$(id).addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset.v)});
+seg('modo',(v)=>site.classList.toggle('dark',v==='escuro'));
+seg('fontes',(v)=>{fonte=v;site.style.setProperty('--fs',FONTES[v].s);site.style.setProperty('--fa',FONTES[v].a);$('fontes-nota').textContent=FONTES[v].nota;tipos()});
+site.addEventListener('click',(e)=>{if(e.target.closest('a'))e.preventDefault()});
+tipos();
+}
+</script>
+</body>
+</html>
