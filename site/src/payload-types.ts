@@ -2396,6 +2396,14 @@ export interface Inicio {
   video?: (number | null) | Media;
   imagem?: (number | null) | Media;
   /**
+   * 0 mostra a fotografia inteira; quanto maior o valor, mais esbatida fica (100 esconde-a).
+   */
+  imagemTransparencia?: number | null;
+  /**
+   * No computador, o texto assenta num retângulo por cima da fotografia. 0 é um retângulo opaco; 100 não tem retângulo. Confirme nos modos claro e escuro que o texto continua a ler-se bem.
+   */
+  textoTransparencia?: number | null;
+  /**
    * Usado só quando não há vídeo carregado acima. Tem de ser o endereço direto do ficheiro, não de uma página do YouTube ou Vimeo.
    */
   videoURL?: string | null;
@@ -3455,6 +3463,8 @@ export interface InicioSelect<T extends boolean = true> {
   videoVisivel?: T;
   video?: T;
   imagem?: T;
+  imagemTransparencia?: T;
+  textoTransparencia?: T;
   videoURL?: T;
   imagemAntesDoVideo?: T;
   videoOcupaDestaque?: T;

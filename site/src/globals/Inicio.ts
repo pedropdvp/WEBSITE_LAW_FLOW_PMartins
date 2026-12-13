@@ -232,6 +232,37 @@ export const Inicio: GlobalConfig = {
                   (await mimeDe(req, value, 'image/')) ||
                   'Escolha uma imagem (PNG, JPEG, WebP ou AVIF).',
               },
+              // A imagem fica por detrás do texto (computador): estas duas afinam a leitura de uma e de outro.
+              {
+                type: 'row',
+                fields: [
+                  {
+                    name: 'imagemTransparencia',
+                    label: 'Transparência da fotografia (%)',
+                    type: 'number',
+                    defaultValue: 0,
+                    min: 0,
+                    max: 100,
+                    admin: {
+                      step: 5,
+                      description: '0 mostra a fotografia inteira; quanto maior o valor, mais esbatida fica (100 esconde-a).',
+                    },
+                  },
+                  {
+                    name: 'textoTransparencia',
+                    label: 'Transparência do retângulo de texto (%)',
+                    type: 'number',
+                    defaultValue: 15,
+                    min: 0,
+                    max: 100,
+                    admin: {
+                      step: 5,
+                      description:
+                        'No computador, o texto assenta num retângulo por cima da fotografia. 0 é um retângulo opaco; 100 não tem retângulo. Confirme nos modos claro e escuro que o texto continua a ler-se bem.',
+                    },
+                  },
+                ],
+              },
               {
                 name: 'videoURL', localized: true,
                 label: 'Ou endereço do vídeo (ficheiro MP4 ou WebM, https)',

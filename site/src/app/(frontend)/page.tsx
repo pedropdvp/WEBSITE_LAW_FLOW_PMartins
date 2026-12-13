@@ -3,6 +3,7 @@ import React from 'react'
 
 import { visiveis } from '@/fields/common'
 
+import { HeroAteIdioma } from '@/components/site/HeroAteIdioma'
 import { HeroCarrossel, type Ajuste, type Diapositivo } from '@/components/site/HeroCarrossel'
 import { HeroVideo } from '@/components/site/HeroVideo'
 import { PersonCard } from '@/components/site/PersonCard'
@@ -43,6 +44,10 @@ export default async function HomePage() {
   // texto, inteiro (16:9). O texto continua no HTML, escondido, e basta
   // desligar a opção para repor tudo como estava.
   const videoTotal = Boolean(temMedia && inicio?.videoOcupaDestaque)
+  // Só com a imagem fixa: fica por detrás do texto, com as transparências do back-office.
+  const fotoFundo = !temMedia && Boolean(imagem)
+  const opacidade = (transparencia: number | null | undefined, porDefeito: number) =>
+    100 - Math.min(100, Math.max(0, transparencia ?? porDefeito))
   const Titulo = videoTotal ? 'p' : 'h1'
   // Secções com "Visível" no back-office (Página Início); desligada, a secção sai do site.
   const destaqueVisivel = inicio?.destaqueVisivel !== false
@@ -82,9 +87,18 @@ export default async function HomePage() {
             className={
               temMedia
                 ? `wrap hero-grid tem-video${videoTotal ? ' video-total' : ''}`
-                : 'wrap hero-grid'
+                : `wrap hero-grid${fotoFundo ? ' foto-fundo' : ''}`
+            }
+            style={
+              fotoFundo
+                ? ({
+                    '--hero-foto-opacidade': opacidade(inicio?.imagemTransparencia, 0) / 100,
+                    '--hero-texto-fundo': `${opacidade(inicio?.textoTransparencia, 15)}%`,
+                  } as React.CSSProperties)
+                : undefined
             }
           >
+            {fotoFundo && <HeroAteIdioma />}
             <div
               className="hero-copy"
               aria-hidden={videoTotal || undefined}

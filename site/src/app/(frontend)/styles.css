@@ -312,6 +312,16 @@ body.tem-fundo-site { background: transparent; }
    se ver o fotograma inteiro (o texto do topo e o de baixo do vídeo). */
 .hero-grid.video-total .hero-copy { display: none; }
 .hero-grid.video-total .hero-media { grid-column: 1 / -1; }
+/* Imagem fixa do destaque: no computador fica por detrás do texto, do início do texto até ao botão de
+   idioma (--hero-sangria, medida por HeroAteIdioma). As transparências vêm de Início > Destaque. */
+.hero-grid.foto-fundo .hero-media img { opacity: var(--hero-foto-opacidade, 1); }
+@media (min-width: 960px) {
+  .hero-grid.foto-fundo { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid.foto-fundo > .hero-copy, .hero-grid.foto-fundo > .hero-media { grid-area: 1 / 1; }
+  .hero-grid.foto-fundo > .hero-media { aspect-ratio: auto; max-height: none; min-height: 520px; width: auto; align-self: stretch; margin-right: calc(-1 * var(--hero-sangria, 0px)); background: none; }
+  .hero-grid.foto-fundo > .hero-media img { position: absolute; inset: 0; }
+  .hero-grid.foto-fundo > .hero-copy { position: relative; z-index: 1; justify-self: start; max-width: 720px; margin: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface-raised) var(--hero-texto-fundo, 85%), transparent); }
+}
 .hero-video, .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-video video { object-fit: cover; filter: var(--photo-filter); }
 /* O vídeo tem texto nos quatro cantos: o botão fica por baixo, fora da imagem. */
