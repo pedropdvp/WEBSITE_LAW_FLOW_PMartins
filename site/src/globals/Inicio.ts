@@ -1,10 +1,11 @@
-import type { GlobalConfig, PayloadRequest } from 'payload'
+import type { Field, GlobalConfig, PayloadRequest } from 'payload'
 
 import { anyone, socioOnly } from '@/access/roles'
 import { copiadoDoPT, listaPorLingua } from '@/fields/localizacao'
 import { auditGlobalChange } from '@/hooks/audit'
-import { caixa, CAMPO_COR, distancias, enderecoVideo, imagemOuVideo, mimeDe, soImagens, soImagensOuVideos, soVideos, visivelLinha, visivelSeccao } from '@/fields/common'
+import { caixa, CAMPO_COR, CAMPO_PERCENTAGEM, distancias, enderecoVideo, imagemOuVideo, mimeDe, POR_DEFEITO, soImagens, soImagensOuVideos, soVideos, tamanhoLetra, visivelLinha, visivelSeccao } from '@/fields/common'
 import { AA_TEXT, contrastRatio, HEX } from '@/lib/contrast'
+import { ESPESSURAS, FONTES_DESTAQUE } from '@/lib/letra-destaque'
 
 const MIN_IMAGENS = 2
 const MAX_IMAGENS = 10
@@ -21,6 +22,28 @@ function ligacaoNoticia(value: unknown): true | string {
   if (!value) return true
   const ok = typeof value === 'string' && /^(https:\/\/\S+|\/\S*)$/.test(value.trim())
   return ok || 'Use um endereço começado por https:// ou um caminho do site começado por /.'
+}
+
+/** Tamanho, tipo de letra, espessura e itálico de um texto do destaque (grupo `letra`). */
+function letraDe(nome: 'titulo' | 'subtitulo', rotulo: string, tamanhoAtual: string, espessuraAtual: string): Field[] {
+  return [
+    tamanhoLetra(`${nome}Tamanho`, `${rotulo}: tamanho`, tamanhoAtual),
+    {
+      name: `${nome}Fonte`,
+      label: `${rotulo}: tipo de letra`,
+      type: 'select',
+      defaultValue: POR_DEFEITO,
+      options: [{ label: 'Por defeito (a do Tema)', value: POR_DEFEITO }, ...FONTES_DESTAQUE],
+    },
+    {
+      name: `${nome}Espessura`,
+      label: `${rotulo}: espessura`,
+      type: 'select',
+      defaultValue: POR_DEFEITO,
+      options: [{ label: `Por defeito (atual: ${espessuraAtual})`, value: POR_DEFEITO }, ...ESPESSURAS],
+    },
+    { name: `${nome}Italico`, label: `${rotulo} em itálico`, type: 'checkbox', defaultValue: false },
+  ]
 }
 
 /** Página Início: cabeçalho (logotipo animado), hero com imagem, vídeo ou carrossel, barra de notícias, faixa de confiança e chamadas. */
@@ -198,6 +221,21 @@ export const Inicio: GlobalConfig = {
               { name: 'kicker', label: 'Etiqueta', type: 'text', localized: true },
               { name: 'titulo', label: 'Título', type: 'textarea', required: true, localized: true },
               { name: 'subtitulo', label: 'Subtítulo', type: 'textarea', localized: true },
+              // Letra do título e do subtítulo; «Por defeito» = o aspeto atual do design.
+              {
+                name: 'letra',
+                label: 'Letra do título e do subtítulo',
+                type: 'group',
+                admin: {
+                  className: 'wsb-caixa',
+                  description:
+                    '«Por defeito» mantém o aspeto atual. Vale para todas as línguas. No telemóvel, os tamanhos grandes são reduzidos para o texto caber.',
+                },
+                fields: [
+                  { type: 'row', fields: letraDe('titulo', 'Título', '48 px; 34 px no telemóvel', 'Negrito') },
+                  { type: 'row', fields: letraDe('subtitulo', 'Subtítulo', '18 px', 'Normal') },
+                ],
+              },
               {
                 name: 'videoVisivel',
                 label: 'Vídeo visível',
@@ -245,6 +283,7 @@ export const Inicio: GlobalConfig = {
                     max: 100,
                     admin: {
                       step: 5,
+                      components: { Field: CAMPO_PERCENTAGEM },
                       description: '0 mostra a fotografia inteira; quanto maior o valor, mais esbatida fica (100 esconde-a).',
                     },
                   },
@@ -257,6 +296,7 @@ export const Inicio: GlobalConfig = {
                     max: 100,
                     admin: {
                       step: 5,
+                      components: { Field: CAMPO_PERCENTAGEM },
                       description:
                         'No computador, o texto assenta num retângulo por cima da fotografia. 0 é um retângulo opaco; 100 não tem retângulo. Confirme nos modos claro e escuro que o texto continua a ler-se bem.',
                     },

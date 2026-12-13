@@ -2387,6 +2387,99 @@ export interface Inicio {
   titulo?: string | null;
   subtitulo?: string | null;
   /**
+   * «Por defeito» mantém o aspeto atual. Vale para todas as línguas. No telemóvel, os tamanhos grandes são reduzidos para o texto caber.
+   */
+  letra?: {
+    tituloTamanho?:
+      | (
+          | 'padrao'
+          | '12'
+          | '13'
+          | '14'
+          | '15'
+          | '16'
+          | '17'
+          | '18'
+          | '20'
+          | '22'
+          | '24'
+          | '28'
+          | '32'
+          | '36'
+          | '40'
+          | '48'
+          | '56'
+          | '64'
+        )
+      | null;
+    tituloFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    tituloEspessura?: ('padrao' | '400' | '500' | '600') | null;
+    tituloItalico?: boolean | null;
+    subtituloTamanho?:
+      | (
+          | 'padrao'
+          | '12'
+          | '13'
+          | '14'
+          | '15'
+          | '16'
+          | '17'
+          | '18'
+          | '20'
+          | '22'
+          | '24'
+          | '28'
+          | '32'
+          | '36'
+          | '40'
+          | '48'
+          | '56'
+          | '64'
+        )
+      | null;
+    subtituloFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    subtituloEspessura?: ('padrao' | '400' | '500' | '600') | null;
+    subtituloItalico?: boolean | null;
+  };
+  /**
    * Desligado: o vídeo (carregado ou por endereço) deixa de aparecer no destaque e volta a imagem; o vídeo fica guardado e basta ligar de novo.
    */
   videoVisivel?: boolean | null;
@@ -3460,6 +3553,18 @@ export interface InicioSelect<T extends boolean = true> {
   kicker?: T;
   titulo?: T;
   subtitulo?: T;
+  letra?:
+    | T
+    | {
+        tituloTamanho?: T;
+        tituloFonte?: T;
+        tituloEspessura?: T;
+        tituloItalico?: T;
+        subtituloTamanho?: T;
+        subtituloFonte?: T;
+        subtituloEspessura?: T;
+        subtituloItalico?: T;
+      };
   videoVisivel?: T;
   video?: T;
   imagem?: T;

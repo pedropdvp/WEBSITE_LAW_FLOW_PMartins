@@ -13,6 +13,7 @@ import { metadadosPagina } from '@/lib/seo'
 import { escondido, getEquipa, getGlobals, linksEm, mediaURL } from '@/lib/site-data'
 import { comEscritorio, getTextos } from '@/lib/textos'
 import { varsDistancias } from '@/lib/distancias'
+import { estiloLetra } from '@/lib/letra-destaque'
 
 export async function generateMetadata(): Promise<Metadata> {
   const { inicio } = await getGlobals()
@@ -44,6 +45,16 @@ export default async function HomePage() {
   // texto, inteiro (16:9). O texto continua no HTML, escondido, e basta
   // desligar a opção para repor tudo como estava.
   const videoTotal = Boolean(temMedia && inicio?.videoOcupaDestaque)
+  // Letra do título e do subtítulo (Início › Destaque); sem escolha, nenhum estilo em linha.
+  const letra = inicio?.letra
+  const estiloTitulo = estiloLetra(
+    { tamanho: letra?.tituloTamanho, fonte: letra?.tituloFonte, espessura: letra?.tituloEspessura, italico: letra?.tituloItalico },
+    { telemovel: 'max(34px, 9vw)', entrelinha: 1.17 },
+  )
+  const estiloSubtitulo = estiloLetra(
+    { tamanho: letra?.subtituloTamanho, fonte: letra?.subtituloFonte, espessura: letra?.subtituloEspessura, italico: letra?.subtituloItalico },
+    { telemovel: 'max(18px, 5vw)', entrelinha: 1.55 },
+  )
   // Só com a imagem fixa: fica por detrás do texto, com as transparências do back-office.
   const fotoFundo = !temMedia && Boolean(imagem)
   const opacidade = (transparencia: number | null | undefined, porDefeito: number) =>
@@ -105,8 +116,14 @@ export default async function HomePage() {
               inert={videoTotal || undefined}
             >
               {inicio?.kicker && <span className="kicker">{inicio.kicker}</span>}
-              <Titulo className="display">{inicio?.titulo}</Titulo>
-              {inicio?.subtitulo && <p className="lead">{inicio.subtitulo}</p>}
+              <Titulo className="display" style={estiloTitulo}>
+                {inicio?.titulo}
+              </Titulo>
+              {inicio?.subtitulo && (
+                <p className="lead" style={estiloSubtitulo}>
+                  {inicio.subtitulo}
+                </p>
+              )}
               <BotoesLinks botoes={botoes} botao="destaque-inicio" />
             </div>
             <div className="hero-media">
