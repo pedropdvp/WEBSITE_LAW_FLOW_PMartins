@@ -133,15 +133,23 @@ Stack final · consulta paga e valor · calendários (Microsoft 365 ou Google) �
 ## Session Learnings (auto-updated by handoff)
 
 ### Implicit Rules
-- Footer media ids light/dark, local: Flow Group 11/12, Law 29/23, AI 27/21, Biz 28/22, Personal 30/24, Paula 25/26; online: 23/24, 25/26, 27/28, 29/30, 31/32, 33/34
-- Online Media urls are absolute Vercel Blob URLs
-- CREDENCIAIS ONLINE section is on lines 9-10 (account 2 = sócio); never print it
-- Neon backup before each schema change: docker postgres:18 pg_dump --dns 1.1.1.1
+- Interface and all replies to the user in European Portuguese
+- Next.js 16 + Payload 3.90.2 under site/; tests: pnpm test, pnpm test:integracao (needs local Postgres in Docker and a database ending in _integracao; integration setup exists only in Law Flow)
+- Law Flow online: Vercel project website-law-flow-pmartins; base: website-std-backoffice; push to main deploys both
+- Online database schema was created by dev push; vercel env pull gives the database URLs; delete the pulled file right after use
+- Neon backup before any schema or data change: docker postgres:18 pg_dump with --dns 1.1.1.1, into the git-ignored backups folder
+- Docker Desktop is started only when needed and stopped afterwards
+- Footer media ids light/dark, local: Flow Group 11/12, Law 29/23, AI 27/21, Biz 28/22, Personal 30/24, fifth brand 25/26; online: 23/24, 25/26, 27/28, 29/30, 31/32, 33/34; online media URLs are absolute Vercel Blob URLs
+- Credential documents are never printed or committed
+- Ask before publishing or changing online data
 
 ### Key Decisions
-- Decision: light mode uses MONO_BLACK and dark mode MASTER_COLOR for the four Flow sub-brands — Reason: user request, MASTER_COLOR wordmark #D8D8E8 nearly invisible on the light footer
-- Decision: Paula Martins logo uploaded to online back-office only (media 33/34), never to git or seed.json — Reason: user explicitly overrode the client-brand rule for pre-production
-- Decision: online uploads go through the admin form in Playwright, not REST multipart — Reason: POST /api/media multipart crashes on Vercel (clientUploads config)
-- Decision: commit regenerated payload-types.ts separately (20228ca) — Reason: it follows the admin.condition on claro from 253bccc; tsc passes
+- Decision: translator and status counter skip the field named id — Reason: Payload adds it as text to every array and block; each language needs its own
+- Decision: repaired saved draft versions with a one-off transactional script after a Neon backup, no repair code in the app — Reason: one-time damage, publishing the fix only protects new translations
+- Decision: SetStepNav in the Translations view — Reason: the custom view replaces Payload's list, which normally sets the breadcrumb; with empty breadcrumb the home icon is not a link
+- Decision: light mode uses MONO_BLACK and dark mode MASTER_COLOR for the four Flow sub-brands — Reason: user request, master wordmark nearly invisible on light footer
+- Decision: a client's own logo was uploaded to the online back-office only (media 33/34), never to git or seed.json — Reason: user overrode the brand rule for pre-production
+- Decision: online uploads go through the admin form in Playwright, not REST multipart — Reason: multipart POST to media crashes on Vercel
+- Decision: regenerated payload-types.ts is committed separately — Reason: it follows the admin.condition on the light logo field
 
 <!-- handoff:learnings:end -->
