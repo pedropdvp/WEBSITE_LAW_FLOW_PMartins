@@ -87,7 +87,7 @@ export async function enviarContacto(_anterior: EstadoContacto, form: FormData):
   }
 
   try {
-    await payload.sendEmail({
+    const enviado = await payload.sendEmail({
       to: para,
       cc: lista(emails.cc),
       bcc: lista(emails.bcc),
@@ -95,6 +95,12 @@ export async function enviarContacto(_anterior: EstadoContacto, form: FormData):
       ...(noLawflow ? {} : { replyTo: `"${v.dados.nome.replace(/"/g, '')}" <${v.dados.email}>` }),
       ...(noLawflow ? avisoContactoLawflow(env.lawflow.webURL) : emailContacto(v.dados)),
     })
+    // Sem fornecedor de email (Definições > E-mails) nada segue: não se diz que seguiu.
+    // Com o pedido já no LawFlow não se perde, e a resposta continua a ser sucesso.
+    if (!enviado && !noLawflow) {
+      payload.logger.error('Formulário de contacto: mensagem não enviada, sem fornecedor de email.')
+      return { estado: 'erro', mensagem: ERRO_GERAL }
+    }
   } catch (e) {
     payload.logger.error({ err: e }, 'Formulário de contacto: falha no envio do email.')
     return { estado: 'erro', mensagem: ERRO_GERAL }
