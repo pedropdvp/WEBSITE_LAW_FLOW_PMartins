@@ -316,9 +316,8 @@ export default buildConfig({
   sharp,
   // Ficheiros no Vercel Blob quando o site corre no Vercel (BLOB_READ_WRITE_TOKEN);
   // sem ele (este computador), ficam nas pastas media e private-uploads.
-  // Os ficheiros são sempre servidos através do Payload (/api/<coleção>/file/...),
-  // com as regras de acesso: o endereço do Blob nunca chega ao navegador, e os
-  // documentos privados só abrem a quem os pode ver.
+  // As ligações do site passam pelo Payload (/api/<coleção>/file/...), com as regras
+  // de acesso.
   // Envio direto do navegador para o Blob: o Vercel não aceita pedidos acima de 4,5 MB.
   plugins: [
     vercelBlobStorage({
