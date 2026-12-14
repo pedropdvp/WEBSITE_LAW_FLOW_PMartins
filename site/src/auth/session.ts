@@ -7,6 +7,7 @@
  */
 import { jwtVerify, SignJWT } from 'jose'
 
+import { ehCaminhoInterno } from '@/lib/caminho'
 import { env } from '@/lib/env'
 
 export const SESSION_COOKIE = 'lfp_session'
@@ -133,8 +134,5 @@ export function readCookie(headers: Headers, name: string): string | undefined {
  * redirecionamentos abertos para outros domínios após o login.
  */
 export function safeReturnTo(value: string | null | undefined): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
-    return '/admin'
-  }
-  return value
+  return ehCaminhoInterno(value) ? value : '/admin'
 }
