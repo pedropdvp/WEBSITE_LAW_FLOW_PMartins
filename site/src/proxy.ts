@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+import { type Redirecionamento, redirecionamentoDe } from './lib/redirecionamentos'
 import { LINGUA_BASE, LINGUAS_IMPLEMENTADAS, type LinguaSite, lerCaminho } from './lib/rotas'
 
 /** Cookie onde o Payload guarda o tema do back-office (prefixo por defeito "payload"). */
@@ -63,6 +64,27 @@ async function linguaLigada(request: NextRequest, lingua: LinguaSite): Promise<b
   return Boolean(idiomas.ligadas[lingua])
 }
 
+const VALIDADE_REDIRECIONAMENTOS_MS = 30_000
+let redirecionamentos: { quando: number; lista: Redirecionamento[] } | null = null
+
+/**
+ * A tabela de Definições › Redirecionamentos (API pública), guardada 30 segundos.
+ * Se a API falhar ou demorar, a página segue sem redirecionar.
+ */
+async function lerRedirecionamentos(request: NextRequest): Promise<Redirecionamento[]> {
+  if (!redirecionamentos || Date.now() - redirecionamentos.quando > VALIDADE_REDIRECIONAMENTOS_MS) {
+    try {
+      const url = new URL('/api/redirecionamentos?depth=0&pagination=false', request.nextUrl.origin)
+      const r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(1500) })
+      if (!r.ok) return redirecionamentos?.lista ?? []
+      redirecionamentos = { quando: Date.now(), lista: ((await r.json()) as { docs?: Redirecionamento[] }).docs ?? [] }
+    } catch {
+      return redirecionamentos?.lista ?? []
+    }
+  }
+  return redirecionamentos.lista
+}
+
 /**
  * Site: /en/practice-areas/… mostra a página /areas-de-pratica/… em inglês
  * (lib/rotas.ts). O endereço no navegador não muda. /pt/… redireciona para o
@@ -71,6 +93,13 @@ async function linguaLigada(request: NextRequest, lingua: LinguaSite): Promise<b
 async function lingua(request: NextRequest) {
   const segredo = await marcaInterna()
   if (request.headers.get(CABECALHO_MARCA) === segredo) return NextResponse.next()
+  const antigo = redirecionamentoDe(await lerRedirecionamentos(request), request.nextUrl.pathname)
+  if (antigo) {
+    const url = new URL(antigo.para, request.nextUrl.origin)
+    // Os parâmetros do pedido (campanhas) seguem, se o destino não tiver os seus.
+    if (!url.search) url.search = request.nextUrl.search
+    return NextResponse.redirect(url, antigo.estado)
+  }
   const { lingua, interno, prefixoPT } = lerCaminho(request.nextUrl.pathname)
   if (prefixoPT) {
     const url = request.nextUrl.clone()
