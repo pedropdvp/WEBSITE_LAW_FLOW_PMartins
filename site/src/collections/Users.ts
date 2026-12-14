@@ -1,4 +1,4 @@
-import { APIError, type Access, type CollectionBeforeChangeHook, type CollectionConfig, type FieldAccess, type PayloadRequest, type Where } from 'payload'
+import { APIError, ValidationError, type Access, type CollectionBeforeChangeHook, type CollectionBeforeLoginHook, type CollectionBeforeOperationHook, type CollectionConfig, type FieldAccess, type PayloadRequest, type Where } from 'payload'
 
 import { podeUsarModulo } from '@/access/modulos'
 import { adminField, isAdmin, isSocio, isStaff, userFrom } from '@/access/roles'
@@ -45,6 +45,8 @@ const guardUsers: CollectionBeforeChangeHook = async ({ data, originalDoc, req, 
   const deactivating = operation === 'update' && originalDoc?.ativo !== false && data.ativo === false
   if (data.terminarSessoes || deactivating) {
     data.sessionVersion = (originalDoc?.sessionVersion ?? 0) + 1
+    // As sessões por palavra-passe do Payload não olham para sessionVersion: apagam-se aqui.
+    data.sessions = []
     if (operation === 'update') {
       await writeAudit(
         req.payload,
@@ -61,6 +63,28 @@ const guardUsers: CollectionBeforeChangeHook = async ({ data, originalDoc, req, 
   }
   delete data.terminarSessoes
   return data
+}
+
+/** A mesma regra do «pnpm criar-utilizador». */
+export const PALAVRA_PASSE_MINIMO = 12
+
+/**
+ * Ao criar, alterar e recuperar (nesta, os outros ganchos já não veem a palavra-passe).
+ * No login não se aplica: as contas existentes continuam a entrar.
+ */
+const palavraPasseForte: CollectionBeforeOperationHook = ({ args, operation }) => {
+  if (operation !== 'create' && operation !== 'update' && operation !== 'resetPassword') return args
+  const nova = (args as { data?: { password?: unknown } }).data?.password
+  if (typeof nova === 'string' && nova && nova.length < PALAVRA_PASSE_MINIMO) {
+    throw new ValidationError({ collection: 'users', errors: [{ path: 'password', message: `A palavra-passe tem de ter ${PALAVRA_PASSE_MINIMO} ou mais caracteres.` }] })
+  }
+  return args
+}
+
+/** Uma conta desativada não abre sessão. */
+const soContasAtivas: CollectionBeforeLoginHook = ({ user }) => {
+  if (user.ativo === false) throw new APIError('Esta conta está desativada. Contacte o sócio.', 403)
+  return user
 }
 
 /** Gere utilizadores: o Administrador, ou um Sócio com a funcionalidade "Utilizadores" atribuída. */
@@ -118,7 +142,9 @@ export const Users: CollectionConfig = {
     unlock: gereContas,
   },
   hooks: {
+    beforeOperation: [palavraPasseForte],
     beforeChange: [guardUsers],
+    beforeLogin: [soContasAtivas],
   },
   fields: [
     { name: 'nome', type: 'text', required: true },

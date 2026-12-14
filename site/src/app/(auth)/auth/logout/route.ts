@@ -20,8 +20,19 @@ export const dynamic = 'force-dynamic'
  * responder, sai na mesma deste site (e o registo diz que as outras ficaram).
  */
 export async function GET(req: NextRequest) {
+  // Uma ligação noutro site não termina a sessão de ninguém (CSRF).
+  if (req.headers.get('sec-fetch-site') === 'cross-site') return NextResponse.redirect(new URL('/admin', env.serverURL))
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: req.headers }).catch(() => ({ user: null }))
+
+  // Login por palavra-passe: a sessão apaga-se também no servidor, para uma cópia do cookie deixar de valer.
+  const sid = (user as { _sid?: string } | null)?._sid
+  if (user && sid) {
+    const sessions = ((user as { sessions?: { id: string }[] | null }).sessions ?? []).filter((s) => s.id !== sid)
+    await payload
+      .update({ collection: 'users', id: user.id, data: { sessions } as never, depth: 0, overrideAccess: true, context: { skipAudit: true } })
+      .catch((e) => payload.logger.error({ err: e }, 'Sair: a sessão não foi apagada no servidor.'))
+  }
 
   let target = new URL('/admin/login?saiu=1', env.serverURL).toString()
   const lawflow = await readLawflowCookie(req.headers)
