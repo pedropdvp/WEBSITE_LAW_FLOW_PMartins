@@ -48,6 +48,27 @@ const nextConfig: NextConfig = {
     ]
     return [
       { source: '/:path*', headers: security },
+      // Site público: só carrega código e dados do próprio site. O Next precisa de scripts em linha
+      // ('unsafe-inline'); o back-office fica de fora (o editor do Payload carrega de fora). Só em
+      // produção: o modo de desenvolvimento do Next usa eval.
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            {
+              source: '/((?!admin|api/).*)',
+              headers: [
+                {
+                  key: 'Content-Security-Policy',
+                  value:
+                    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
+                    // Imagens e vídeos podem ter um endereço https escrito no back-office.
+                    "img-src 'self' data: blob: https:; media-src 'self' https:; font-src 'self' data:; connect-src 'self'; " +
+                    "frame-src 'self'; " +
+                    security.find((h) => h.key === 'Content-Security-Policy')!.value,
+                },
+              ],
+            },
+          ]
+        : []),
       // O back-office e as rotas de login nunca ficam em cache nem são indexados.
       {
         source: '/(admin|auth)/:path*',
