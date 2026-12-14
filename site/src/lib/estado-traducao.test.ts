@@ -46,7 +46,13 @@ describe('Estado da tradução de uma ficha', () => {
     expect(e).toMatchObject({ total: 1, traduzidos: 1, emFalta: [], iguais: ['Título'] })
   })
 
-  it('separa o que está vazio na língua do que está vazio em português (nada a traduzir)', () => {
+  it('o identificador de cada linha não conta como texto', () => {
+    const lista: CampoInfo[] = [{ name: 'itens', label: 'Itens', type: 'array', localized: true, fields: [{ name: 'texto', type: 'text' }, { name: 'id', type: 'text' }] }]
+    const e = estadoTraducao(lista, { itens: { pt: [{ id: 'a', texto: 'Um' }] } }, 'en')
+    expect(e.total).toBe(1)
+  })
+
+  it('separa o que está vazio na língua do que está vazio em português (nada a traduzir)',() => {
     const cs: CampoInfo[] = [
       { name: 'titulo', label: 'Título', type: 'text', localized: true },
       { name: 'resumo', label: 'Resumo', type: 'textarea', localized: true },

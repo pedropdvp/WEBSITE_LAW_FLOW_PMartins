@@ -53,8 +53,8 @@ export const copiado = (c: CampoInfo) => Boolean(c.admin?.custom?.[MARCA_COPIAR]
 /** Campo que continua em falta quando o texto da língua ainda é igual ao português. */
 export const MARCA_TRADUZIR_IGUAIS = 'traduzirIguais'
 const traduzirIguais = (c: CampoInfo) => Boolean(c.admin?.custom?.[MARCA_TRADUZIR_IGUAIS])
-// blockName: nome interno de cada bloco (Payload), nunca aparece no site.
-const NAO_CONTAM = new Set(['slug', 'endereco', 'url', 'link', 'blockName'])
+// blockName e id: nome e identificador internos de cada linha (Payload), nunca aparecem no site.
+const NAO_CONTAM = new Set(['slug', 'endereco', 'url', 'link', 'blockName', 'id'])
 const conta = (c: CampoInfo) => TIPOS_DE_TEXTO.has(c.type) && !!c.name && !NAO_CONTAM.has(c.name) && !/URL$/.test(c.name) && !copiado(c)
 
 type No = { text?: unknown; children?: No[] }

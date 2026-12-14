@@ -140,6 +140,16 @@ describe('Tradução automática: listas, separadores e textos do site', () => {
     expect(destino.itens).toEqual([{ texto: 'EN:Um', imagem: 4 }])
   })
 
+  // O Payload acrescenta um campo de texto «id» a cada lista e bloco. O DeepL devolve um identificador
+  // tal como o recebe: a linha da língua ficava com o id da portuguesa e publicar falhava.
+  it('o identificador de cada linha não é um texto: nunca vai ao tradutor nem se copia do português', () => {
+    const campos: CampoInfo[] = [{ name: 'itens', type: 'array', localized: true, fields: [{ name: 'texto', type: 'text' }, { name: 'id', type: 'text' }] }]
+    const destino: Record<string, unknown> = { itens: null }
+    const r = traduzir(campos, { itens: [{ id: '6b1c57ed6a525f5160f1694c', texto: 'Um' }] }, destino)
+    expect(r.pedidos.map((p) => p.texto)).toEqual(['Um'])
+    expect(destino.itens).toEqual([{ texto: 'EN:Um' }])
+  })
+
   it('textos do site: só os textos alterados em PT que ainda não têm tradução', () => {
     const campos: CampoInfo[] = [{ name: 'cabecalho', type: 'json', localized: true }]
     const destino: Record<string, unknown> = { cabecalho: { pesquisar: 'Search' } }

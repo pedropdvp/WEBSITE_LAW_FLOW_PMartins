@@ -27,7 +27,8 @@ type Obj = Record<string, unknown>
 type CampoTraducao = CampoInfo & { hasMany?: boolean }
 
 const TIPOS_DE_TEXTO = new Set(['text', 'textarea'])
-const NAO_TRADUZIR = new Set(['slug', 'endereco', 'url', 'link', 'blockName'])
+// id: o Payload acrescenta-o como texto a cada lista e bloco; cada língua tem de ter o seu.
+const NAO_TRADUZIR = new Set(['slug', 'endereco', 'url', 'link', 'blockName', 'id'])
 // Campos «com cópia do português» (contactos, nomes, ligações, cores): copiam-se do PT, nunca vão ao tradutor.
 const traduzivel = (c: CampoTraducao) => !!c.name && !NAO_TRADUZIR.has(c.name) && !/URL$/.test(c.name) && !c.hasMany && !copiado(c)
 
