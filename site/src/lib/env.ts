@@ -13,11 +13,14 @@ function list(value: string | undefined): string[] {
     .filter(Boolean)
 }
 
+/** O pg já verifica o certificado nestes modos; dizê-lo evita o aviso e a mudança de significado numa versão futura. */
+export const comSSLVerificado = (url: string) => url.replace(/([?&]sslmode=)(prefer|require|verify-ca)(?=&|$)/, '$1verify-full')
+
 export const env = {
   isProduction,
   serverURL: (process.env.NEXT_PUBLIC_SERVER_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   payloadSecret: process.env.PAYLOAD_SECRET ?? '',
-  databaseURL: process.env.DATABASE_URL ?? '',
+  databaseURL: comSSLVerificado(process.env.DATABASE_URL ?? ''),
 
   entra: {
     /** ID do inquilino (tenant) Microsoft Entra do escritório. */
