@@ -8,6 +8,7 @@ import { visiveis } from '@/fields/common'
 
 import { CartaoArtigo } from '@/components/site/CartaoArtigo'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { LinkSitio } from '@/components/site/LinkSitio'
 import { PersonCard } from '@/components/site/PersonCard'
 import type { Advogado } from '@/payload-types'
@@ -48,9 +49,11 @@ export default async function AreaPage({ params }: Props) {
   )
   const daArea = artigos.filter((x) => (x.areas ?? []).some((y) => (typeof y === 'object' && y ? y.id : y) === a.id)).slice(0, 3)
   const marcar = botoesTopo[0]
+  const fundo = lerFundoPagina(a.fundo)
 
   return (
-    <article className="sec pg-area" style={varsDistancias(a.distancias)}>
+    <article {...secaoComFundo('sec pg-area', fundo, varsDistancias(a.distancias))}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={await areaLD(a, true)} />
       <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [t.areas.titulo, '/areas-de-pratica'], [a.nome ?? '', `/areas-de-pratica/${a.slug}`]])} />
       <div className="wrap">

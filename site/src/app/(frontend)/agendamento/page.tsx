@@ -5,6 +5,7 @@ import React from 'react'
 
 import { BlocosPagina } from '@/components/site/BlocosPagina'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { PreAgendamento } from '@/components/site/PreAgendamento'
 import { getDadosAssistente } from '@/lib/dados-assistente'
 import { migalhasLD, metadadosPagina } from '@/lib/seo'
@@ -50,6 +51,7 @@ export default async function AgendamentoPage({ searchParams }: Props) {
     onde: atendimento.some((o) => o.valor === onde) ? onde : null,
   }
 
+  const fundo = lerFundoPagina(p.fundo)
   return (
     <>
       {p.aImplementar && (
@@ -60,7 +62,8 @@ export default async function AgendamentoPage({ searchParams }: Props) {
           </div>
         </div>
       )}
-      <section className="sec pg-dist" style={varsDistancias(p.distancias)}>
+      <section {...secaoComFundo('sec pg-dist', fundo, varsDistancias(p.distancias))}>
+        <CamadaFundoPagina fundo={fundo} />
         <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [p.titulo ?? '', '/agendamento']])} />
         <div className="wrap">
           <nav aria-label={t.comum.migalhas} className="crumbs">

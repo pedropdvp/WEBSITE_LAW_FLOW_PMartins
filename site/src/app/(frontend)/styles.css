@@ -379,7 +379,26 @@ body.tem-fundo-site { background: transparent; }
 @media (max-width: 959px) { .hero-media { aspect-ratio: 16 / 10; } }
 
 /* Faixa de confiança */
-.trust { background: var(--dark-band); color: var(--ink-on-dark); }
+.trust { background: var(--dark-band); color: var(--ink-on-dark); position: relative; isolation: isolate; }
+/* Fundo escolhido em Início › Faixa de confiança: uma camada por baixo dos números, com a opacidade definida pela transparência. */
+.trust-fundo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: var(--trust-opacidade, 1); }
+.trust-fundo-cor { background: var(--trust-fundo-claro, var(--dark-band)); }
+:root[data-theme="dark"] .trust-fundo-cor { background: var(--trust-fundo-escuro, var(--dark-band)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .trust-fundo-cor { background: var(--trust-fundo-escuro, var(--dark-band)); } }
+.trust-fundo img, .trust-fundo-mosaico { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trust-fundo img { object-fit: cover; }
+.trust-fundo-mosaico { background-repeat: repeat; background-size: 480px auto; }
+/* Fundo de cada página (Menus › página › Fundo da página): uma camada por trás do conteúdo, com a opacidade definida
+ * pela transparência. A fotografia leva um véu com a cor do Tema (--surface) para o texto se ler. */
+.pg-fundo-cor, .pg-fundo-foto { position: relative; isolation: isolate; }
+.pg-fundo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: var(--pgf-opacidade, 1); }
+.pg-fundo-camada-cor { background: var(--pgf-fundo-claro, transparent); }
+:root[data-theme="dark"] .pg-fundo-camada-cor { background: var(--pgf-fundo-escuro, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pg-fundo-camada-cor { background: var(--pgf-fundo-escuro, transparent); } }
+.pg-fundo img, .pg-fundo-mosaico, .pg-fundo-veu { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pg-fundo img { object-fit: cover; }
+.pg-fundo-mosaico { background-repeat: repeat; background-size: 480px auto; }
+.pg-fundo-veu { background: var(--surface); opacity: var(--pgf-veu, 0.7); }
 .trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 900px) { .trust ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .trust li { padding: var(--space-xl) var(--space-md); display: flex; flex-direction: column; gap: 6px; border-left: 1px solid var(--bronze-rule); }
@@ -509,7 +528,21 @@ dl.facts dd { margin: 0; color: var(--ink); }
 
 /* Página atual no menu (cabeçalho e rodapé) */
 .nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--bronze); }
-.ftr-menu a[aria-current='page'] { color: var(--ink); font-weight: 600; }
+.ftr-menu a[aria-current='page'] { color: var(--ftr-menu-cor, var(--ink)); font-weight: 600; }
+
+/* Letra e cores do texto do rodapé (Definições › Rodapé › Letra e cores do texto). As variáveis --ftr-<parte>-fonte/claro/escuro
+   vêm do <footer>; sem escolha, cada regra cai no aspeto de antes. */
+.ftr { --ftr-titulos-cor: var(--ftr-titulos-claro); --ftr-contactos-cor: var(--ftr-contactos-claro); --ftr-legal-cor: var(--ftr-legal-claro); --ftr-redes-cor: var(--ftr-redes-claro); --ftr-menu-cor: var(--ftr-menu-claro); --ftr-base-cor: var(--ftr-base-claro); }
+:root[data-theme="dark"] .ftr { --ftr-titulos-cor: var(--ftr-titulos-escuro); --ftr-contactos-cor: var(--ftr-contactos-escuro); --ftr-legal-cor: var(--ftr-legal-escuro); --ftr-redes-cor: var(--ftr-redes-escuro); --ftr-menu-cor: var(--ftr-menu-escuro); --ftr-base-cor: var(--ftr-base-escuro); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ftr { --ftr-titulos-cor: var(--ftr-titulos-escuro); --ftr-contactos-cor: var(--ftr-contactos-escuro); --ftr-legal-cor: var(--ftr-legal-escuro); --ftr-redes-cor: var(--ftr-redes-escuro); --ftr-menu-cor: var(--ftr-menu-escuro); --ftr-base-cor: var(--ftr-base-escuro); } }
+.ftr .ftr-h { font-family: var(--ftr-titulos-fonte, var(--font-sans)); color: var(--ftr-titulos-cor, var(--kicker)); }
+.ftr address, .ftr .ftr-email { font-family: var(--ftr-contactos-fonte, inherit); color: var(--ftr-contactos-cor, inherit); }
+.ftr address a { color: var(--ftr-contactos-cor, var(--ink-body)); }
+.ftr .ftr-email a { color: var(--ftr-contactos-cor, var(--ink)); }
+.ftr .ftr-legal, .ftr .ftr-legal a { font-family: var(--ftr-legal-fonte, inherit); color: var(--ftr-legal-cor, var(--ink-body)); }
+.ftr a.social-btn { font-family: var(--ftr-redes-fonte, inherit); color: var(--ftr-redes-cor, var(--ink)); }
+.ftr .ftr-menu a { font-family: var(--ftr-menu-fonte, inherit); color: var(--ftr-menu-cor, var(--ink-body)); }
+.ftr .ftr-base, .ftr .ftr-base p { font-family: var(--ftr-base-fonte, inherit); color: var(--ftr-base-cor, inherit); }
 
 /* Resposta imediata ao clique: barra fina no topo (NavProgress) */
 .carregar-barra { position: fixed; left: 0; top: 0; z-index: 70; height: 3px; width: 100%; background: var(--bronze); transform-origin: left; animation: carregar 1.2s ease-out infinite; }

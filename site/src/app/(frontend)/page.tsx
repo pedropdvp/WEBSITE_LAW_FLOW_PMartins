@@ -8,7 +8,7 @@ import { HeroCarrossel, type Ajuste, type Diapositivo } from '@/components/site/
 import { HeroVideo } from '@/components/site/HeroVideo'
 import { PersonCard } from '@/components/site/PersonCard'
 import { BotoesLinks } from '@/components/site/BotoesLinks'
-import { fundoHero } from '@/lib/fundo'
+import { fundoFaixaConfianca, fundoHero } from '@/lib/fundo'
 import { metadadosPagina } from '@/lib/seo'
 import { escondido, getEquipa, getGlobals, linksEm, mediaURL } from '@/lib/site-data'
 import { comEscritorio, getTextos } from '@/lib/textos'
@@ -67,6 +67,13 @@ export default async function HomePage() {
   const equipaVisivel = inicio?.equipaVisivel !== false && equipa.length > 0 && !(await escondido('/equipa'))
   // Fundo da faixa de destaque (Definições › Fundo): cor ou fotografia, por baixo de tudo o que lá está.
   const fundoDestaque = fundoHero(fundo, mediaURL(fundo?.fotografia, 'largo'))
+  // Fundo da faixa de confiança (Início › Faixa de confiança): cor, fotografia ou o fundo do destaque.
+  const cf = inicio?.confiancaFundo
+  const fundoFaixa = fundoFaixaConfianca(
+    { tipo: cf?.tipo, corClaro: cf?.corClaro, corEscuro: cf?.corEscuro, posicao: cf?.posicao, transparencia: cf?.transparencia },
+    fundo,
+    mediaURL(cf?.tipo === 'hero' ? fundo?.fotografia : cf?.fotografia, 'largo'),
+  )
 
   // Distâncias verticais (Início › Distâncias verticais); «Por defeito» fica a medida atual do CSS.
   const dist = varsDistancias(inicio?.distancias)
@@ -158,7 +165,25 @@ export default async function HomePage() {
       )}
 
       {confianca.length > 0 && (
-        <section className="trust" aria-label={t.inicio.faixaConfianca}>
+        <section
+          className={['trust', ...fundoFaixa.classes].join(' ')}
+          style={fundoFaixa.estilo as React.CSSProperties}
+          aria-label={t.inicio.faixaConfianca}
+        >
+          {fundoFaixa.classes.includes('trust-com-cor') && <div className="trust-fundo trust-fundo-cor" aria-hidden="true" />}
+          {fundoFaixa.foto && (
+            <div className="trust-fundo" aria-hidden="true">
+              {fundoFaixa.mosaico ? (
+                <div
+                  className="trust-fundo-mosaico"
+                  style={{ backgroundImage: `url("${fundoFaixa.foto.url}")`, backgroundPosition: fundoFaixa.posicao }}
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- fundo decorativo, já em WebP (tamanho «largo» do Media)
+                <img src={fundoFaixa.foto.url} alt="" loading="lazy" style={{ objectPosition: fundoFaixa.posicao }} />
+              )}
+            </div>
+          )}
           <div className="wrap">
             <ul>
               {confianca.map((c) => (

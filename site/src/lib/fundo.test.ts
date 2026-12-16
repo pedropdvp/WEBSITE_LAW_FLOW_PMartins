@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { FONTES_MENU, FONTES_TEXTO, FONTES_TITULOS, fontesCSS } from './fontes'
-import { fundoHero, fundoRodape, fundoSite } from './fundo'
+import { fundoFaixaConfianca, fundoPagina, fundoHero, fundoRodape, fundoSite } from './fundo'
 
 const foto = { url: '/api/media/file/fundo-1600x900.webp', alt: '' }
 
@@ -100,5 +100,66 @@ describe('fundoRodape', () => {
   })
   it('outra cor do rodapé', () => {
     expect(fundoRodape({ tipo: 'cor', corClaro: '#112233', corEscuro: 'x' }, null, null)).toMatchObject({ classes: ['ftr-fundo-cor'], estilo: { '--ftr-fundo-claro': '#112233' } })
+  })
+})
+
+describe('fundoFaixaConfianca', () => {
+  const foto = { url: '/f.webp', alt: '' }
+  it('«tema» deixa a faixa como está', () => {
+    expect(fundoFaixaConfianca({ tipo: 'tema', transparencia: 50 }, null, null)).toMatchObject({ classes: [], estilo: {}, foto: null })
+  })
+  it('cor: variáveis da faixa e opacidade a partir da transparência', () => {
+    const r = fundoFaixaConfianca({ tipo: 'cor', corClaro: '#112233', corEscuro: '#001122', transparencia: 25 }, null, null)
+    expect(r.classes).toEqual(['trust-com-cor'])
+    expect(r.estilo).toEqual({ '--trust-fundo-claro': '#112233', '--trust-fundo-escuro': '#001122', '--trust-opacidade': '0.75' })
+  })
+  it('fotografia: sem véu claro, com a posição e a opacidade', () => {
+    const r = fundoFaixaConfianca({ tipo: 'fotografia', posicao: 'topo', transparencia: 40 }, null, foto)
+    expect(r.classes).toEqual(['trust-com-foto'])
+    expect(r.foto).toEqual(foto)
+    expect(r.posicao).toBe('center top')
+    expect(r.estilo).toEqual({ '--trust-opacidade': '0.6' })
+  })
+  it('hero: usa o fundo de Definições › Fundo', () => {
+    const r = fundoFaixaConfianca({ tipo: 'hero' }, { tipo: 'fotografia', veu: 30 }, foto)
+    expect(r.classes).toEqual(['trust-com-foto'])
+    expect(r.estilo['--trust-opacidade']).toBe('1')
+  })
+  it('transparência fora de 0–100 é limitada', () => {
+    expect(fundoFaixaConfianca({ tipo: 'fotografia', transparencia: 250 }, null, foto).estilo['--trust-opacidade']).toBe('0')
+    expect(fundoFaixaConfianca({ tipo: 'fotografia', transparencia: -5 }, null, foto).estilo['--trust-opacidade']).toBe('1')
+  })
+  it('fotografia sem imagem fica como o tema', () => {
+    expect(fundoFaixaConfianca({ tipo: 'fotografia' }, null, null).classes).toEqual([])
+  })
+})
+
+describe('Fundo da página (Menus › cada página)', () => {
+  it('sem escolha ou «Cor do Tema»: a página fica como está', () => {
+    expect(fundoPagina(null, null)).toMatchObject({ classes: [], estilo: {}, foto: null })
+    expect(fundoPagina({ tipo: 'tema', corClaro: '#ffffff' }, foto)).toMatchObject({ classes: [], foto: null })
+  })
+  it('cor: guarda as duas cores e a opacidade pela transparência', () => {
+    const r = fundoPagina({ tipo: 'cor', corClaro: '#fdf6e3', corEscuro: '#10243a', transparencia: 25 }, null)
+    expect(r.classes).toEqual(['pg-fundo-cor'])
+    expect(r.estilo).toEqual({ '--pgf-fundo-claro': '#fdf6e3', '--pgf-fundo-escuro': '#10243a', '--pgf-opacidade': '0.75' })
+  })
+  it('cor sem nenhuma cor válida: fica como está', () => {
+    expect(fundoPagina({ tipo: 'cor', corClaro: 'azul' }, null).classes).toEqual([])
+  })
+  it('fotografia: véu entre 50 e 90% e posição', () => {
+    const r = fundoPagina({ tipo: 'fotografia', posicao: 'baixo', veu: 70, transparencia: 0 }, foto)
+    expect(r.classes).toEqual(['pg-fundo-foto'])
+    expect(r.foto).toEqual(foto)
+    expect(r.posicao).toBe('center bottom')
+    expect(r.estilo).toEqual({ '--pgf-veu': '0.7', '--pgf-opacidade': '1' })
+    expect(fundoPagina({ tipo: 'fotografia', veu: 10 }, foto).estilo['--pgf-veu']).toBe('0.5')
+    expect(fundoPagina({ tipo: 'fotografia', veu: 99 }, foto).estilo['--pgf-veu']).toBe('0.9')
+    expect(fundoPagina({ tipo: 'fotografia' }, foto).estilo['--pgf-veu']).toBe('0.7')
+  })
+  it('transparência fora de 0–100 é limitada; fotografia sem imagem fica como está', () => {
+    expect(fundoPagina({ tipo: 'fotografia', transparencia: 300 }, foto).estilo['--pgf-opacidade']).toBe('0')
+    expect(fundoPagina({ tipo: 'cor', corClaro: '#ffffff', transparencia: -1 }, null).estilo['--pgf-opacidade']).toBe('1')
+    expect(fundoPagina({ tipo: 'fotografia' }, null).classes).toEqual([])
   })
 })

@@ -1,0 +1,147 @@
+import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+
+export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  await db.execute(sql`
+   CREATE TYPE "public"."enum_inicio_confianca_fundo_tipo" AS ENUM('tema', 'cor', 'fotografia', 'hero');
+  CREATE TYPE "public"."enum_inicio_confianca_fundo_posicao" AS ENUM('topo', 'centro', 'baixo');
+  CREATE TYPE "public"."enum__inicio_v_version_confianca_fundo_tipo" AS ENUM('tema', 'cor', 'fotografia', 'hero');
+  CREATE TYPE "public"."enum__inicio_v_version_confianca_fundo_posicao" AS ENUM('topo', 'centro', 'baixo');
+  CREATE TYPE "public"."enum_rodape_letra_titulos_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum_rodape_letra_contactos_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum_rodape_letra_legal_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum_rodape_letra_redes_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum_rodape_letra_menu_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum_rodape_letra_base_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum__rodape_v_version_letra_titulos_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum__rodape_v_version_letra_contactos_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum__rodape_v_version_letra_legal_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum__rodape_v_version_letra_redes_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum__rodape_v_version_letra_menu_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  CREATE TYPE "public"."enum__rodape_v_version_letra_base_fonte" AS ENUM('padrao', 'source-serif-4', 'playfair-display', 'lora', 'merriweather', 'eb-garamond', 'cormorant-garamond', 'geist', 'newsreader', 'work-sans', 'inter', 'source-sans-3', 'lato', 'open-sans', 'nunito-sans', 'hanken-grotesk');
+  ALTER TABLE "inicio" ADD COLUMN "confianca_fundo_tipo" "enum_inicio_confianca_fundo_tipo" DEFAULT 'tema';
+  ALTER TABLE "inicio" ADD COLUMN "confianca_fundo_cor_claro" varchar;
+  ALTER TABLE "inicio" ADD COLUMN "confianca_fundo_cor_escuro" varchar;
+  ALTER TABLE "inicio" ADD COLUMN "confianca_fundo_fotografia_id" integer;
+  ALTER TABLE "inicio" ADD COLUMN "confianca_fundo_posicao" "enum_inicio_confianca_fundo_posicao" DEFAULT 'centro';
+  ALTER TABLE "inicio" ADD COLUMN "confianca_fundo_transparencia" numeric DEFAULT 0;
+  ALTER TABLE "_inicio_v" ADD COLUMN "version_confianca_fundo_tipo" "enum__inicio_v_version_confianca_fundo_tipo" DEFAULT 'tema';
+  ALTER TABLE "_inicio_v" ADD COLUMN "version_confianca_fundo_cor_claro" varchar;
+  ALTER TABLE "_inicio_v" ADD COLUMN "version_confianca_fundo_cor_escuro" varchar;
+  ALTER TABLE "_inicio_v" ADD COLUMN "version_confianca_fundo_fotografia_id" integer;
+  ALTER TABLE "_inicio_v" ADD COLUMN "version_confianca_fundo_posicao" "enum__inicio_v_version_confianca_fundo_posicao" DEFAULT 'centro';
+  ALTER TABLE "_inicio_v" ADD COLUMN "version_confianca_fundo_transparencia" numeric DEFAULT 0;
+  ALTER TABLE "rodape" ADD COLUMN "letra_titulos_fonte" "enum_rodape_letra_titulos_fonte" DEFAULT 'padrao';
+  ALTER TABLE "rodape" ADD COLUMN "letra_titulos_cor_claro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_titulos_cor_escuro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_contactos_fonte" "enum_rodape_letra_contactos_fonte" DEFAULT 'padrao';
+  ALTER TABLE "rodape" ADD COLUMN "letra_contactos_cor_claro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_contactos_cor_escuro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_legal_fonte" "enum_rodape_letra_legal_fonte" DEFAULT 'padrao';
+  ALTER TABLE "rodape" ADD COLUMN "letra_legal_cor_claro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_legal_cor_escuro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_redes_fonte" "enum_rodape_letra_redes_fonte" DEFAULT 'padrao';
+  ALTER TABLE "rodape" ADD COLUMN "letra_redes_cor_claro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_redes_cor_escuro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_menu_fonte" "enum_rodape_letra_menu_fonte" DEFAULT 'padrao';
+  ALTER TABLE "rodape" ADD COLUMN "letra_menu_cor_claro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_menu_cor_escuro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_base_fonte" "enum_rodape_letra_base_fonte" DEFAULT 'padrao';
+  ALTER TABLE "rodape" ADD COLUMN "letra_base_cor_claro" varchar;
+  ALTER TABLE "rodape" ADD COLUMN "letra_base_cor_escuro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_titulos_fonte" "enum__rodape_v_version_letra_titulos_fonte" DEFAULT 'padrao';
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_titulos_cor_claro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_titulos_cor_escuro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_contactos_fonte" "enum__rodape_v_version_letra_contactos_fonte" DEFAULT 'padrao';
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_contactos_cor_claro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_contactos_cor_escuro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_legal_fonte" "enum__rodape_v_version_letra_legal_fonte" DEFAULT 'padrao';
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_legal_cor_claro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_legal_cor_escuro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_redes_fonte" "enum__rodape_v_version_letra_redes_fonte" DEFAULT 'padrao';
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_redes_cor_claro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_redes_cor_escuro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_menu_fonte" "enum__rodape_v_version_letra_menu_fonte" DEFAULT 'padrao';
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_menu_cor_claro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_menu_cor_escuro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_base_fonte" "enum__rodape_v_version_letra_base_fonte" DEFAULT 'padrao';
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_base_cor_claro" varchar;
+  ALTER TABLE "_rodape_v" ADD COLUMN "version_letra_base_cor_escuro" varchar;
+  ALTER TABLE "inicio" ADD CONSTRAINT "inicio_confianca_fundo_fotografia_id_media_id_fk" FOREIGN KEY ("confianca_fundo_fotografia_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "_inicio_v" ADD CONSTRAINT "_inicio_v_version_confianca_fundo_fotografia_id_media_id_fk" FOREIGN KEY ("version_confianca_fundo_fotografia_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
+  CREATE INDEX "inicio_confianca_fundo_confianca_fundo_fotografia_idx" ON "inicio" USING btree ("confianca_fundo_fotografia_id");
+  CREATE INDEX "_inicio_v_version_confianca_fundo_version_confianca_fund_idx" ON "_inicio_v" USING btree ("version_confianca_fundo_fotografia_id");`)
+}
+
+export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`
+   ALTER TABLE "inicio" DROP CONSTRAINT "inicio_confianca_fundo_fotografia_id_media_id_fk";
+  
+  ALTER TABLE "_inicio_v" DROP CONSTRAINT "_inicio_v_version_confianca_fundo_fotografia_id_media_id_fk";
+  
+  DROP INDEX "inicio_confianca_fundo_confianca_fundo_fotografia_idx";
+  DROP INDEX "_inicio_v_version_confianca_fundo_version_confianca_fund_idx";
+  ALTER TABLE "inicio" DROP COLUMN "confianca_fundo_tipo";
+  ALTER TABLE "inicio" DROP COLUMN "confianca_fundo_cor_claro";
+  ALTER TABLE "inicio" DROP COLUMN "confianca_fundo_cor_escuro";
+  ALTER TABLE "inicio" DROP COLUMN "confianca_fundo_fotografia_id";
+  ALTER TABLE "inicio" DROP COLUMN "confianca_fundo_posicao";
+  ALTER TABLE "inicio" DROP COLUMN "confianca_fundo_transparencia";
+  ALTER TABLE "_inicio_v" DROP COLUMN "version_confianca_fundo_tipo";
+  ALTER TABLE "_inicio_v" DROP COLUMN "version_confianca_fundo_cor_claro";
+  ALTER TABLE "_inicio_v" DROP COLUMN "version_confianca_fundo_cor_escuro";
+  ALTER TABLE "_inicio_v" DROP COLUMN "version_confianca_fundo_fotografia_id";
+  ALTER TABLE "_inicio_v" DROP COLUMN "version_confianca_fundo_posicao";
+  ALTER TABLE "_inicio_v" DROP COLUMN "version_confianca_fundo_transparencia";
+  ALTER TABLE "rodape" DROP COLUMN "letra_titulos_fonte";
+  ALTER TABLE "rodape" DROP COLUMN "letra_titulos_cor_claro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_titulos_cor_escuro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_contactos_fonte";
+  ALTER TABLE "rodape" DROP COLUMN "letra_contactos_cor_claro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_contactos_cor_escuro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_legal_fonte";
+  ALTER TABLE "rodape" DROP COLUMN "letra_legal_cor_claro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_legal_cor_escuro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_redes_fonte";
+  ALTER TABLE "rodape" DROP COLUMN "letra_redes_cor_claro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_redes_cor_escuro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_menu_fonte";
+  ALTER TABLE "rodape" DROP COLUMN "letra_menu_cor_claro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_menu_cor_escuro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_base_fonte";
+  ALTER TABLE "rodape" DROP COLUMN "letra_base_cor_claro";
+  ALTER TABLE "rodape" DROP COLUMN "letra_base_cor_escuro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_titulos_fonte";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_titulos_cor_claro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_titulos_cor_escuro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_contactos_fonte";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_contactos_cor_claro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_contactos_cor_escuro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_legal_fonte";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_legal_cor_claro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_legal_cor_escuro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_redes_fonte";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_redes_cor_claro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_redes_cor_escuro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_menu_fonte";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_menu_cor_claro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_menu_cor_escuro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_base_fonte";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_base_cor_claro";
+  ALTER TABLE "_rodape_v" DROP COLUMN "version_letra_base_cor_escuro";
+  DROP TYPE "public"."enum_inicio_confianca_fundo_tipo";
+  DROP TYPE "public"."enum_inicio_confianca_fundo_posicao";
+  DROP TYPE "public"."enum__inicio_v_version_confianca_fundo_tipo";
+  DROP TYPE "public"."enum__inicio_v_version_confianca_fundo_posicao";
+  DROP TYPE "public"."enum_rodape_letra_titulos_fonte";
+  DROP TYPE "public"."enum_rodape_letra_contactos_fonte";
+  DROP TYPE "public"."enum_rodape_letra_legal_fonte";
+  DROP TYPE "public"."enum_rodape_letra_redes_fonte";
+  DROP TYPE "public"."enum_rodape_letra_menu_fonte";
+  DROP TYPE "public"."enum_rodape_letra_base_fonte";
+  DROP TYPE "public"."enum__rodape_v_version_letra_titulos_fonte";
+  DROP TYPE "public"."enum__rodape_v_version_letra_contactos_fonte";
+  DROP TYPE "public"."enum__rodape_v_version_letra_legal_fonte";
+  DROP TYPE "public"."enum__rodape_v_version_letra_redes_fonte";
+  DROP TYPE "public"."enum__rodape_v_version_letra_menu_fonte";
+  DROP TYPE "public"."enum__rodape_v_version_letra_base_fonte";`)
+}

@@ -4,6 +4,7 @@ import { LinkSitio } from './LinkSitio'
 import { MenuLinks } from './MenuLinks'
 import type { Escritorio, Rodape, Fundo } from '@/payload-types'
 import { fundoRodape } from '@/lib/fundo'
+import { varsLetraRodape } from '@/lib/letra-rodape'
 import { mediaURL, type LinkSite, type RedeSocial, telHref } from '@/lib/site-data'
 import { porOmissao } from '@/i18n/site'
 import { textosPT } from '@/i18n/site/pt'
@@ -148,12 +149,14 @@ export async function Footer({
   // Fundo do rodapé (Definições › Rodapé): cor do Tema, outra cor, fotografia, ou o mesmo fundo do
   // Hero (Definições › Fundo), com a mesma cor ou fotografia, o mesmo véu, posição e mosaico.
   const f = fundoDoRodape(rodape, fundo)
+  // Letra e cores do texto (Definições › Rodapé › Letra e cores do texto), por parte do rodapé.
+  const letra = varsLetraRodape(rodape?.letra)
 
   // «Visível no site» desligado (Definições > Rodapé): fica só a linha legal
   // (políticas e mapa do site, sempre acessíveis por causa do RGPD) e o ©.
   if (rodape?.visivel === false) {
     return (
-      <footer className="ftr ftr-so-legal">
+      <footer className="ftr ftr-so-legal" style={letra as React.CSSProperties}>
         <div className="wrap">{legal}</div>
         {base}
       </footer>
@@ -161,7 +164,7 @@ export async function Footer({
   }
 
   return (
-    <footer className={['ftr', ...f.classes].join(' ')} style={f.estilo as React.CSSProperties}>
+    <footer className={['ftr', ...f.classes].join(' ')} style={{ ...f.estilo, ...letra } as React.CSSProperties}>
       {f.foto && (
         <div className="ftr-fundo" aria-hidden="true">
           {f.mosaico ? (

@@ -1,5 +1,7 @@
 import type { Field, PayloadRequest, Where } from 'payload'
 
+import { AA_TEXT, contrastRatio, HEX } from '@/lib/contrast'
+
 /**
  * Seletor de cor do back-office (paleta ao estilo do Word, seletor do sistema e
  * hexadecimal). Usar em todos os campos de cor: admin.components.Field.
@@ -234,6 +236,120 @@ export function caixa(fields: Field[], extra: { label?: string; description?: st
       ...(extra.description ? { description: extra.description } : {}),
     },
     fields,
+  } as Field
+}
+
+/* Fundo de cada página (pedido de 16-12-2026): cor ou fotografia por trás do conteúdo da página, com transparência.
+ * «Cor do Tema» é o que o site tem hoje. Os textos da página são escuros no modo claro e claros no modo escuro:
+ * uma cor própria tem de os deixar ler (WCAG AA) no modo a que se destina. */
+const TEXTO_PAGINA = { claro: '#4a5568', escuro: '#c5cad6' } as const
+
+function corDaPagina(modo: keyof typeof TEXTO_PAGINA) {
+  return (value: unknown): true | string => {
+    if (!value) return true
+    if (typeof value !== 'string' || !HEX.test(value)) return 'Use o formato #rrggbb.'
+    const r = contrastRatio(value, TEXTO_PAGINA[modo])
+    return r >= AA_TEXT
+      ? true
+      : `Cor sem contraste com o texto do modo ${modo} (${TEXTO_PAGINA[modo]}): ${r.toFixed(2)}:1, mínimo ${AA_TEXT}:1 (WCAG AA). Escolha uma cor ${modo === 'claro' ? 'mais clara' : 'mais escura'}.`
+  }
+}
+
+/** Retângulo «Fundo da página», guardado no grupo `fundo`: cor, fotografia, posição, véu e transparência. */
+export function fundoDaPagina(): Field {
+  return {
+    name: 'fundo',
+    label: 'Fundo da página',
+    type: 'group',
+    admin: {
+      className: 'wsb-caixa',
+      description:
+        'Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.',
+    },
+    fields: [
+      {
+        name: 'tipo',
+        label: 'Fundo da página',
+        type: 'radio',
+        defaultValue: 'tema',
+        admin: { layout: 'horizontal' },
+        options: [
+          { label: 'Cor do Tema (como está)', value: 'tema' },
+          { label: 'Outra cor', value: 'cor' },
+          { label: 'Fotografia', value: 'fotografia' },
+        ],
+      },
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'corClaro',
+            label: 'Cor no modo claro',
+            type: 'text',
+            admin: { width: '50%', condition: (_d, s) => s?.tipo === 'cor', components: { Field: CAMPO_COR } },
+            validate: corDaPagina('claro'),
+          },
+          {
+            name: 'corEscuro',
+            label: 'Cor no modo escuro',
+            type: 'text',
+            admin: { width: '50%', condition: (_d, s) => s?.tipo === 'cor', components: { Field: CAMPO_COR } },
+            validate: corDaPagina('escuro'),
+          },
+        ],
+      },
+      {
+        name: 'fotografia',
+        label: 'Fotografia da página',
+        type: 'upload',
+        relationTo: 'media',
+        filterOptions: soImagens,
+        admin: {
+          condition: (_d, s) => s?.tipo === 'fotografia',
+          description: 'Horizontal, preferencialmente com 1600 px ou mais de largura.',
+        },
+      },
+      {
+        name: 'posicao',
+        label: 'Parte da fotografia que fica à vista',
+        type: 'select',
+        defaultValue: 'centro',
+        admin: { condition: (_d, s) => s?.tipo === 'fotografia' },
+        options: [
+          { label: 'Em cima', value: 'topo' },
+          { label: 'Ao centro', value: 'centro' },
+          { label: 'Em baixo', value: 'baixo' },
+        ],
+      },
+      {
+        name: 'veu',
+        label: 'Véu por cima da fotografia (%)',
+        type: 'number',
+        defaultValue: 70,
+        min: 50,
+        max: 90,
+        admin: {
+          step: 5,
+          condition: (_d, s) => s?.tipo === 'fotografia',
+          components: { Field: CAMPO_PERCENTAGEM },
+          description: 'Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.',
+        },
+      },
+      {
+        name: 'transparencia',
+        label: 'Transparência do fundo (%)',
+        type: 'number',
+        defaultValue: 0,
+        min: 0,
+        max: 100,
+        admin: {
+          step: 5,
+          condition: (_d, s) => s?.tipo === 'cor' || s?.tipo === 'fotografia',
+          components: { Field: CAMPO_PERCENTAGEM },
+          description: '0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).',
+        },
+      },
+    ],
   } as Field
 }
 

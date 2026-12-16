@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { advogadoIdOf, hasPerfil, isStaff, publishedOrStaff, socioOnly } from '@/access/roles'
 import { onlySocioPublishes } from '@/access/workflow'
-import { avisoRascunho, ordemField, seoField, slugField, soImagens, visivelField } from '@/fields/common'
+import { avisoRascunho, fundoDaPagina, ordemField, seoField, slugField, soImagens, visivelField } from '@/fields/common'
 import { copiadoDoPT } from '@/fields/localizacao'
 
 /**
@@ -89,6 +89,8 @@ export const Advogados: CollectionConfig = {
     { name: 'areas', label: 'Áreas de prática', type: 'relationship', relationTo: 'areas', hasMany: true },
     { name: 'biografia', label: 'Percurso académico e profissional', type: 'richText', localized: true },
     copiadoDoPT({ name: 'linkedin', label: 'LinkedIn', type: 'text' }),
+    // Fundo da página do advogado (pedido de 16-12-2026): cor ou fotografia, com transparência.
+    fundoDaPagina(),
     seoField,
   ],
 }

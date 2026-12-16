@@ -5,6 +5,7 @@ import React from 'react'
 
 import { CartaoArtigo } from '@/components/site/CartaoArtigo'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { migalhasLD, metadadosPagina } from '@/lib/seo'
 import { escondido, getAreas, getArtigos, getEquipa, getTextosLista, siteTem, tiposDeArtigo } from '@/lib/site-data'
 import { fmt } from '@/i18n/site'
@@ -41,8 +42,10 @@ export default async function ArtigosPage({ searchParams }: Props) {
   )
   const filtrado = Boolean(filtros.tipo || filtros.area || filtros.autor)
 
+  const fundo = lerFundoPagina(textos.fundo)
   return (
-    <section className="sec pg-dist" style={varsDistancias(textos.distancias)}>
+    <section {...secaoComFundo('sec pg-dist', fundo, varsDistancias(textos.distancias))}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [t.artigos.titulo, '/artigos']])} />
       <div className="wrap">
         <nav aria-label={t.comum.migalhas} className="crumbs">

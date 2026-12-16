@@ -1,8 +1,10 @@
-import type { GlobalConfig } from 'payload'
+import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, socioOnly } from '@/access/roles'
-import { caixa, CAMPO_COR, soImagens, visivelLinha, visivelNoSite, visivelSeccao } from '@/fields/common'
-import { HEX } from '@/lib/contrast'
+import { caixa, CAMPO_COR, POR_DEFEITO, soImagens, visivelLinha, visivelNoSite, visivelSeccao } from '@/fields/common'
+import { AA_TEXT, contrastRatio, HEX } from '@/lib/contrast'
+import { FONTES_DESTAQUE } from '@/lib/letra-destaque'
+import { PARTES_RODAPE } from '@/lib/letra-rodape'
 import { copiadoDoPT } from '@/fields/localizacao'
 import { auditGlobalChange } from '@/hooks/audit'
 
@@ -14,6 +16,59 @@ export function ligacaoLogotipo(value: unknown): true | string {
   if (!value) return true
   const ok = typeof value === 'string' && /^(https:\/\/\S+|\/\S*)$/.test(value.trim())
   return ok || 'Use um endereço começado por https:// ou um caminho do site começado por /.'
+}
+
+
+/** Superfícies do Tema onde o texto do rodapé assenta quando o fundo é «Cor do Tema» (design-system/tokens.css: --surface-raised). */
+const SUPERFICIE_CLARO = '#ffffff'
+const SUPERFICIE_ESCURO = '#141d32'
+
+/**
+ * Cor do texto de uma parte do rodapé: #rrggbb e, quando o fundo do rodapé é conhecido (cor do Tema ou outra cor),
+ * com contraste AA. Com fotografia ou o fundo do Hero não há como medir: o escritório confirma à vista.
+ */
+function corTextoRodape(modo: 'claro' | 'escuro') {
+  return (value: unknown, { data }: { data: Record<string, unknown> }): true | string => {
+    if (!value) return true
+    if (typeof value !== 'string' || !HEX.test(value)) return 'Use o formato #rrggbb.'
+    const tipo = data?.fundoTipo
+    const fundo =
+      tipo === 'cor' ? data?.[modo === 'claro' ? 'fundoCorClaro' : 'fundoCorEscuro'] : tipo === 'tema' || !tipo ? (modo === 'claro' ? SUPERFICIE_CLARO : SUPERFICIE_ESCURO) : null
+    if (typeof fundo !== 'string' || !HEX.test(fundo)) return true
+    const r = contrastRatio(value, fundo)
+    return r >= AA_TEXT ? true : `Contraste insuficiente com o fundo do rodapé no modo ${modo}: ${r.toFixed(2)}:1 (mínimo ${AA_TEXT}:1, WCAG AA).`
+  }
+}
+
+/** Fonte e cores (modo claro e escuro) de uma parte do rodapé. */
+function letraDeParte(chave: string, rotulo: string): Field {
+  return {
+    type: 'row',
+    fields: [
+      {
+        name: `${chave}Fonte`,
+        label: `${rotulo}: tipo de letra`,
+        type: 'select',
+        defaultValue: POR_DEFEITO,
+        admin: { width: '34%' },
+        options: [{ label: 'Por defeito (a atual)', value: POR_DEFEITO }, ...FONTES_DESTAQUE],
+      },
+      {
+        name: `${chave}CorClaro`,
+        label: 'Cor no modo claro',
+        type: 'text',
+        admin: { width: '33%', components: { Field: CAMPO_COR }, description: 'Vazio: a atual.' },
+        validate: corTextoRodape('claro'),
+      },
+      {
+        name: `${chave}CorEscuro`,
+        label: 'Cor no modo escuro',
+        type: 'text',
+        admin: { width: '33%', components: { Field: CAMPO_COR }, description: 'Vazio: a atual.' },
+        validate: corTextoRodape('escuro'),
+      },
+    ],
+  }
 }
 
 /**
@@ -79,6 +134,14 @@ export const Rodape: GlobalConfig = {
       { name: 'fundoVeu', label: 'Véu sobre a fotografia (%)', type: 'number', min: 0, max: 90, defaultValue: 40, admin: { condition: (d) => d?.fundoTipo === 'fotografia', step: 5, description: 'Para manter os textos do rodapé legíveis.' } },
       { name: 'fundoHeroNota', type: 'ui', admin: { condition: (d) => d?.fundoTipo === 'hero', components: { Field: '@/components/admin/FundoHeroNota#FundoHeroNota' } } },
     ], { label: 'Fundo do rodapé' }),
+    // Letra e cores do texto do rodapé (pedido de 15-12-2026): uma linha por parte do rodapé. Vale para todas as línguas.
+    caixa(
+      [{ name: 'letra', type: 'group', label: false, fields: PARTES_RODAPE.map((p) => letraDeParte(p.chave, p.rotulo)) }],
+      {
+        label: 'Letra e cores do texto',
+        description: '«Por defeito» mantém o aspeto atual. Com fundo «Cor do Tema» ou «Outra cor», as cores têm de ter contraste AA; com fotografia, confirme nos modos claro e escuro que o texto se lê bem.',
+      },
+    ),
     // Barra de logotipos no rodapé (pedido de 27-11-2026): até 6, cada um com versão para o modo claro
     // e para o modo escuro e ligação opcional. Acrescentam-se, alteram-se e apagam-se aqui.
     caixa([

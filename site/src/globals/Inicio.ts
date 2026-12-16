@@ -17,6 +17,20 @@ function corHex(value: unknown): true | string {
   return typeof value === 'string' && HEX.test(value) ? true : 'Use o formato #rrggbb.'
 }
 
+/** O texto mais claro e mais pequeno da faixa de confiança (--dark-band-muted, 13 px): a cor do fundo tem de o deixar ler. */
+const TEXTO_FAIXA_CONFIANCA = '#afb6c6'
+
+/** Cor própria do fundo da faixa de confiança: #rrggbb e escura o bastante para os textos claros da faixa (WCAG AA). */
+function corFaixa(value: unknown): true | string {
+  if (!value) return true
+  const fmt = corHex(value)
+  if (fmt !== true) return fmt
+  const r = contrastRatio(value as string, TEXTO_FAIXA_CONFIANCA)
+  return r >= AA_TEXT
+    ? true
+    : `Cor demasiado clara para os textos claros da faixa: contraste ${r.toFixed(2)}:1 (mínimo ${AA_TEXT}:1, WCAG AA). Escolha uma cor mais escura.`
+}
+
 /** Ligação de uma notícia: endereço https ou caminho interno (/artigos/...). */
 function ligacaoNoticia(value: unknown): true | string {
   if (!value) return true
@@ -596,6 +610,90 @@ export const Inicio: GlobalConfig = {
                       },
                       { name: 'detalhe', label: 'Detalhe', type: 'text', localized: true },
                     ],
+                  },
+                ],
+              },
+              // Fundo da faixa (pedido de 15-12-2026): as mesmas escolhas do rodapé (cor, fotografia ou o fundo do
+              // destaque), com a transparência a deixar ver a cor do Tema por baixo. Vale para todas as línguas.
+              {
+                name: 'confiancaFundo',
+                label: 'Fundo da faixa',
+                type: 'group',
+                admin: {
+                  className: 'wsb-caixa',
+                  description:
+                    'Por defeito a faixa usa a cor escura do Tema. Os textos da faixa são claros: use cores escuras ou fotografias escuras, e confirme nos modos claro e escuro que se leem bem.',
+                },
+                fields: [
+                  {
+                    name: 'tipo',
+                    label: 'Fundo da faixa',
+                    type: 'radio',
+                    defaultValue: 'tema',
+                    admin: { layout: 'horizontal' },
+                    options: [
+                      { label: 'Cor do Tema (como está)', value: 'tema' },
+                      { label: 'Outra cor', value: 'cor' },
+                      { label: 'Fotografia', value: 'fotografia' },
+                      { label: 'Igual ao fundo do destaque', value: 'hero' },
+                    ],
+                  },
+                  {
+                    type: 'row',
+                    fields: [
+                      {
+                        name: 'corClaro',
+                        label: 'Cor no modo claro',
+                        type: 'text',
+                        admin: { width: '50%', condition: (_d, s) => s?.tipo === 'cor', components: { Field: CAMPO_COR } },
+                        validate: corFaixa,
+                      },
+                      {
+                        name: 'corEscuro',
+                        label: 'Cor no modo escuro',
+                        type: 'text',
+                        admin: { width: '50%', condition: (_d, s) => s?.tipo === 'cor', components: { Field: CAMPO_COR } },
+                        validate: corFaixa,
+                      },
+                    ],
+                  },
+                  {
+                    name: 'fotografia',
+                    label: 'Fotografia da faixa',
+                    type: 'upload',
+                    relationTo: 'media',
+                    filterOptions: soImagens,
+                    admin: {
+                      condition: (_d, s) => s?.tipo === 'fotografia',
+                      description: 'Horizontal, preferencialmente com 1600 px ou mais de largura.',
+                    },
+                  },
+                  {
+                    name: 'posicao',
+                    label: 'Parte da fotografia que fica à vista',
+                    type: 'select',
+                    defaultValue: 'centro',
+                    admin: { condition: (_d, s) => s?.tipo === 'fotografia' },
+                    options: [
+                      { label: 'Em cima', value: 'topo' },
+                      { label: 'Ao centro', value: 'centro' },
+                      { label: 'Em baixo', value: 'baixo' },
+                    ],
+                  },
+                  {
+                    name: 'transparencia',
+                    label: 'Transparência do fundo (%)',
+                    type: 'number',
+                    defaultValue: 0,
+                    min: 0,
+                    max: 100,
+                    admin: {
+                      step: 5,
+                      condition: (_d, s) => s?.tipo !== undefined && s?.tipo !== 'tema',
+                      components: { Field: CAMPO_PERCENTAGEM },
+                      description:
+                        '0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).',
+                    },
                   },
                 ],
               },

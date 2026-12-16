@@ -4,7 +4,7 @@ import type { Access, Where } from 'payload'
 
 import { adminOnly, hasPerfil, isAdmin, isStaff, publishedOrStaff } from '@/access/roles'
 import { onlySocioPublishes } from '@/access/workflow'
-import { avisoRascunho, caixa, CAMPO_COR, distancia, distancias, seoField, slugField, soImagens, visivelLinha, visivelNoSite } from '@/fields/common'
+import { avisoRascunho, caixa, CAMPO_COR, distancia, distancias, fundoDaPagina, seoField, slugField, soImagens, visivelLinha, visivelNoSite } from '@/fields/common'
 import { listaPorLingua, naoTraduzir } from '@/fields/localizacao'
 import { AA_TEXT, contrastRatio, HEX } from '@/lib/contrast'
 import { FORA_DA_LISTA_PAGINAS, SLUGS_FIXOS } from '@/lib/paginas-fixas'
@@ -286,6 +286,8 @@ export const Paginas: CollectionConfig = {
       ['cabecalhoParaConteudo', 'Introdução para conteúdo', 40],
       ['conteudoParaRodape', 'Fim do conteúdo para rodapé', 64],
     ]),
+    // Fundo da página (pedido de 16-12-2026): cor ou fotografia por trás do conteúdo, com transparência.
+    fundoDaPagina(),
     slugField('titulo', { traduzivel: true }),
     {
       name: 'aImplementar',

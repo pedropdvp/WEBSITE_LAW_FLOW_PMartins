@@ -2,7 +2,7 @@ import { APIError, type CollectionBeforeChangeHook, type CollectionConfig, type 
 
 import { advogadoIdOf, asUser, hasPerfil, isStaff, publishedOrStaff, socioOnly, staffOnly } from '@/access/roles'
 import { onlySocioPublishes } from '@/access/workflow'
-import { avisoRascunho, seoField, slugField, soImagens, visivelField, visivelLinha } from '@/fields/common'
+import { avisoRascunho, fundoDaPagina, seoField, slugField, soImagens, visivelField, visivelLinha } from '@/fields/common'
 import { copiadoDoPT } from '@/fields/localizacao'
 
 /**
@@ -154,6 +154,8 @@ export const Artigos: CollectionConfig = {
         },
       ],
     },
+    // Fundo da página do artigo (pedido de 16-12-2026): cor ou fotografia, com transparência.
+    fundoDaPagina(),
     seoField,
   ],
 }

@@ -2,7 +2,7 @@ import type { CollectionConfig, Field } from 'payload'
 
 import { isStaff, publishedOrStaff, socioOnly, staffOnly } from '@/access/roles'
 import { onlySocioPublishes } from '@/access/workflow'
-import { avisoRascunho, distancias, ordemField, seoField, slugField, tamanhoLetra, visivelField, visivelLinha } from '@/fields/common'
+import { avisoRascunho, distancias, fundoDaPagina, ordemField, seoField, slugField, tamanhoLetra, visivelField, visivelLinha } from '@/fields/common'
 import { listaPorLingua } from '@/fields/localizacao'
 
 /** Áreas de prática. Advogados propõem e assistentes editam; o sócio publica. */
@@ -78,6 +78,8 @@ export const Areas: CollectionConfig = {
       ['artigosParaVoltar', 'Último bloco para «Todas as áreas»', 64],
       ['voltarParaRodape', '«Todas as áreas» para rodapé', 64],
     ]),
+    // Fundo da página da área (pedido de 16-12-2026): cor ou fotografia, com transparência.
+    fundoDaPagina(),
     // Listas por língua, com cópia do português (pedido de 27-11-2026): quais, quantas e por que ordem.
     listaPorLingua({
       name: 'subareas',

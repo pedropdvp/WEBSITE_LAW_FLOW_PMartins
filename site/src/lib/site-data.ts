@@ -341,12 +341,12 @@ export async function getTextosLista(slug: PaginaDeLista) {
     'areas-de-pratica': { seccao: t.pesquisa.grupoAreas, titulo: t.pesquisa.grupoAreas, introducao: t.areas.introducao },
   }[slug]
   // O slug destas páginas é a chave (português); o texto vem na língua do pedido.
-  const p = await porSlug('paginas', slug, 0)
+  const p = await porSlug('paginas', slug, 1)
   // Ainda com o texto por omissão em português (recurso ao PT, sem tradução): vale o da língua.
   const titulo = porOmissao(p?.titulo, base.titulo, lingua.titulo)
   const intro = p ? (ehTextoProvisorio(p.introducao) ? '' : porOmissao(p.introducao, base.introducao, p.introducao?.trim() ? lingua.introducao : '')) : lingua.introducao
   // Distâncias verticais da página (Menus › Equipa/Áreas/Artigos › topo da lista); null = «Por defeito».
-  return { seccao: lingua.seccao, titulo, introducao: intro, distancias: p?.distancias ?? null }
+  return { seccao: lingua.seccao, titulo, introducao: intro, distancias: p?.distancias ?? null, fundo: p?.fundo ?? null }
 }
 
 /** "+351 210 962 328" → "tel:+351210962328" */

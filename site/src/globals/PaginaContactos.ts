@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { socioOnly, staffOnly } from '@/access/roles'
-import { caixa, visivelNoSite, visivelSeccao } from '@/fields/common'
+import { caixa, fundoDaPagina, visivelNoSite, visivelSeccao } from '@/fields/common'
 import { auditGlobalChange } from '@/hooks/audit'
 
 /**
@@ -80,5 +80,7 @@ export const PaginaContactos: GlobalConfig = {
       { name: 'cantoInferiorDireito', label: 'Canto inferior direito dos campos (px)', type: 'number', min: 0, max: 48, defaultValue: 4 },
       { name: 'cantoInferiorEsquerdo', label: 'Canto inferior esquerdo dos campos (px)', type: 'number', min: 0, max: 48, defaultValue: 4 },
     ], { label: 'Espaçamentos, linha e cantos' }),
+    // Fundo da página (pedido de 16-12-2026): cor ou fotografia por trás do conteúdo, com transparência.
+    fundoDaPagina(),
   ],
 }

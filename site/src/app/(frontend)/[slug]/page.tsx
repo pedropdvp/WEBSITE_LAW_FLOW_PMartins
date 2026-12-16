@@ -7,6 +7,7 @@ import { visiveis } from '@/fields/common'
 
 import { BlocosPagina } from '@/components/site/BlocosPagina'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { migalhasLD, metadadosPagina, textoSimples } from '@/lib/seo'
 import { getPagina, getPaginaNaLingua, mediaURL } from '@/lib/site-data'
 import { linguaAtual } from '@/lib/lingua'
@@ -42,6 +43,7 @@ export default async function PaginaPage({ params }: Props) {
   const porRever = Boolean(traduzida.paginaJuridica) && lingua !== LINGUA_BASE && !(traduzida.traducoesRevistas ?? []).includes(lingua as 'en' | 'fr' | 'es')
   const p = (porRever && (await getPaginaNaLingua(traduzida.id, LINGUA_BASE))) || traduzida
 
+  const fundo = lerFundoPagina(p.fundo)
   return (
     <>
       {p.aImplementar && (
@@ -52,7 +54,8 @@ export default async function PaginaPage({ params }: Props) {
           </div>
         </div>
       )}
-      <section className="sec pg-dist" style={varsDistancias(p.distancias)}>
+      <section {...secaoComFundo('sec pg-dist', fundo, varsDistancias(p.distancias))}>
+        <CamadaFundoPagina fundo={fundo} />
         <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [traduzida.titulo ?? '', `/${traduzida.slug}`]])} />
         <div className="wrap">
           <nav aria-label={t.comum.migalhas} className="crumbs">

@@ -127,6 +127,52 @@ export function fundoSite(
  * continua o fundo da faixa de destaque com as mesmas regras de fundoHero() (cor, fotografia, véu,
  * posição, mosaico e «Visível»). As classes e variáveis passam de hero-… para ftr-….
  */
+/**
+ * Fundo da faixa de confiança (Início › Faixa de confiança): «tema» (como está), «cor», «fotografia» ou
+ * «hero» (a cor ou fotografia de Definições › Fundo, sem o véu claro do destaque). A transparência (0 a 100%)
+ * deixa ver a cor do Tema por baixo: devolve a opacidade da camada em `--trust-opacidade`.
+ */
+export function fundoFaixaConfianca(
+  r: { tipo?: string | null; corClaro?: string | null; corEscuro?: string | null; posicao?: string | null; transparencia?: number | null },
+  hero: FundoGuardado | null | undefined,
+  foto: { url: string; alt: string } | null,
+): FundoHero {
+  const base = r.tipo === 'hero' ? hero : r.tipo === 'cor' || r.tipo === 'fotografia' ? { ...r } : null
+  const h = fundoHero(base, foto)
+  const transparencia = Math.min(100, Math.max(0, Number(r.transparencia ?? 0) || 0))
+  const estilo = Object.fromEntries(
+    Object.entries(h.estilo)
+      .filter(([k]) => k !== '--hero-veu')
+      .map(([k, v]) => [k.replace(/^--hero-/, '--trust-'), v]),
+  )
+  if (h.classes.length) estilo['--trust-opacidade'] = String((100 - transparencia) / 100)
+  return { ...h, classes: h.classes.map((c) => c.replace(/^hero-fundo-/, 'trust-com-')), estilo }
+}
+
+/**
+ * Fundo de uma página (Menus › cada página › Fundo da página): «tema» (como está), «cor» ou «fotografia», com
+ * transparência (0 a 100%) que deixa ver a cor do Tema por baixo. A fotografia leva um véu com a cor do Tema
+ * (50 a 90%) para o texto se ler. Devolve as classes `pg-fundo-cor` / `pg-fundo-foto` e as variáveis `--pgf-…`.
+ */
+export type FundoPaginaGuardado = {
+  tipo?: string | null
+  corClaro?: string | null
+  corEscuro?: string | null
+  posicao?: string | null
+  veu?: number | null
+  transparencia?: number | null
+}
+
+export function fundoPagina(r: FundoPaginaGuardado | null | undefined, foto: { url: string; alt: string } | null): FundoHero {
+  if (!r || (r.tipo !== 'cor' && r.tipo !== 'fotografia')) return fundoHero(null, null)
+  const veu = Math.min(90, Math.max(50, Number(r.veu ?? 70) || 70))
+  const h = fundoHero({ tipo: r.tipo, corClaro: r.corClaro, corEscuro: r.corEscuro, posicao: r.posicao, veu }, foto)
+  const transparencia = Math.min(100, Math.max(0, Number(r.transparencia ?? 0) || 0))
+  const estilo = Object.fromEntries(Object.entries(h.estilo).map(([k, v]) => [k.replace(/^--hero-/, '--pgf-'), v]))
+  if (h.classes.length) estilo['--pgf-opacidade'] = String((100 - transparencia) / 100)
+  return { ...h, classes: h.classes.map((c) => c.replace(/^hero-fundo-/, 'pg-fundo-')), estilo }
+}
+
 export function fundoRodape(
   r: { tipo?: string | null; corClaro?: string | null; corEscuro?: string | null; posicao?: string | null; veu?: number | null },
   hero: FundoGuardado | null | undefined,

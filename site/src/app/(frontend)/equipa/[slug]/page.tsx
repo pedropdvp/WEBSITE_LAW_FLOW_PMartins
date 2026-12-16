@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { LinkSitio } from '@/components/site/LinkSitio'
 import { Photo, Tbd } from '@/components/site/PersonCard'
 import { migalhasLD, metadadosPagina, pessoaLD } from '@/lib/seo'
@@ -38,9 +39,11 @@ export default async function AdvogadoPage({ params }: Props) {
   // Só os escritórios visíveis no site chegam aqui como objetos.
   const escritorios = (p.escritorios ?? []).flatMap((e) => (typeof e === 'object' && e ? [e.nome] : []))
   const primeiro = (p.nome ?? '').split(' ')[0]
+  const fundo = lerFundoPagina(p.fundo)
 
   return (
-    <section className="sec">
+    <section {...secaoComFundo('sec', fundo)}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={await pessoaLD(p, mediaURL(p.fotografia, 'cartao')?.url)} />
       <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [t.equipa.titulo, '/equipa'], [p.nome ?? '', `/equipa/${p.slug}`]])} />
       <div className="wrap">

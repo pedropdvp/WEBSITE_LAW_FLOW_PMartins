@@ -8,6 +8,7 @@ import { visiveis } from '@/fields/common'
 
 import { CartaoArtigo } from '@/components/site/CartaoArtigo'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { LinkSitio } from '@/components/site/LinkSitio'
 import { artigoLD, migalhasLD, metadadosPagina, textoSimples } from '@/lib/seo'
 import { escondido, getArtigo, getArtigos, linksEm, mediaURL, tiposDeArtigo } from '@/lib/site-data'
@@ -50,9 +51,11 @@ export default async function ArtigoPage({ params }: Props) {
     .filter((o) => o.id !== a.id && (o.areas ?? []).some((x) => idsAreas.has(typeof x === 'object' && x ? x.id : (x as number))))
     .slice(0, 3)
   const marcar = botoesTopo[0]
+  const fundo = lerFundoPagina(a.fundo)
 
   return (
-    <article className="sec">
+    <article {...secaoComFundo('sec', fundo)}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={await artigoLD(a, imagem?.url)} />
       <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [t.artigos.titulo, '/artigos'], [a.titulo ?? '', `/artigos/${a.slug}`]])} />
       <div className="wrap artigo">

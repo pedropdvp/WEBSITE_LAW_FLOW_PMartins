@@ -7,6 +7,7 @@ import { visiveis } from '@/fields/common'
 
 import { AssistenteAdvogado } from '@/components/site/AssistenteAdvogado'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { getDadosAssistente } from '@/lib/dados-assistente'
 import { areaLD, migalhasLD, metadadosPagina } from '@/lib/seo'
 import { escondido, getAreas, getPagina, getTextosLista, linksEm, siteTem } from '@/lib/site-data'
@@ -34,8 +35,10 @@ export default async function AreasPage() {
     getPagina('agendamento'),
   ])
 
+  const fundo = lerFundoPagina(textos.fundo)
   return (
-    <section className="sec pg-dist" style={varsDistancias(textos.distancias)}>
+    <section {...secaoComFundo('sec pg-dist', fundo, varsDistancias(textos.distancias))}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={[await migalhasLD([[t.comum.inicio, '/'], [t.areas.titulo, '/areas-de-pratica']]), ...(await Promise.all(areas.map((a) => areaLD(a)))).flat()]} />
       <div className="wrap">
         <nav aria-label={t.comum.migalhas} className="crumbs">

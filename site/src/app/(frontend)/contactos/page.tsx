@@ -5,6 +5,7 @@ import React from 'react'
 
 import { FormularioContacto } from '@/components/site/FormularioContacto'
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { migalhasLD, metadadosPagina } from '@/lib/seo'
 import { MailIcon, PhoneIcon, PinIcon, WhatsappIcon } from '@/components/site/Icons'
 import { escondido, getCMS, getEscritorios, getRodape, linksEm, mapLinks, telHref } from '@/lib/site-data'
@@ -43,8 +44,11 @@ export default async function ContactosPage() {
     '--contacto-raio': `${Math.max(0, Math.min(48, Number(form.cantoSuperiorEsquerdo ?? 4)))}px ${Math.max(0, Math.min(48, Number(form.cantoSuperiorDireito ?? 4)))}px ${Math.max(0, Math.min(48, Number(form.cantoInferiorDireito ?? 4)))}px ${Math.max(0, Math.min(48, Number(form.cantoInferiorEsquerdo ?? 4)))}px`,
   } as React.CSSProperties
 
+  const fundo = lerFundoPagina(form.fundo)
+
   return (
-    <section className="sec contactos-pagina" style={estilo}>
+    <section {...secaoComFundo('sec contactos-pagina', fundo, estilo)}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={await migalhasLD([[tx.comum.inicio, '/'], [tx.contactos.titulo, '/contactos']])} />
       <div className="wrap">
         <nav aria-label={tx.comum.migalhas} className="crumbs">
