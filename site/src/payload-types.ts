@@ -2764,6 +2764,31 @@ export interface Inicio {
    * De cima para baixo. «Por defeito» mantém a distância atual do design.
    */
   distancias?: {
+    barraParaDestaque?:
+      | (
+          | 'padrao'
+          | '0'
+          | '4'
+          | '8'
+          | '12'
+          | '16'
+          | '20'
+          | '24'
+          | '32'
+          | '40'
+          | '48'
+          | '56'
+          | '64'
+          | '80'
+          | '96'
+          | '128'
+          | '160'
+        )
+      | null;
+    /**
+     * Só conta quando a distância não está em «Por defeito».
+     */
+    barraParaDestaqueAlcance?: ('inicio' | 'todas') | null;
     topoDoDestaque?:
       | (
           | 'padrao'
@@ -2953,6 +2978,31 @@ export interface Inicio {
           | '160'
         )
       | null;
+    fimParaRodape?:
+      | (
+          | 'padrao'
+          | '0'
+          | '4'
+          | '8'
+          | '12'
+          | '16'
+          | '20'
+          | '24'
+          | '32'
+          | '40'
+          | '48'
+          | '56'
+          | '64'
+          | '80'
+          | '96'
+          | '128'
+          | '160'
+        )
+      | null;
+    /**
+     * Só conta quando a distância não está em «Por defeito».
+     */
+    fimParaRodapeAlcance?: ('inicio' | 'todas') | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -4088,6 +4138,8 @@ export interface InicioSelect<T extends boolean = true> {
   distancias?:
     | T
     | {
+        barraParaDestaque?: T;
+        barraParaDestaqueAlcance?: T;
         topoDoDestaque?: T;
         etiquetaParaTitulo?: T;
         tituloParaSubtitulo?: T;
@@ -4097,6 +4149,8 @@ export interface InicioSelect<T extends boolean = true> {
         faixaParaEquipa?: T;
         equipaTituloParaCartoes?: T;
         equipaParaRodape?: T;
+        fimParaRodape?: T;
+        fimParaRodapeAlcance?: T;
       };
   updatedAt?: T;
   createdAt?: T;
