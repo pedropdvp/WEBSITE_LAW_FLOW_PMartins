@@ -2508,6 +2508,48 @@ export interface Inicio {
    */
   logotiposEspaco?: number | null;
   /**
+   * A barra com o logotipo e os botões do lado direito. «Transparente» deixa ver o que está por trás no primeiro ecrã e volta à cor do Tema ao descer a página, para o menu se ler. Os textos da barra são negros no modo claro e claros no modo escuro: com fotografia ou cor, confirme que se leem bem.
+   */
+  barraFundo?: {
+    tipo?: ('tema' | 'transparente' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
+  /**
+   * O espaço maior que vai do topo do ecrã até ao início da página, por trás da barra flutuante (Definições › Cabeçalho › Estilo da barra = Flutuante). Com a barra clássica não existe e esta escolha não tem efeito.
+   */
+  faixaFundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
+  /**
    * Desligado: não aparece no site; continua guardado e pode voltar a ligar-se.
    */
   destaqueVisivel?: boolean | null;
@@ -3944,6 +3986,28 @@ export interface InicioSelect<T extends boolean = true> {
   segundoLogotipoClaro?: T;
   segundoLogotipoEscuro?: T;
   logotiposEspaco?: T;
+  barraFundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
+  faixaFundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   destaqueVisivel?: T;
   kicker?: T;
   titulo?: T;
