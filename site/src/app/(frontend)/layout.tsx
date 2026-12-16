@@ -30,6 +30,7 @@ import { MenuMovel } from '@/components/site/MenuMovel'
 import { Pesquisa } from '@/components/site/Pesquisa'
 import { PreVisualizacao } from '@/components/site/PreVisualizacao'
 import { NavProgress } from '@/components/site/NavProgress'
+import { CamadaCabecalho, lerFundoCabecalho } from '@/components/site/FundoCabecalho'
 import { ThemeToggle } from '@/components/site/ThemeToggle'
 import { CabecalhoCompacto } from '@/components/site/CabecalhoCompacto'
 import { Rolagem } from '@/components/site/Rolagem'
@@ -152,11 +153,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     maiusculas: Boolean(cabecalho?.menuMaiusculas),
   }
   const lateral = cab.posicao !== 'topo'
+  // Fundos do cabeçalho (Início › Cabeçalho): a barra do topo e, só com a barra flutuante, a faixa por trás dela.
+  const fundoBarra = lerFundoCabecalho(inicio?.barraFundo, { transparente: true })
+  const fundoFaixa = cab.flutuante ? lerFundoCabecalho(inicio?.faixaFundo) : lerFundoCabecalho(null)
+  const barraTransparente = fundoBarra.classes.includes('hdr-fundo-transp')
   const classesHdr = [
     'hdr',
     lateral && `hdr-lado ${cab.posicao === 'esquerda' ? 'hdr-lado-esq' : 'hdr-lado-dir'}`,
     cab.flutuante && 'hdr-flutuante',
     cab.opacidade < 1 && 'hdr-transparente',
+    barraTransparente && 'hdr-fundo-transp',
     cab.vidro && cab.opacidade < 1 && 'hdr-vidro',
     cab.maiusculas && 'hdr-maiusculas',
   ]
@@ -173,7 +179,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     capa: mediaURL(fundo?.capaVideo, 'largo'),
   })
   // A página precisa de saber quando passa o primeiro ecrã: barra transparente ou vídeo de fundo.
-  const comRolagem = cab.opacidade < 1 || fundoTodo?.tipo === 'video'
+  const comRolagem = cab.opacidade < 1 || barraTransparente || fundoTodo?.tipo === 'video'
   // Logotipo: só em Menus > Início → Cabeçalho, uma versão por modo (imagem ou vídeo).
   // "Visível" desligado nesse separador: mostra-se a denominação.
   const nomeMarca = marca?.nome ?? 'Escritório Exemplo'
@@ -270,10 +276,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="skip" href="#main">
           {t.comum.saltarConteudo}
         </a>
+        {/* Faixa por trás da barra flutuante: do topo do ecrã ao início da página. */}
+        <CamadaCabecalho fundo={fundoFaixa} className="hdr-faixa" />
         <header
           className={classesHdr}
           style={cab.opacidade < 1 ? ({ '--hdr-opacidade': String(cab.opacidade) } as React.CSSProperties) : undefined}
         >
+          <CamadaCabecalho fundo={fundoBarra} className="hdr-camada" />
           <CabecalhoCompacto />
           <div className="wrap hdr-in">
             {/* Painel à esquerda: o botão Menu vem antes do logotipo. */}

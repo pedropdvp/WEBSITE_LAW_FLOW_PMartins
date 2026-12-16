@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { FONTES_MENU, FONTES_TEXTO, FONTES_TITULOS, fontesCSS } from './fontes'
-import { fundoFaixaConfianca, fundoPagina, fundoHero, fundoRodape, fundoSite } from './fundo'
+import { fundoCabecalho, fundoFaixaConfianca, fundoPagina, fundoHero, fundoRodape, fundoSite } from './fundo'
 
 const foto = { url: '/api/media/file/fundo-1600x900.webp', alt: '' }
 
@@ -161,5 +161,28 @@ describe('Fundo da página (Menus › cada página)', () => {
     expect(fundoPagina({ tipo: 'fotografia', transparencia: 300 }, foto).estilo['--pgf-opacidade']).toBe('0')
     expect(fundoPagina({ tipo: 'cor', corClaro: '#ffffff', transparencia: -1 }, null).estilo['--pgf-opacidade']).toBe('1')
     expect(fundoPagina({ tipo: 'fotografia' }, null).classes).toEqual([])
+  })
+})
+
+describe('Fundo do cabeçalho (Início › Cabeçalho)', () => {
+  it('sem escolha ou «Cor do Tema»: nada muda', () => {
+    expect(fundoCabecalho(null, null)).toMatchObject({ classes: [], estilo: {}, foto: null })
+    expect(fundoCabecalho({ tipo: 'tema', corClaro: '#ffffff' }, foto, { transparente: true }).classes).toEqual([])
+  })
+  it('«Transparente» só vale na barra do topo', () => {
+    expect(fundoCabecalho({ tipo: 'transparente' }, null, { transparente: true }).classes).toEqual(['hdr-fundo-transp'])
+    expect(fundoCabecalho({ tipo: 'transparente' }, null).classes).toEqual([])
+  })
+  it('cor: variáveis --hdrf-… e opacidade pela transparência', () => {
+    const r = fundoCabecalho({ tipo: 'cor', corClaro: '#fdf6e3', corEscuro: '#10243a', transparencia: 40 }, null)
+    expect(r.classes).toEqual(['hdr-fundo-cor'])
+    expect(r.estilo).toEqual({ '--hdrf-fundo-claro': '#fdf6e3', '--hdrf-fundo-escuro': '#10243a', '--hdrf-opacidade': '0.6' })
+  })
+  it('fotografia: véu, posição e opacidade', () => {
+    const r = fundoCabecalho({ tipo: 'fotografia', posicao: 'topo', veu: 80 }, foto)
+    expect(r.classes).toEqual(['hdr-fundo-foto'])
+    expect(r.foto).toEqual(foto)
+    expect(r.estilo).toEqual({ '--hdrf-veu': '0.8', '--hdrf-opacidade': '1' })
+    expect(fundoCabecalho({ tipo: 'fotografia' }, null).classes).toEqual([])
   })
 })

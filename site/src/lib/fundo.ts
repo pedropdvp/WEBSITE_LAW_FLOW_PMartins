@@ -173,6 +173,24 @@ export function fundoPagina(r: FundoPaginaGuardado | null | undefined, foto: { u
   return { ...h, classes: h.classes.map((c) => c.replace(/^hero-fundo-/, 'pg-fundo-')), estilo }
 }
 
+/**
+ * Fundo do cabeçalho (Início › Cabeçalho): a barra do topo (com «Transparente») ou a faixa por trás da barra
+ * flutuante. Mesmas regras de fundoPagina(); as classes e variáveis passam a hdr-fundo-… e --hdrf-…
+ */
+export function fundoCabecalho(
+  r: (FundoPaginaGuardado & { tipo?: string | null }) | null | undefined,
+  foto: { url: string; alt: string } | null,
+  { transparente = false }: { transparente?: boolean } = {},
+): FundoHero {
+  if (transparente && r?.tipo === 'transparente') return { classes: ['hdr-fundo-transp'], estilo: {}, foto: null, mosaico: false, posicao: POSICOES.centro }
+  const h = fundoPagina(r, foto)
+  return {
+    ...h,
+    classes: h.classes.map((c) => c.replace(/^pg-fundo-/, 'hdr-fundo-')),
+    estilo: Object.fromEntries(Object.entries(h.estilo).map(([k, v]) => [k.replace(/^--pgf-/, '--hdrf-'), v])),
+  }
+}
+
 export function fundoRodape(
   r: { tipo?: string | null; corClaro?: string | null; corEscuro?: string | null; posicao?: string | null; veu?: number | null },
   hero: FundoGuardado | null | undefined,

@@ -244,19 +244,35 @@ export function caixa(fields: Field[], extra: { label?: string; description?: st
  * uma cor própria tem de os deixar ler (WCAG AA) no modo a que se destina. */
 const TEXTO_PAGINA = { claro: '#4a5568', escuro: '#c5cad6' } as const
 
-function corDaPagina(modo: keyof typeof TEXTO_PAGINA) {
+/** `texto`: a cor do texto de cada modo sobre este fundo; sem ele (null) só se valida o formato. */
+function corDaPagina(modo: 'claro' | 'escuro', texto: { claro: string; escuro: string } | null = TEXTO_PAGINA) {
   return (value: unknown): true | string => {
     if (!value) return true
     if (typeof value !== 'string' || !HEX.test(value)) return 'Use o formato #rrggbb.'
-    const r = contrastRatio(value, TEXTO_PAGINA[modo])
+    if (!texto) return true
+    const r = contrastRatio(value, texto[modo])
     return r >= AA_TEXT
       ? true
-      : `Cor sem contraste com o texto do modo ${modo} (${TEXTO_PAGINA[modo]}): ${r.toFixed(2)}:1, mínimo ${AA_TEXT}:1 (WCAG AA). Escolha uma cor ${modo === 'claro' ? 'mais clara' : 'mais escura'}.`
+      : `Cor sem contraste com o texto do modo ${modo} (${texto[modo]}): ${r.toFixed(2)}:1, mínimo ${AA_TEXT}:1 (WCAG AA). Escolha uma cor ${modo === 'claro' ? 'mais clara' : 'mais escura'}.`
   }
 }
 
+type OpcoesFundo = {
+  /** Acrescenta «Transparente» (a barra do topo, no primeiro ecrã). */
+  transparente?: boolean
+  /** Véu por cima da fotografia (por defeito sim). */
+  veu?: boolean
+  /** Cor do texto de cada modo sobre este fundo (por defeito, o das páginas); null: sem texto por cima. */
+  texto?: { claro: string; escuro: string } | null
+  descricao?: string
+  /** Texto da opção «Cor do Tema». */
+  rotuloTema?: string
+}
+
 /** Retângulo «Fundo da página», guardado no grupo `fundo` (ou noutro nome): cor, fotografia, posição, véu e transparência. */
-export function fundoDaPagina(name = 'fundo', label = 'Fundo da página'): Field {
+export function fundoDaPagina(name = 'fundo', label = 'Fundo da página', opcoes: OpcoesFundo = {}): Field {
+  const texto = opcoes.texto === undefined ? TEXTO_PAGINA : opcoes.texto
+  const comVeu = opcoes.veu !== false
   return {
     name,
     label,
@@ -264,6 +280,7 @@ export function fundoDaPagina(name = 'fundo', label = 'Fundo da página'): Field
     admin: {
       className: 'wsb-caixa',
       description:
+        opcoes.descricao ??
         'Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.',
     },
     fields: [
@@ -274,7 +291,8 @@ export function fundoDaPagina(name = 'fundo', label = 'Fundo da página'): Field
         defaultValue: 'tema',
         admin: { layout: 'horizontal' },
         options: [
-          { label: 'Cor do Tema (como está)', value: 'tema' },
+          { label: opcoes.rotuloTema ?? 'Cor do Tema (como está)', value: 'tema' },
+          ...(opcoes.transparente ? [{ label: 'Transparente (no primeiro ecrã)', value: 'transparente' }] : []),
           { label: 'Outra cor', value: 'cor' },
           { label: 'Fotografia', value: 'fotografia' },
         ],
@@ -287,14 +305,14 @@ export function fundoDaPagina(name = 'fundo', label = 'Fundo da página'): Field
             label: 'Cor no modo claro',
             type: 'text',
             admin: { width: '50%', condition: (_d, s) => s?.tipo === 'cor', components: { Field: CAMPO_COR } },
-            validate: corDaPagina('claro'),
+            validate: corDaPagina('claro', texto),
           },
           {
             name: 'corEscuro',
             label: 'Cor no modo escuro',
             type: 'text',
             admin: { width: '50%', condition: (_d, s) => s?.tipo === 'cor', components: { Field: CAMPO_COR } },
-            validate: corDaPagina('escuro'),
+            validate: corDaPagina('escuro', texto),
           },
         ],
       },
@@ -330,7 +348,7 @@ export function fundoDaPagina(name = 'fundo', label = 'Fundo da página'): Field
         max: 90,
         admin: {
           step: 5,
-          condition: (_d, s) => s?.tipo === 'fotografia',
+          condition: (_d, s) => comVeu && s?.tipo === 'fotografia',
           components: { Field: CAMPO_PERCENTAGEM },
           description: 'Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.',
         },

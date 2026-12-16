@@ -3,9 +3,12 @@ import type { Field, GlobalConfig, PayloadRequest } from 'payload'
 import { anyone, socioOnly } from '@/access/roles'
 import { copiadoDoPT, listaPorLingua } from '@/fields/localizacao'
 import { auditGlobalChange } from '@/hooks/audit'
-import { caixa, CAMPO_COR, CAMPO_PERCENTAGEM, distancias, enderecoVideo, imagemOuVideo, mimeDe, POR_DEFEITO, soImagens, soImagensOuVideos, soVideos, tamanhoLetra, visivelLinha, visivelSeccao } from '@/fields/common'
+import { caixa, CAMPO_COR, CAMPO_PERCENTAGEM, distancias, enderecoVideo, fundoDaPagina, imagemOuVideo, mimeDe, POR_DEFEITO, soImagens, soImagensOuVideos, soVideos, tamanhoLetra, visivelLinha, visivelSeccao } from '@/fields/common'
 import { AA_TEXT, contrastRatio, HEX } from '@/lib/contrast'
 import { ESPESSURAS, FONTES_DESTAQUE } from '@/lib/letra-destaque'
+
+/** Cor do texto da barra do topo em cada modo (--ink-body do .hdr): o fundo escolhido tem de o deixar ler. */
+const TEXTO_BARRA = { claro: '#333333', escuro: '#c5cad6' } as const
 
 const MIN_IMAGENS = 2
 const MAX_IMAGENS = 10
@@ -244,6 +247,22 @@ export const Inicio: GlobalConfig = {
                   description: '0 = juntos, lado a lado. Os dois ficam sempre alinhados por baixo.',
                 },
               },
+              // Fundos do cabeçalho (pedido de 16-12-2026): a) a barra do topo (logotipo e botões);
+              // b) a faixa por trás da barra flutuante, do topo do ecrã até ao início da página.
+              fundoDaPagina('barraFundo', 'Fundo da barra do topo', {
+                transparente: true,
+                texto: TEXTO_BARRA,
+                rotuloTema: 'Cor do Tema (como está)',
+                descricao:
+                  'A barra com o logotipo e os botões do lado direito. «Transparente» deixa ver o que está por trás no primeiro ecrã e volta à cor do Tema ao descer a página, para o menu se ler. Os textos da barra são negros no modo claro e claros no modo escuro: com fotografia ou cor, confirme que se leem bem.',
+              }),
+              fundoDaPagina('faixaFundo', 'Fundo da faixa por trás da barra flutuante', {
+                veu: false,
+                texto: null,
+                rotuloTema: 'Sem fundo próprio (como está)',
+                descricao:
+                  'O espaço maior que vai do topo do ecrã até ao início da página, por trás da barra flutuante (Definições › Cabeçalho › Estilo da barra = Flutuante). Com a barra clássica não existe e esta escolha não tem efeito.',
+              }),
             ],
           },
           {

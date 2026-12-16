@@ -683,21 +683,38 @@ html.com-rolagem:not(.rolado) .hdr.hdr-vidro { -webkit-backdrop-filter: blur(24p
 html.com-rolagem:not(.rolado) .hdr.hdr-flutuante.hdr-transparente { border-color: var(--line); }
 :root[data-theme="dark"] html.com-rolagem:not(.rolado) .hdr.hdr-flutuante.hdr-transparente { border-color: rgb(255 255 255 / 0.08); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) html.com-rolagem:not(.rolado) .hdr.hdr-flutuante.hdr-transparente { border-color: rgb(255 255 255 / 0.08); } }
+/* Fundos do cabeçalho (Início › Cabeçalho, pedido de 16-12-2026): a) camada dentro da barra do topo, por trás do
+   logotipo e dos botões; b) faixa por trás da barra flutuante, do topo do ecrã ao início da página. Ambas com a
+   opacidade definida pela transparência. A fotografia leva um véu com a cor da barra para o menu se ler. */
+.hdr-camada, .hdr-faixa { position: absolute; overflow: hidden; pointer-events: none; opacity: var(--hdrf-opacidade, 1); }
+.hdr-camada { inset: 0; z-index: -1; border-radius: inherit; }
+.hdr-faixa { top: 0; left: 0; right: 0; height: var(--faixa-h, 0); z-index: 0; }
+.hdr-camada-cor { background: var(--hdrf-fundo-claro, transparent); }
+:root[data-theme="dark"] .hdr-camada-cor { background: var(--hdrf-fundo-escuro, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hdr-camada-cor { background: var(--hdrf-fundo-escuro, transparent); } }
+.hdr-camada img, .hdr-camada-mosaico, .hdr-camada-veu { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hdr-camada img { object-fit: cover; }
+.hdr-camada-mosaico { background-repeat: repeat; background-size: 480px auto; }
+.hdr-camada-veu { background: var(--hdr-fundo, var(--surface)); opacity: var(--hdrf-veu, .7); }
+.hdr-faixa .hdr-camada-veu { display: none; }
+/* Barra transparente: só no primeiro ecrã; ao descer volta à cor do Tema (Rolagem.tsx). Sem JavaScript, fica opaca. */
+.hdr.hdr-fundo-transp { transition: background-color .3s ease, border-color .3s ease; }
+html.com-rolagem:not(.rolado) .hdr.hdr-fundo-transp { background: transparent; border-bottom-color: transparent; }
 .hdr-flutuante .wrap.hdr-in {
   max-width: none; margin: 0;
   padding-inline: max(8px, calc(max(0px, (100% + 2 * var(--hdr-margem) + 2px - var(--container)) / 2) + var(--wrap-pad) - var(--hdr-margem) - 1px));
 }
-body.com-barra-flutuante { padding-top: calc(64px + 24px + 16px); }
+body.com-barra-flutuante { --faixa-h: calc(64px + 24px + 16px); padding-top: var(--faixa-h); }
 html:has(body.com-barra-flutuante) { scroll-padding-top: calc(64px + 24px + 24px); }
 /* Afastamento menor em ecrãs mais estreitos (a margem do contentor também é menor), para o
    logotipo continuar alinhado com o conteúdo sem a margem interior descer abaixo de 8 px. */
 @media (max-width: 1199px) {
   .hdr.hdr-flutuante { --hdr-margem: 16px; }
-  body.com-barra-flutuante { padding-top: calc(64px + 16px + 16px); }
+  body.com-barra-flutuante { --faixa-h: calc(64px + 16px + 16px); padding-top: var(--faixa-h); }
 }
 @media (max-width: 767px) {
   .hdr.hdr-flutuante { --hdr-margem: 6px; }
-  body.com-barra-flutuante { padding-top: calc(64px + 6px + 12px); }
+  body.com-barra-flutuante { --faixa-h: calc(64px + 6px + 12px); padding-top: var(--faixa-h); }
 }
 
 /* Entradas do menu em maiúsculas pequenas (estilo etiqueta): só aparência. */
