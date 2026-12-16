@@ -307,6 +307,27 @@ export interface Pagina {
       | null;
   };
   /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
+  /**
    * Endereço da página. Gerado automaticamente; altere só se necessário.
    */
   slug?: string | null;
@@ -998,6 +1019,27 @@ export interface Area {
         )
       | null;
   };
+  /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
   subareas?:
     | {
         visivel?: boolean | null;
@@ -1076,6 +1118,27 @@ export interface Advogado {
     [k: string]: unknown;
   } | null;
   linkedin?: string | null;
+  /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
   /**
    * Deixe vazio para usar o título da página e um resumo automático.
    */
@@ -1193,6 +1256,27 @@ export interface Artigo {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
   /**
    * Deixe vazio para usar o título da página e um resumo automático.
    */
@@ -1779,6 +1863,17 @@ export interface PaginasSelect<T extends boolean = true> {
         cabecalhoParaConteudo?: T;
         conteudoParaRodape?: T;
       };
+  fundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   slug?: T;
   aImplementar?: T;
   paginaJuridica?: T;
@@ -1894,6 +1989,17 @@ export interface AreasSelect<T extends boolean = true> {
         artigosParaVoltar?: T;
         voltarParaRodape?: T;
       };
+  fundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   subareas?:
     | T
     | {
@@ -1941,6 +2047,17 @@ export interface AdvogadosSelect<T extends boolean = true> {
   areas?: T;
   biografia?: T;
   linkedin?: T;
+  fundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   seo?:
     | T
     | {
@@ -1980,6 +2097,17 @@ export interface ArtigosSelect<T extends boolean = true> {
         texto?: T;
         url?: T;
         id?: T;
+      };
+  fundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
       };
   seo?:
     | T
@@ -2561,6 +2689,23 @@ export interface Inicio {
       }[]
     | null;
   /**
+   * Por defeito a faixa usa a cor escura do Tema. Os textos da faixa são claros: use cores escuras ou fotografias escuras, e confirme nos modos claro e escuro que se leem bem.
+   */
+  confiancaFundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia' | 'hero') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
+  /**
    * Desligado: não aparece no site; continua guardado e pode voltar a ligar-se.
    */
   equipaVisivel?: boolean | null;
@@ -2800,6 +2945,27 @@ export interface PaginaContacto {
   cantoSuperiorDireito?: number | null;
   cantoInferiorDireito?: number | null;
   cantoInferiorEsquerdo?: number | null;
+  /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundo?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3237,6 +3403,176 @@ export interface Rodape {
    * Para manter os textos do rodapé legíveis.
    */
   fundoVeu?: number | null;
+  letra?: {
+    titulosFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    /**
+     * Vazio: a atual.
+     */
+    titulosCorClaro?: string | null;
+    /**
+     * Vazio: a atual.
+     */
+    titulosCorEscuro?: string | null;
+    contactosFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    /**
+     * Vazio: a atual.
+     */
+    contactosCorClaro?: string | null;
+    /**
+     * Vazio: a atual.
+     */
+    contactosCorEscuro?: string | null;
+    legalFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    /**
+     * Vazio: a atual.
+     */
+    legalCorClaro?: string | null;
+    /**
+     * Vazio: a atual.
+     */
+    legalCorEscuro?: string | null;
+    redesFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    /**
+     * Vazio: a atual.
+     */
+    redesCorClaro?: string | null;
+    /**
+     * Vazio: a atual.
+     */
+    redesCorEscuro?: string | null;
+    menuFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    /**
+     * Vazio: a atual.
+     */
+    menuCorClaro?: string | null;
+    /**
+     * Vazio: a atual.
+     */
+    menuCorEscuro?: string | null;
+    baseFonte?:
+      | (
+          | 'padrao'
+          | 'source-serif-4'
+          | 'playfair-display'
+          | 'lora'
+          | 'merriweather'
+          | 'eb-garamond'
+          | 'cormorant-garamond'
+          | 'geist'
+          | 'newsreader'
+          | 'work-sans'
+          | 'inter'
+          | 'source-sans-3'
+          | 'lato'
+          | 'open-sans'
+          | 'nunito-sans'
+          | 'hanken-grotesk'
+        )
+      | null;
+    /**
+     * Vazio: a atual.
+     */
+    baseCorClaro?: string | null;
+    /**
+     * Vazio: a atual.
+     */
+    baseCorEscuro?: string | null;
+  };
   /**
    * Desligado: não aparece no site; continua guardado e pode voltar a ligar-se.
    */
@@ -3607,6 +3943,16 @@ export interface InicioSelect<T extends boolean = true> {
         detalhe?: T;
         id?: T;
       };
+  confiancaFundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        transparencia?: T;
+      };
   equipaVisivel?: T;
   distancias?:
     | T
@@ -3657,6 +4003,17 @@ export interface PaginaContactosSelect<T extends boolean = true> {
   cantoSuperiorDireito?: T;
   cantoInferiorDireito?: T;
   cantoInferiorEsquerdo?: T;
+  fundo?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -3894,6 +4251,28 @@ export interface RodapeSelect<T extends boolean = true> {
   fundoFotografia?: T;
   fundoPosicao?: T;
   fundoVeu?: T;
+  letra?:
+    | T
+    | {
+        titulosFonte?: T;
+        titulosCorClaro?: T;
+        titulosCorEscuro?: T;
+        contactosFonte?: T;
+        contactosCorClaro?: T;
+        contactosCorEscuro?: T;
+        legalFonte?: T;
+        legalCorClaro?: T;
+        legalCorEscuro?: T;
+        redesFonte?: T;
+        redesCorClaro?: T;
+        redesCorEscuro?: T;
+        menuFonte?: T;
+        menuCorClaro?: T;
+        menuCorEscuro?: T;
+        baseFonte?: T;
+        baseCorClaro?: T;
+        baseCorEscuro?: T;
+      };
   logotiposVisiveis?: T;
   espacamentoLogotipos?: T;
   logotipos?:
