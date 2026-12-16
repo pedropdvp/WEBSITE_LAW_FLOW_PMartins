@@ -2608,6 +2608,15 @@ export interface Inicio {
     subtituloItalico?: boolean | null;
   };
   /**
+   * Vazio mantém a cor atual. Uma cor para o modo claro e outra para o escuro. Sobre o fundo do Tema ou sobre outra cor (Definições › Fundo) o contraste tem de ser AA; sobre fotografia ou vídeo, confirme à vista. Vale para todas as línguas.
+   */
+  cores?: {
+    tituloCorClaro?: string | null;
+    tituloCorEscuro?: string | null;
+    subtituloCorClaro?: string | null;
+    subtituloCorEscuro?: string | null;
+  };
+  /**
    * Desligado: o vídeo (carregado ou por endereço) deixa de aparecer no destaque e volta a imagem; o vídeo fica guardado e basta ligar de novo.
    */
   videoVisivel?: boolean | null;
@@ -3109,6 +3118,14 @@ export interface Cabecalho {
 export interface Marca {
   id: number;
   nome?: string | null;
+  /**
+   * O que aparece no separador do navegador na página Início. Vazio, usa a denominação.
+   */
+  tituloSeparador?: string | null;
+  /**
+   * Nas outras páginas, o separador mostra «Nome da página | este texto». Vazio, usa «Escritório Exemplo».
+   */
+  sufixoSeparador?: string | null;
   /**
    * Sem ele, o separador usa o logotipo do modo claro (Início → Cabeçalho), se for uma imagem.
    */
@@ -3749,6 +3766,27 @@ export interface TextosSite {
     | number
     | boolean
     | null;
+  /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundoMapa?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
   erros?:
     | {
         [k: string]: unknown;
@@ -3758,6 +3796,27 @@ export interface TextosSite {
     | number
     | boolean
     | null;
+  /**
+   * Por defeito a página usa a cor do Tema. Pode pôr uma cor própria ou uma fotografia por trás do conteúdo e escolher a transparência. Confirme nos modos claro e escuro que os textos se leem bem.
+   */
+  fundoErros?: {
+    tipo?: ('tema' | 'cor' | 'fotografia') | null;
+    corClaro?: string | null;
+    corEscuro?: string | null;
+    /**
+     * Horizontal, preferencialmente com 1600 px ou mais de largura.
+     */
+    fotografia?: (number | null) | Media;
+    posicao?: ('topo' | 'centro' | 'baixo') | null;
+    /**
+     * Camada com a cor do Tema por cima da fotografia, para o texto se ler (entre 50 e 90%). Quanto maior, menos se vê a fotografia.
+     */
+    veu?: number | null;
+    /**
+     * 0 mostra a cor ou a fotografia por inteiro; quanto maior o valor, mais se vê a cor do Tema por baixo (100 esconde o fundo escolhido).
+     */
+    transparencia?: number | null;
+  };
   juridico?:
     | {
         [k: string]: unknown;
@@ -3900,6 +3959,14 @@ export interface InicioSelect<T extends boolean = true> {
         subtituloFonte?: T;
         subtituloEspessura?: T;
         subtituloItalico?: T;
+      };
+  cores?:
+    | T
+    | {
+        tituloCorClaro?: T;
+        tituloCorEscuro?: T;
+        subtituloCorClaro?: T;
+        subtituloCorEscuro?: T;
       };
   videoVisivel?: T;
   video?: T;
@@ -4087,6 +4154,8 @@ export interface CabecalhoSelect<T extends boolean = true> {
  */
 export interface MarcaSelect<T extends boolean = true> {
   nome?: T;
+  tituloSeparador?: T;
+  sufixoSeparador?: T;
   favicon?: T;
   imagemPartilha?: T;
   logotipo?: T;
@@ -4322,7 +4391,29 @@ export interface TextosSiteSelect<T extends boolean = true> {
   artigos?: T;
   contactos?: T;
   mapa?: T;
+  fundoMapa?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   erros?: T;
+  fundoErros?:
+    | T
+    | {
+        tipo?: T;
+        corClaro?: T;
+        corEscuro?: T;
+        fotografia?: T;
+        posicao?: T;
+        veu?: T;
+        transparencia?: T;
+      };
   juridico?: T;
   formulario?: T;
   assistente?: T;
