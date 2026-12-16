@@ -13,6 +13,7 @@ import { metadadosPagina } from '@/lib/seo'
 import { escondido, getEquipa, getGlobals, linksEm, mediaURL } from '@/lib/site-data'
 import { comEscritorio, getTextos } from '@/lib/textos'
 import { varsDistancias } from '@/lib/distancias'
+import { varsCoresDestaque } from '@/lib/cores-destaque'
 import { estiloLetra } from '@/lib/letra-destaque'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -84,7 +85,7 @@ export default async function HomePage() {
       {destaqueVisivel && (
         <section
           className={['hero', ...fundoDestaque.classes].join(' ')}
-          style={fundoDestaque.estilo as React.CSSProperties}
+          style={{ ...fundoDestaque.estilo, ...varsCoresDestaque(inicio?.cores) } as React.CSSProperties}
         >
           {fundoDestaque.foto && (
             <div className="hero-fundo" aria-hidden="true">

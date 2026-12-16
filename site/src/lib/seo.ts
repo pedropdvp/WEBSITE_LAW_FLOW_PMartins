@@ -15,6 +15,17 @@ import { getGlobals, getLinguasAtivas, getMapaSlugs, mediaURL } from './site-dat
 
 export const SITE = 'Escritório Exemplo'
 
+/**
+ * Texto do separador do navegador (Definições › Marca): na página Início, o «Texto do separador» (ou a denominação);
+ * nas outras, «Nome da página | sufixo», com o sufixo escolhido (ou o nome por omissão).
+ */
+export function textosSeparador(marca: { nome?: string | null; tituloSeparador?: string | null; sufixoSeparador?: string | null } | null | undefined) {
+  return {
+    inicio: marca?.tituloSeparador?.trim() || marca?.nome || SITE,
+    sufixo: marca?.sufixoSeparador?.trim() || SITE,
+  }
+}
+
 /** Endereço absoluto de um caminho do site. */
 export const absoluto = (caminho: string) => new URL(caminho, `${env.serverURL}/`).toString()
 
@@ -63,7 +74,8 @@ export async function metadadosPagina({
   if (pt) languages['x-default'] = pt.href
   const partilha =
     imagem ?? mediaURL(marca?.imagemPartilha) ?? imagemDoLogotipo(logotipos(inicio, marca?.nome || SITE))
-  const tituloCompleto = titulo ? `${titulo} | ${SITE}` : marca?.nome || SITE
+  const separador = textosSeparador(marca)
+  const tituloCompleto = titulo ? `${titulo} | ${separador.sufixo}` : separador.inicio
   return {
     ...(titulo ? { title: titulo } : {}),
     ...(descricao ? { description: descricao } : {}),

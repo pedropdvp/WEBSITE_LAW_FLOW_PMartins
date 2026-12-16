@@ -3,9 +3,10 @@ import Link from '@/components/site/Link'
 import React from 'react'
 
 import { JsonLd } from '@/components/site/JsonLd'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
 import { LinkSitio } from '@/components/site/LinkSitio'
 import { migalhasLD, metadadosPagina } from '@/lib/seo'
-import { getAreas, getEquipa, getEscritorios, getPaginasVisiveis, linksEm } from '@/lib/site-data'
+import { getAreas, getEquipa, getEscritorios, getFundosTextos, getPaginasVisiveis, linksEm } from '@/lib/site-data'
 import { fmt } from '@/i18n/site'
 import { comEscritorio, getTextos } from '@/lib/textos'
 
@@ -20,14 +21,16 @@ export const generateMetadata = (): Promise<Metadata> =>
  */
 export default async function MapaDoSite() {
   const t = await getTextos()
-  const [menu, legais, paginas, equipa, areas, escritorios] = await Promise.all([
+  const [menu, legais, paginas, equipa, areas, escritorios, fundos] = await Promise.all([
     linksEm('menu-topo'),
     linksEm('rodape-legal'),
     getPaginasVisiveis(),
     getEquipa(),
     getAreas(),
     getEscritorios(),
+    getFundosTextos(),
   ])
+  const fundo = lerFundoPagina(fundos.mapa)
   const noMenu = new Set([...menu, ...legais].map((l) => l.link))
   const outras = paginas.filter((p) => !noMenu.has(`/${p.slug}`))
 
@@ -38,7 +41,8 @@ export default async function MapaDoSite() {
   }
 
   return (
-    <section className="sec">
+    <section {...secaoComFundo('sec', fundo)}>
+      <CamadaFundoPagina fundo={fundo} />
       <JsonLd dados={await migalhasLD([[t.comum.inicio, '/'], [t.mapa.titulo, '/mapa-do-site']])} />
       <div className="wrap">
         <nav aria-label={t.comum.migalhas} className="crumbs">

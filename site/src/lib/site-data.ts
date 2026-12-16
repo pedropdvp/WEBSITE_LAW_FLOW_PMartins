@@ -308,6 +308,15 @@ export const getRodape = cache(async () => {
   return payload.findGlobal({ slug: 'rodape', depth: 1, ...(await leitura()) })
 })
 
+/** Fundo do Mapa do site e da página 404 (Definições › Textos do site), com a fotografia já lida. */
+export const getFundosTextos = cache(async () => {
+  const payload = await getCMS()
+  const g = await payload
+    .findGlobal({ slug: 'textos-site', depth: 1, select: { fundoMapa: true, fundoErros: true }, ...(await leitura()) })
+    .catch(() => null)
+  return { mapa: g?.fundoMapa ?? null, erros: g?.fundoErros ?? null }
+})
+
 export const getBotoes = cache(async () => {
   const payload = await getCMS()
   return payload.findGlobal({ slug: 'botoes', depth: 0, ...(await leitura()) })

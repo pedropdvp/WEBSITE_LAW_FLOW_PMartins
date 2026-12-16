@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, socioOnly } from '@/access/roles'
+import { fundoDaPagina } from '@/fields/common'
 import { auditGlobalChange } from '@/hooks/audit'
 import { textosPT } from '@/i18n/site/pt'
 
@@ -57,6 +58,9 @@ export const TextosSite: GlobalConfig = {
             localized: true,
             admin: { components: { Field: { path: '@/components/admin/CampoTextosSite#CampoTextosSite', clientProps: { seccao } } } },
           },
+          // Fundo do Mapa do site e da página 404 (pedido de 16-12-2026): não têm página própria em Menus.
+          ...(seccao === 'mapa' ? [fundoDaPagina('fundoMapa', 'Fundo do Mapa do site')] : []),
+          ...(seccao === 'erros' ? [fundoDaPagina('fundoErros', 'Fundo da página 404')] : []),
         ],
       })),
     },

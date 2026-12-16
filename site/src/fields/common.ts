@@ -255,11 +255,11 @@ function corDaPagina(modo: keyof typeof TEXTO_PAGINA) {
   }
 }
 
-/** Retângulo «Fundo da página», guardado no grupo `fundo`: cor, fotografia, posição, véu e transparência. */
-export function fundoDaPagina(): Field {
+/** Retângulo «Fundo da página», guardado no grupo `fundo` (ou noutro nome): cor, fotografia, posição, véu e transparência. */
+export function fundoDaPagina(name = 'fundo', label = 'Fundo da página'): Field {
   return {
-    name: 'fundo',
-    label: 'Fundo da página',
+    name,
+    label,
     type: 'group',
     admin: {
       className: 'wsb-caixa',
@@ -269,7 +269,7 @@ export function fundoDaPagina(): Field {
     fields: [
       {
         name: 'tipo',
-        label: 'Fundo da página',
+        label,
         type: 'radio',
         defaultValue: 'tema',
         admin: { layout: 'horizontal' },

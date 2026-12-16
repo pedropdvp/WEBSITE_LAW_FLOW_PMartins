@@ -2,15 +2,18 @@ import Link from '@/components/site/Link'
 import React from 'react'
 
 import { BotoesLinks } from '@/components/site/BotoesLinks'
-import { getAreas, linksEm } from '@/lib/site-data'
+import { CamadaFundoPagina, lerFundoPagina, secaoComFundo } from '@/components/site/FundoPagina'
+import { getAreas, getFundosTextos, linksEm } from '@/lib/site-data'
 import { getTextos } from '@/lib/textos'
 
 /** Página 404 do plano: mensagem simples, ligações para as áreas e marcação. */
 export default async function NotFound() {
   const t = await getTextos()
-  const [areas, botoes] = await Promise.all([getAreas(), linksEm('botoes-404')])
+  const [areas, botoes, fundos] = await Promise.all([getAreas(), linksEm('botoes-404'), getFundosTextos()])
+  const fundo = lerFundoPagina(fundos.erros)
   return (
-    <section className="sec">
+    <section {...secaoComFundo('sec', fundo)}>
+      <CamadaFundoPagina fundo={fundo} />
       <div className="wrap">
         <div className="sec-head">
           <span className="kicker">{t.erros.kicker404}</span>

@@ -22,6 +22,18 @@ export const Marca: GlobalConfig = {
     caixa(todosCopiadosDoPT([
       { name: 'nome', label: 'Denominação', type: 'text', required: true, defaultValue: 'Escritório Exemplo, Sociedade de Advogados' },
       {
+        name: 'tituloSeparador',
+        label: 'Texto do separador do navegador (página Início)',
+        type: 'text',
+        admin: { description: 'O que aparece no separador do navegador na página Início. Vazio, usa a denominação.' },
+      },
+      {
+        name: 'sufixoSeparador',
+        label: 'Texto do separador a seguir ao nome das outras páginas',
+        type: 'text',
+        admin: { description: 'Nas outras páginas, o separador mostra «Nome da página | este texto». Vazio, usa «Escritório Exemplo».' },
+      },
+      {
         name: 'favicon',
         label: 'Ícone do separador (favicon)',
         type: 'upload',

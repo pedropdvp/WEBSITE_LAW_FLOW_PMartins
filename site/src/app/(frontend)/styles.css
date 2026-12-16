@@ -297,6 +297,12 @@ body.tem-fundo-site { background: transparent; }
 .site-fundo::after { content: ''; position: absolute; inset: 0; background: var(--surface); opacity: var(--site-veu, .85); }
 .hero-grid { display: grid; gap: var(--space-xl); padding-block: var(--space-2xl); align-items: center; }
 @media (min-width: 960px) { .hero-grid { grid-template-columns: 7fr 5fr; padding-block: var(--space-3xl); } }
+/* Cores do título e do subtítulo (Início › Destaque): uma por modo; sem escolha, as de sempre. */
+.hero { --hero-titulo-cor: var(--hero-titulo-claro); --hero-subtitulo-cor: var(--hero-subtitulo-claro); }
+:root[data-theme="dark"] .hero { --hero-titulo-cor: var(--hero-titulo-escuro); --hero-subtitulo-cor: var(--hero-subtitulo-escuro); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { --hero-titulo-cor: var(--hero-titulo-escuro); --hero-subtitulo-cor: var(--hero-subtitulo-escuro); } }
+.hero .hero-copy .display { color: var(--hero-titulo-cor, var(--ink)); }
+.hero .hero-copy .lead { color: var(--hero-subtitulo-cor, var(--ink-body)); }
 .hero-copy { display: flex; flex-direction: column; gap: var(--space-lg); min-width: 0; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-media { position: relative; aspect-ratio: 4 / 5; max-height: 520px; width: 100%; border-radius: var(--radius-sm); overflow: hidden; background: var(--navy-deep); }

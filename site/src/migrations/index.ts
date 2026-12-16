@@ -1,6 +1,7 @@
 import * as migration_20261214_082745_inicial from './20261214_082745_inicial';
 import * as migration_20261215_220416_fundo_faixa_e_letra_rodape from './20261215_220416_fundo_faixa_e_letra_rodape';
 import * as migration_20261216_060201_fundo_das_paginas from './20261216_060201_fundo_das_paginas';
+import * as migration_20261216_082953_fundo_mapa_404_cores_hero_separador from './20261216_082953_fundo_mapa_404_cores_hero_separador';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261216_060201_fundo_das_paginas.up,
     down: migration_20261216_060201_fundo_das_paginas.down,
-    name: '20261216_060201_fundo_das_paginas'
+    name: '20261216_060201_fundo_das_paginas',
+  },
+  {
+    up: migration_20261216_082953_fundo_mapa_404_cores_hero_separador.up,
+    down: migration_20261216_082953_fundo_mapa_404_cores_hero_separador.down,
+    name: '20261216_082953_fundo_mapa_404_cores_hero_separador'
   },
 ];

@@ -14,7 +14,7 @@ vi.mock('./site-data', () => ({
 
 import type { Area } from '@/payload-types'
 
-import { areaLD, jsonLdTexto, metadadosPagina, migalhasLD, textoSimples } from './seo'
+import { areaLD, jsonLdTexto, metadadosPagina, migalhasLD, textoSimples, textosSeparador } from './seo'
 
 const rico = (...paragrafos: string[]) => ({
   root: { type: 'root', children: paragrafos.map((t) => ({ type: 'paragraph', children: [{ type: 'text', text: t }] })) },
@@ -83,5 +83,19 @@ describe('SEO', () => {
     const m = await metadadosPagina({ titulo: 'Équipe', caminho: '/equipa' })
     expect(m.alternates?.canonical).toBe('/fr/equipe')
     expect(m.alternates?.languages).toEqual({ 'pt-PT': '/equipa', en: '/en/team', fr: '/fr/equipe', 'x-default': '/equipa' })
+  })
+})
+
+describe('Texto do separador do navegador (Definições › Marca)', () => {
+  it('sem texto próprio: a denominação na página Início e «Nome | Escritório Exemplo» nas outras', () => {
+    expect(textosSeparador({ nome: 'Law Flow, Sociedade de Advogados' })).toEqual({ inicio: 'Law Flow, Sociedade de Advogados', sufixo: 'Escritório Exemplo' })
+    expect(textosSeparador(null)).toEqual({ inicio: 'Escritório Exemplo', sufixo: 'Escritório Exemplo' })
+  })
+  it('com texto próprio: vale o escolhido (sem espaços a mais)', () => {
+    expect(textosSeparador({ nome: 'X', tituloSeparador: '  Law Flow | Serviços Jurídicos | Paula Martins ', sufixoSeparador: 'Law Flow' })).toEqual({
+      inicio: 'Law Flow | Serviços Jurídicos | Paula Martins',
+      sufixo: 'Law Flow',
+    })
+    expect(textosSeparador({ nome: 'X', tituloSeparador: '   ' }).inicio).toBe('X')
   })
 })

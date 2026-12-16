@@ -41,7 +41,7 @@ import { LinkSitio } from '@/components/site/LinkSitio'
 import { env } from '@/lib/env'
 import { imagemDoLogotipo, logotipos, segundoLogotipo } from '@/lib/logotipo'
 import { LogosTopo } from '@/components/site/LogosTopo'
-import { indexavel, metadadosPagina, organizacaoLD, SITE } from '@/lib/seo'
+import { indexavel, metadadosPagina, organizacaoLD, SITE, textosSeparador } from '@/lib/seo'
 import { moduloLigado } from '@/lib/modulos'
 import { fontesCSS } from '@/lib/fontes'
 import { fundoSite } from '@/lib/fundo'
@@ -85,9 +85,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const [{ marca, inicio }, base] = await Promise.all([getGlobals(), metadadosPagina({ caminho: '/' })])
   const icone = mediaURL(marca?.favicon) ?? imagemDoLogotipo(logotipos(inicio, marca?.nome ?? SITE))
   const descricao = inicio?.subtitulo || marca?.nome || 'Escritório Exemplo, Sociedade de Advogados'
+  const separador = textosSeparador(marca)
   return {
     metadataBase: new URL(env.serverURL),
-    title: { default: marca?.nome || 'Escritório Exemplo', template: `%s | ${SITE}` },
+    title: { default: separador.inicio, template: `%s | ${separador.sufixo}` },
     description: descricao,
     applicationName: SITE,
     // Ícone do separador: o favicon oficial (Marca) ou, sem ele, o logotipo (Início → Cabeçalho) tal como foi entregue.

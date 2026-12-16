@@ -31,6 +31,26 @@ function corFaixa(value: unknown): true | string {
     : `Cor demasiado clara para os textos claros da faixa: contraste ${r.toFixed(2)}:1 (mínimo ${AA_TEXT}:1, WCAG AA). Escolha uma cor mais escura.`
 }
 
+/**
+ * Cor do título ou do subtítulo do destaque, uma por modo: #rrggbb e, quando o fundo do destaque é conhecido
+ * (cor do Tema ou outra cor, em Definições › Fundo), com contraste AA. Com fotografia ou vídeo não há como
+ * medir: o escritório confirma à vista.
+ */
+function corDoDestaque(modo: 'claro' | 'escuro') {
+  return async (value: unknown, { req }: { req: PayloadRequest }): Promise<true | string> => {
+    if (!value) return true
+    if (typeof value !== 'string' || !HEX.test(value)) return 'Use o formato #rrggbb.'
+    const fundo = await req.payload.findGlobal({ slug: 'fundo', depth: 0, overrideAccess: true, req }).catch(() => null)
+    const tipo = fundo?.visivel === false ? 'tema' : fundo?.tipo
+    const campo = modo === 'claro' ? fundo?.corClaro : fundo?.corEscuro
+    const superficie =
+      tipo === 'cor' ? campo : tipo === 'tema' || !tipo ? (modo === 'claro' ? '#ffffff' : '#141d32') : null
+    if (typeof superficie !== 'string' || !HEX.test(superficie)) return true
+    const r = contrastRatio(value, superficie)
+    return r >= AA_TEXT ? true : `Contraste insuficiente com o fundo do destaque no modo ${modo}: ${r.toFixed(2)}:1 (mínimo ${AA_TEXT}:1, WCAG AA).`
+  }
+}
+
 /** Ligação de uma notícia: endereço https ou caminho interno (/artigos/...). */
 function ligacaoNoticia(value: unknown): true | string {
   if (!value) return true
@@ -248,6 +268,33 @@ export const Inicio: GlobalConfig = {
                 fields: [
                   { type: 'row', fields: letraDe('titulo', 'Título', '48 px; 34 px no telemóvel', 'Negrito') },
                   { type: 'row', fields: letraDe('subtitulo', 'Subtítulo', '18 px', 'Normal') },
+                ],
+              },
+              // Cores do título e do subtítulo, uma por modo; vazio = a cor atual do design.
+              {
+                name: 'cores',
+                label: 'Cores do título e do subtítulo',
+                type: 'group',
+                admin: {
+                  className: 'wsb-caixa',
+                  description:
+                    'Vazio mantém a cor atual. Uma cor para o modo claro e outra para o escuro. Sobre o fundo do Tema ou sobre outra cor (Definições › Fundo) o contraste tem de ser AA; sobre fotografia ou vídeo, confirme à vista. Vale para todas as línguas.',
+                },
+                fields: [
+                  {
+                    type: 'row',
+                    fields: [
+                      { name: 'tituloCorClaro', label: 'Título: cor no modo claro', type: 'text', admin: { width: '50%', components: { Field: CAMPO_COR } }, validate: corDoDestaque('claro') },
+                      { name: 'tituloCorEscuro', label: 'Título: cor no modo escuro', type: 'text', admin: { width: '50%', components: { Field: CAMPO_COR } }, validate: corDoDestaque('escuro') },
+                    ],
+                  },
+                  {
+                    type: 'row',
+                    fields: [
+                      { name: 'subtituloCorClaro', label: 'Subtítulo: cor no modo claro', type: 'text', admin: { width: '50%', components: { Field: CAMPO_COR } }, validate: corDoDestaque('claro') },
+                      { name: 'subtituloCorEscuro', label: 'Subtítulo: cor no modo escuro', type: 'text', admin: { width: '50%', components: { Field: CAMPO_COR } }, validate: corDoDestaque('escuro') },
+                    ],
+                  },
                 ],
               },
               {
