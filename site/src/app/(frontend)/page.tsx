@@ -12,7 +12,7 @@ import { fundoFaixaConfianca, fundoHero } from '@/lib/fundo'
 import { metadadosPagina } from '@/lib/seo'
 import { escondido, getEquipa, getGlobals, linksEm, mediaURL } from '@/lib/site-data'
 import { comEscritorio, getTextos } from '@/lib/textos'
-import { varsDistancias } from '@/lib/distancias'
+import { distanciasInicio } from '@/lib/distancias'
 import { varsCoresDestaque } from '@/lib/cores-destaque'
 import { estiloLetra } from '@/lib/letra-destaque'
 
@@ -77,7 +77,7 @@ export default async function HomePage() {
   )
 
   // Distâncias verticais (Início › Distâncias verticais); «Por defeito» fica a medida atual do CSS.
-  const dist = varsDistancias(inicio?.distancias)
+  const dist = distanciasInicio(inicio?.distancias).locais
 
   return (
     <div className="pg-inicio" style={dist}>

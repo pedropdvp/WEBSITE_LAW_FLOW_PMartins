@@ -393,8 +393,40 @@ export function distancia(name: string, label: string, atual: number | string): 
   } as Field
 }
 
-/** Retângulo «Distâncias verticais», guardado no grupo `distancias` (de cima para baixo). */
-export function distancias(itens: [name: string, label: string, atual: number | string][], description?: string): Field {
+/** Onde vale uma distância: só na página onde é definida ou em todas as páginas do website. */
+export const ALCANCE_PAGINA = 'inicio'
+export const ALCANCE_TODAS = 'todas'
+
+/** Distância com seletor de alcance ao lado: «Só na página Início» ou «Em todas as páginas do website». */
+export function distanciaComAlcance(name: string, label: string, atual: number | string, pagina: string): Field {
+  return {
+    type: 'row',
+    fields: [
+      distancia(name, label, atual),
+      {
+        name: `${name}Alcance`,
+        label: 'Onde se aplica',
+        type: 'select',
+        defaultValue: ALCANCE_PAGINA,
+        options: [
+          { label: `Só na página ${pagina}`, value: ALCANCE_PAGINA },
+          { label: 'Em todas as páginas do website', value: ALCANCE_TODAS },
+        ],
+        admin: { width: '50%', description: 'Só conta quando a distância não está em «Por defeito».' },
+      },
+    ],
+  } as Field
+}
+
+/**
+ * Retângulo «Distâncias verticais», guardado no grupo `distancias` (de cima para baixo).
+ * `antes` e `depois` são linhas extra, por cima e por baixo da linha das distâncias.
+ */
+export function distancias(
+  itens: [name: string, label: string, atual: number | string][],
+  description?: string,
+  extras?: { antes?: Field[]; depois?: Field[] },
+): Field {
   return {
     name: 'distancias',
     label: 'Distâncias verticais',
@@ -403,7 +435,7 @@ export function distancias(itens: [name: string, label: string, atual: number | 
       className: 'wsb-caixa',
       description: description ?? 'De cima para baixo. «Por defeito» mantém a distância atual do design.',
     },
-    fields: [{ type: 'row', fields: itens.map(([n, l, px]) => distancia(n, l, px)) }],
+    fields: [...(extras?.antes ?? []), { type: 'row', fields: itens.map(([n, l, px]) => distancia(n, l, px)) }, ...(extras?.depois ?? [])],
   } as Field
 }
 

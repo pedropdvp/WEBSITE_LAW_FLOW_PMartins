@@ -3,7 +3,7 @@ import type { Field, GlobalConfig, PayloadRequest } from 'payload'
 import { anyone, socioOnly } from '@/access/roles'
 import { copiadoDoPT, listaPorLingua } from '@/fields/localizacao'
 import { auditGlobalChange } from '@/hooks/audit'
-import { caixa, CAMPO_COR, CAMPO_PERCENTAGEM, distancias, enderecoVideo, fundoDaPagina, imagemOuVideo, mimeDe, POR_DEFEITO, soImagens, soImagensOuVideos, soVideos, tamanhoLetra, visivelLinha, visivelSeccao } from '@/fields/common'
+import { caixa, CAMPO_COR, CAMPO_PERCENTAGEM, distanciaComAlcance, distancias, enderecoVideo, fundoDaPagina, imagemOuVideo, mimeDe, POR_DEFEITO, soImagens, soImagensOuVideos, soVideos, tamanhoLetra, visivelLinha, visivelSeccao } from '@/fields/common'
 import { AA_TEXT, contrastRatio, HEX } from '@/lib/contrast'
 import { ESPESSURAS, FONTES_DESTAQUE } from '@/lib/letra-destaque'
 
@@ -785,7 +785,13 @@ export const Inicio: GlobalConfig = {
                 ['faixaParaEquipa', 'Faixa de confiança para secção Equipa', 64],
                 ['equipaTituloParaCartoes', 'Título da Equipa para os advogados', 40],
                 ['equipaParaRodape', 'Secção Equipa para rodapé', 64],
-              ]),
+              ], undefined, {
+                // Pedido de 16-12-2026: as duas distâncias que também podem valer para todas as páginas.
+                antes: [distanciaComAlcance('barraParaDestaque', 'Barra de notícias para o início do destaque', 0, 'Início')],
+                depois: [
+                  distanciaComAlcance('fimParaRodape', 'Fim do destaque (conteúdo) para o rodapé', '48 px; 64 px na página Início', 'Início'),
+                ],
+              }),
             ],
           },
         ],

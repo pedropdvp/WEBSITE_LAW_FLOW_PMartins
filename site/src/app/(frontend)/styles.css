@@ -904,6 +904,14 @@ a.chip:hover { text-decoration: underline; }
 .pg-area .area-bloco--equipa + .area-bloco--artigos { margin-top: var(--d-responsaveis-para-artigos, var(--space-2xl)); }
 .pg-area .area-voltar { margin-top: var(--d-artigos-para-voltar, var(--space-2xl)); }
 .pg-area { padding-bottom: var(--d-voltar-para-rodape, var(--space-2xl)); }
+/* Início › Distâncias verticais que também valem para todas as páginas («Em todas as páginas do website»):
+ * --d-g-… vem no <main> (layout) e --d-… na própria página Início. O padrão é 0 (barra de notícias → conteúdo)
+ * e a medida atual de cada página (conteúdo → rodapé); as distâncias que cada página define continuam a ter prioridade. */
+#main { padding-top: var(--d-g-barra-para-destaque, 0px); }
+.pg-inicio { padding-top: var(--d-barra-para-destaque, 0px); }
+.main-fim > .pg-dist:last-child { padding-bottom: var(--d-conteudo-para-rodape, var(--d-g-fim-para-rodape)); }
+.main-fim > .pg-area:last-child { padding-bottom: var(--d-voltar-para-rodape, var(--d-g-fim-para-rodape)); }
+.main-fim > :last-child:not(.pg-dist):not(.pg-area):not(.pg-inicio) { padding-bottom: var(--d-g-fim-para-rodape); }
 /* Início */
 .pg-inicio .hero-grid { padding-top: var(--d-topo-do-destaque, var(--space-2xl)); padding-bottom: var(--d-fim-do-destaque, var(--space-2xl)); }
 @media (min-width: 960px) { .pg-inicio .hero-grid { padding-top: var(--d-topo-do-destaque, var(--space-3xl)); padding-bottom: var(--d-fim-do-destaque, var(--space-3xl)); } }
@@ -911,5 +919,7 @@ a.chip:hover { text-decoration: underline; }
 .pg-inicio .hero-copy > .display + .lead { margin-top: calc(var(--d-titulo-para-subtitulo, var(--space-lg)) - var(--space-lg)); }
 .pg-inicio .hero-copy > .lead + .hero-ctas { margin-top: calc(var(--d-subtitulo-para-botoes, var(--space-lg)) - var(--space-lg)); }
 .pg-inicio .hero { margin-bottom: var(--d-destaque-para-faixa, 0px); }
-.pg-inicio .inicio-equipa { padding-top: var(--d-faixa-para-equipa, var(--space-2xl)); padding-bottom: var(--d-equipa-para-rodape, var(--space-2xl)); }
+.pg-inicio .inicio-equipa { padding-top: var(--d-faixa-para-equipa, var(--space-2xl)); padding-bottom: var(--d-equipa-para-rodape, var(--d-fim-para-rodape, var(--d-g-fim-para-rodape, var(--space-2xl)))); }
+/* Sem a secção Equipa, o último bloco (destaque ou faixa) fica a esta distância do rodapé. */
+.pg-inicio > :last-child:not(.inicio-equipa) { margin-bottom: var(--d-fim-para-rodape, var(--d-g-fim-para-rodape, 0px)); }
 .pg-inicio .inicio-equipa .sec-head { margin-bottom: var(--d-equipa-titulo-para-cartoes, var(--space-xl)); }

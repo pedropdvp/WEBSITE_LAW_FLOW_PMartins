@@ -39,6 +39,7 @@ import { TickerNoticias, type Velocidade } from '@/components/site/TickerNoticia
 import { Footer } from '@/components/site/Footer'
 import { JsonLd } from '@/components/site/JsonLd'
 import { LinkSitio } from '@/components/site/LinkSitio'
+import { distanciasInicio } from '@/lib/distancias'
 import { env } from '@/lib/env'
 import { imagemDoLogotipo, logotipos, segundoLogotipo } from '@/lib/logotipo'
 import { LogosTopo } from '@/components/site/LogosTopo'
@@ -174,6 +175,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const telefoneGeral = rodape?.telefoneGeral?.trim() || null
   // WhatsApp: o de Rodapé e contactos; sem ele, o do primeiro escritório que o tiver.
   const whatsapp = rodape?.whatsapp?.trim() || escritorios.find((e) => e.whatsapp?.trim())?.whatsapp || null
+  // Distâncias de Início (Distâncias verticais) com «Em todas as páginas do website».
+  const distGerais = distanciasInicio(inicio?.distancias).gerais as Record<string, string>
   const fundoTodo = fundoSite(fundo, mediaURL(fundo?.fotografia, 'largo'), {
     src: mediaURL(fundo?.video)?.url ?? fundo?.videoURL?.trim() ?? null,
     capa: mediaURL(fundo?.capaVideo, 'largo'),
@@ -333,7 +336,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             velocidade={(inicio?.noticiasVelocidade ?? 'normal') as Velocidade}
           />
         )}
-        <main id="main">{children}</main>
+        {/* Distâncias de Início com «Em todas as páginas do website» (barra de notícias → conteúdo → rodapé). */}
+        <main id="main" className={distGerais['--d-g-fim-para-rodape'] ? 'main-fim' : undefined} style={distGerais as React.CSSProperties}>
+          {children}
+        </main>
         <Footer
           rodape={rodape}
           escritorios={escritorios}

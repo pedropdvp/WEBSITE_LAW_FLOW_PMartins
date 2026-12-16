@@ -20,6 +20,26 @@ export function varsDistancias(d: Record<string, unknown> | null | undefined): C
   return out as CSSProperties
 }
 
+/** Distâncias de Início que podem valer só para a página ou para todas (campo `<nome>Alcance` ao lado). */
+const COM_ALCANCE = ['barraParaDestaque', 'fimParaRodape'] as const
+const kebab = (k: string) => k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
+
+/**
+ * Distâncias de Início separadas por alcance. `locais` são as variáveis da própria página (`--d-…`);
+ * `gerais` são as das distâncias com «Em todas as páginas do website» (`--d-g-…`), para o <main>.
+ */
+export function distanciasInicio(d: Record<string, unknown> | null | undefined): { locais: CSSProperties; gerais: CSSProperties } {
+  const locais = { ...(varsDistancias(d) as Record<string, string>) }
+  const gerais: Record<string, string> = {}
+  for (const k of COM_ALCANCE) {
+    if (d?.[`${k}Alcance`] !== 'todas') continue
+    const valor = locais[`--d-${kebab(k)}`]
+    if (valor) gerais[`--d-g-${kebab(k)}`] = valor
+    delete locais[`--d-${kebab(k)}`]
+  }
+  return { locais: locais as CSSProperties, gerais: gerais as CSSProperties }
+}
+
 /** Tamanho de letra escolhido → estilo em linha (entrelinha proporcional); «Por defeito» → nada. */
 export function estiloTamanho(valor: string | null | undefined): CSSProperties | undefined {
   const tamanho = px(valor)
